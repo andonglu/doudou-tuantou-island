@@ -45,7 +45,7 @@
   - `src/game/nutrition/voiceTexts.ts` 汇总了全部需离线语音的固定文案（`NUTRITION_VOICE_TEXTS`），已被 `scripts/voice-items.mjs` 自动读取。
   - 110 条营养语音 mp3 **已生成并入库**在 `public/audio/`。
   - **文件名规则**：`voice.ts` 的 `voiceFileName(text, lang)` 对 `text.length <= 30` 用旧的 UTF-8 hex 文件名（保证老字词不变）；对 `text.length > 30` 用 `n{fnv1a哈希}{base36长度}-{lang}.mp3` 短文件名（避免 Windows 255 字节文件名 / 260 路径长度上限）。`scripts/voice-items.mjs` 里有完全相同的实现，**改一处必须同步另一处**。
-- PWA 缓存：`public/sw.js` 的 `CACHE` 当前为 `'doudou-island-v14'`。**每次发布可见改动前把它 +1（例如改成 `v10`）**，让平板/手机上已安装的 PWA 顺利更新缓存。
+- PWA 缓存：`public/sw.js` 的 `CACHE` 当前为 `'doudou-island-v15'`。**每次发布可见改动前把它 +1（例如改成 `v10`）**，让平板/手机上已安装的 PWA 顺利更新缓存。
 
 ### 图标自动替换机制（重要，生图后不用改代码）
 
@@ -132,6 +132,8 @@ no text, no letters, no words, no logos, no watermarks, no picture-in-picture, s
 ### 任务 A（P0，纯替换图片文件，零代码改动）：三张场景横幅的 AI 3D 渲染版
 
 > **已完成（2026-12-30，提交 `3dfb411`）**：三张横幅已替换为 1400×365 JPG（厨房 68.9 KB / 菜园 83.5 KB / 客厅 75.1 KB，上限 180 KB）。厨房右下、菜园右下、客厅中部的三个角色叠加避让区均已留空，左下角文字标签区留白。下面的提示词保留，供后续重绘参考。
+>
+> **V1.0 风格重做（2026-12-30 晚）**：按新美术规范 `docs/kids-learning-art-spec-v1.md`（轻拟物 3D 卡通，替代旧「软黏土」风格）整组重做三张横幅并覆盖同名文件：厨房 76.4 KB / 菜园 87.4 KB / 客厅 64.7 KB（1400×365 JPG q88）。避让区与左下标签区已逐张画框核验留空（菜园谷仓移到最右缘、厨房圆桌左移避开标签区）。视觉锚点见 `docs/art-reference/style-board.jpg`。食物图标新风格样张在 `docs/art-reference/samples/`（apple/milk/bread），**待确认后整批重做 54 张，现阶段运行时图标仍为旧软黏土风格**。
 
 当前三张横幅是用 SVG 矢量分层渲染导出的（色彩构图已对齐参考图，但质感是“矢量插画感”，不是真 3D 渲染感）。可以用生图模型生成**真正有 3D 渲染厚度**的同构图底图直接替换。
 
@@ -417,7 +419,7 @@ kept completely clear and empty
    npm test
    npm run build
    ```
-   如果改了可见页面、图标或语音文件，**同步把 `public/sw.js` 第 1 行 `CACHE = 'doudou-island-v14'` 的数字加 1**，再重新 `npm run build`。
+   如果改了可见页面、图标或语音文件，**同步把 `public/sw.js` 第 1 行 `CACHE = 'doudou-island-v15'` 的数字加 1**，再重新 `npm run build`。
 
 ---
 
