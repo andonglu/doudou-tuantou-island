@@ -1,0 +1,33 @@
+{
+  "name": "doudou-tuantou",
+  "private": true,
+  "version": "0.2.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && node scripts/fix-legacy-entry.mjs",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "voice:items": "node scripts/voice-items.mjs",
+    "voice:build": "npm run voice:items && powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-voice-bank.ps1",
+    "cast:items": "node scripts/cast-voice-items.mjs",
+    "cast:build": "npm run cast:items && powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-cast-voice-bank.ps1",
+    "cert": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/make-cert.ps1",
+    "cert:trust": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/trust-cert.ps1",
+    "cert:untrust": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/untrust-cert.ps1"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "zustand": "^5.0.2"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "~5.6.3",
+    "vite": "^6.0.3",
+    "vitest": "^2.1.8"
+  }
+}

@@ -1,0 +1,1394 @@
+[
+  {
+    "text": "A",
+    "lang": "en-US",
+    "say": "A",
+    "file": "41-en-US.mp3"
+  },
+  {
+    "text": "B",
+    "lang": "en-US",
+    "say": "B",
+    "file": "42-en-US.mp3"
+  },
+  {
+    "text": "C",
+    "lang": "en-US",
+    "say": "C",
+    "file": "43-en-US.mp3"
+  },
+  {
+    "text": "D",
+    "lang": "en-US",
+    "say": "D",
+    "file": "44-en-US.mp3"
+  },
+  {
+    "text": "E",
+    "lang": "en-US",
+    "say": "E",
+    "file": "45-en-US.mp3"
+  },
+  {
+    "text": "F",
+    "lang": "en-US",
+    "say": "F",
+    "file": "46-en-US.mp3"
+  },
+  {
+    "text": "G",
+    "lang": "en-US",
+    "say": "G",
+    "file": "47-en-US.mp3"
+  },
+  {
+    "text": "H",
+    "lang": "en-US",
+    "say": "H",
+    "file": "48-en-US.mp3"
+  },
+  {
+    "text": "I",
+    "lang": "en-US",
+    "say": "I",
+    "file": "49-en-US.mp3"
+  },
+  {
+    "text": "J",
+    "lang": "en-US",
+    "say": "J",
+    "file": "4a-en-US.mp3"
+  },
+  {
+    "text": "K",
+    "lang": "en-US",
+    "say": "K",
+    "file": "4b-en-US.mp3"
+  },
+  {
+    "text": "L",
+    "lang": "en-US",
+    "say": "L",
+    "file": "4c-en-US.mp3"
+  },
+  {
+    "text": "M",
+    "lang": "en-US",
+    "say": "M",
+    "file": "4d-en-US.mp3"
+  },
+  {
+    "text": "N",
+    "lang": "en-US",
+    "say": "N",
+    "file": "4e-en-US.mp3"
+  },
+  {
+    "text": "O",
+    "lang": "en-US",
+    "say": "O",
+    "file": "4f-en-US.mp3"
+  },
+  {
+    "text": "P",
+    "lang": "en-US",
+    "say": "P",
+    "file": "50-en-US.mp3"
+  },
+  {
+    "text": "Q",
+    "lang": "en-US",
+    "say": "Q",
+    "file": "51-en-US.mp3"
+  },
+  {
+    "text": "R",
+    "lang": "en-US",
+    "say": "R",
+    "file": "52-en-US.mp3"
+  },
+  {
+    "text": "S",
+    "lang": "en-US",
+    "say": "S",
+    "file": "53-en-US.mp3"
+  },
+  {
+    "text": "T",
+    "lang": "en-US",
+    "say": "T",
+    "file": "54-en-US.mp3"
+  },
+  {
+    "text": "U",
+    "lang": "en-US",
+    "say": "U",
+    "file": "55-en-US.mp3"
+  },
+  {
+    "text": "V",
+    "lang": "en-US",
+    "say": "V",
+    "file": "56-en-US.mp3"
+  },
+  {
+    "text": "W",
+    "lang": "en-US",
+    "say": "W",
+    "file": "57-en-US.mp3"
+  },
+  {
+    "text": "X",
+    "lang": "en-US",
+    "say": "X",
+    "file": "58-en-US.mp3"
+  },
+  {
+    "text": "Y",
+    "lang": "en-US",
+    "say": "Y",
+    "file": "59-en-US.mp3"
+  },
+  {
+    "text": "Z",
+    "lang": "en-US",
+    "say": "Z",
+    "file": "5a-en-US.mp3"
+  },
+  {
+    "text": "爱",
+    "lang": "zh-CN",
+    "say": "爱",
+    "file": "e788b1-zh-CN.mp3"
+  },
+  {
+    "text": "八",
+    "lang": "zh-CN",
+    "say": "八",
+    "file": "e585ab-zh-CN.mp3"
+  },
+  {
+    "text": "爸",
+    "lang": "zh-CN",
+    "say": "爸",
+    "file": "e788b8-zh-CN.mp3"
+  },
+  {
+    "text": "白",
+    "lang": "zh-CN",
+    "say": "白",
+    "file": "e799bd-zh-CN.mp3"
+  },
+  {
+    "text": "百",
+    "lang": "zh-CN",
+    "say": "百",
+    "file": "e799be-zh-CN.mp3"
+  },
+  {
+    "text": "北",
+    "lang": "zh-CN",
+    "say": "北",
+    "file": "e58c97-zh-CN.mp3"
+  },
+  {
+    "text": "不",
+    "lang": "zh-CN",
+    "say": "不",
+    "file": "e4b88d-zh-CN.mp3"
+  },
+  {
+    "text": "草",
+    "lang": "zh-CN",
+    "say": "草",
+    "file": "e88d89-zh-CN.mp3"
+  },
+  {
+    "text": "车",
+    "lang": "zh-CN",
+    "say": "车",
+    "file": "e8bda6-zh-CN.mp3"
+  },
+  {
+    "text": "吃",
+    "lang": "zh-CN",
+    "say": "吃",
+    "file": "e59083-zh-CN.mp3"
+  },
+  {
+    "text": "虫",
+    "lang": "zh-CN",
+    "say": "虫",
+    "file": "e899ab-zh-CN.mp3"
+  },
+  {
+    "text": "船",
+    "lang": "zh-CN",
+    "say": "船",
+    "file": "e888b9-zh-CN.mp3"
+  },
+  {
+    "text": "春",
+    "lang": "zh-CN",
+    "say": "春",
+    "file": "e698a5-zh-CN.mp3"
+  },
+  {
+    "text": "大",
+    "lang": "zh-CN",
+    "say": "大",
+    "file": "e5a4a7-zh-CN.mp3"
+  },
+  {
+    "text": "电",
+    "lang": "zh-CN",
+    "say": "电",
+    "file": "e794b5-zh-CN.mp3"
+  },
+  {
+    "text": "东",
+    "lang": "zh-CN",
+    "say": "东",
+    "file": "e4b89c-zh-CN.mp3"
+  },
+  {
+    "text": "冬",
+    "lang": "zh-CN",
+    "say": "冬",
+    "file": "e586ac-zh-CN.mp3"
+  },
+  {
+    "text": "耳",
+    "lang": "zh-CN",
+    "say": "耳",
+    "file": "e880b3-zh-CN.mp3"
+  },
+  {
+    "text": "二",
+    "lang": "zh-CN",
+    "say": "二",
+    "file": "e4ba8c-zh-CN.mp3"
+  },
+  {
+    "text": "飞",
+    "lang": "zh-CN",
+    "say": "飞",
+    "file": "e9a39e-zh-CN.mp3"
+  },
+  {
+    "text": "风",
+    "lang": "zh-CN",
+    "say": "风",
+    "file": "e9a38e-zh-CN.mp3"
+  },
+  {
+    "text": "个",
+    "lang": "zh-CN",
+    "say": "个",
+    "file": "e4b8aa-zh-CN.mp3"
+  },
+  {
+    "text": "狗",
+    "lang": "zh-CN",
+    "say": "狗",
+    "file": "e78b97-zh-CN.mp3"
+  },
+  {
+    "text": "海",
+    "lang": "zh-CN",
+    "say": "海",
+    "file": "e6b5b7-zh-CN.mp3"
+  },
+  {
+    "text": "好",
+    "lang": "zh-CN",
+    "say": "好",
+    "file": "e5a5bd-zh-CN.mp3"
+  },
+  {
+    "text": "喝",
+    "lang": "zh-CN",
+    "say": "喝",
+    "file": "e5969d-zh-CN.mp3"
+  },
+  {
+    "text": "河",
+    "lang": "zh-CN",
+    "say": "河",
+    "file": "e6b2b3-zh-CN.mp3"
+  },
+  {
+    "text": "红",
+    "lang": "zh-CN",
+    "say": "红",
+    "file": "e7baa2-zh-CN.mp3"
+  },
+  {
+    "text": "花",
+    "lang": "zh-CN",
+    "say": "花",
+    "file": "e88ab1-zh-CN.mp3"
+  },
+  {
+    "text": "火",
+    "lang": "zh-CN",
+    "say": "火",
+    "file": "e781ab-zh-CN.mp3"
+  },
+  {
+    "text": "家",
+    "lang": "zh-CN",
+    "say": "家",
+    "file": "e5aeb6-zh-CN.mp3"
+  },
+  {
+    "text": "金",
+    "lang": "zh-CN",
+    "say": "金",
+    "file": "e98791-zh-CN.mp3"
+  },
+  {
+    "text": "九",
+    "lang": "zh-CN",
+    "say": "九",
+    "file": "e4b99d-zh-CN.mp3"
+  },
+  {
+    "text": "开",
+    "lang": "zh-CN",
+    "say": "开",
+    "file": "e5bc80-zh-CN.mp3"
+  },
+  {
+    "text": "看",
+    "lang": "zh-CN",
+    "say": "看",
+    "file": "e79c8b-zh-CN.mp3"
+  },
+  {
+    "text": "口",
+    "lang": "zh-CN",
+    "say": "口",
+    "file": "e58fa3-zh-CN.mp3"
+  },
+  {
+    "text": "哭",
+    "lang": "zh-CN",
+    "say": "哭",
+    "file": "e593ad-zh-CN.mp3"
+  },
+  {
+    "text": "来",
+    "lang": "zh-CN",
+    "say": "来",
+    "file": "e69da5-zh-CN.mp3"
+  },
+  {
+    "text": "六",
+    "lang": "zh-CN",
+    "say": "六",
+    "file": "e585ad-zh-CN.mp3"
+  },
+  {
+    "text": "妈",
+    "lang": "zh-CN",
+    "say": "妈",
+    "file": "e5a688-zh-CN.mp3"
+  },
+  {
+    "text": "马",
+    "lang": "zh-CN",
+    "say": "马",
+    "file": "e9a9ac-zh-CN.mp3"
+  },
+  {
+    "text": "猫",
+    "lang": "zh-CN",
+    "say": "猫",
+    "file": "e78cab-zh-CN.mp3"
+  },
+  {
+    "text": "门",
+    "lang": "zh-CN",
+    "say": "门",
+    "file": "e997a8-zh-CN.mp3"
+  },
+  {
+    "text": "明",
+    "lang": "zh-CN",
+    "say": "明",
+    "file": "e6988e-zh-CN.mp3"
+  },
+  {
+    "text": "木",
+    "lang": "zh-CN",
+    "say": "木",
+    "file": "e69ca8-zh-CN.mp3"
+  },
+  {
+    "text": "目",
+    "lang": "zh-CN",
+    "say": "目",
+    "file": "e79bae-zh-CN.mp3"
+  },
+  {
+    "text": "南",
+    "lang": "zh-CN",
+    "say": "南",
+    "file": "e58d97-zh-CN.mp3"
+  },
+  {
+    "text": "你",
+    "lang": "zh-CN",
+    "say": "你",
+    "file": "e4bda0-zh-CN.mp3"
+  },
+  {
+    "text": "鸟",
+    "lang": "zh-CN",
+    "say": "鸟",
+    "file": "e9b89f-zh-CN.mp3"
+  },
+  {
+    "text": "牛",
+    "lang": "zh-CN",
+    "say": "牛",
+    "file": "e7899b-zh-CN.mp3"
+  },
+  {
+    "text": "女",
+    "lang": "zh-CN",
+    "say": "女",
+    "file": "e5a5b3-zh-CN.mp3"
+  },
+  {
+    "text": "跑",
+    "lang": "zh-CN",
+    "say": "跑",
+    "file": "e8b791-zh-CN.mp3"
+  },
+  {
+    "text": "七",
+    "lang": "zh-CN",
+    "say": "七",
+    "file": "e4b883-zh-CN.mp3"
+  },
+  {
+    "text": "秋",
+    "lang": "zh-CN",
+    "say": "秋",
+    "file": "e7a78b-zh-CN.mp3"
+  },
+  {
+    "text": "去",
+    "lang": "zh-CN",
+    "say": "去",
+    "file": "e58ebb-zh-CN.mp3"
+  },
+  {
+    "text": "人",
+    "lang": "zh-CN",
+    "say": "人",
+    "file": "e4baba-zh-CN.mp3"
+  },
+  {
+    "text": "日",
+    "lang": "zh-CN",
+    "say": "日",
+    "file": "e697a5-zh-CN.mp3"
+  },
+  {
+    "text": "三",
+    "lang": "zh-CN",
+    "say": "三",
+    "file": "e4b889-zh-CN.mp3"
+  },
+  {
+    "text": "山",
+    "lang": "zh-CN",
+    "say": "山",
+    "file": "e5b1b1-zh-CN.mp3"
+  },
+  {
+    "text": "上",
+    "lang": "zh-CN",
+    "say": "上",
+    "file": "e4b88a-zh-CN.mp3"
+  },
+  {
+    "text": "十",
+    "lang": "zh-CN",
+    "say": "十",
+    "file": "e58d81-zh-CN.mp3"
+  },
+  {
+    "text": "食",
+    "lang": "zh-CN",
+    "say": "食",
+    "file": "e9a39f-zh-CN.mp3"
+  },
+  {
+    "text": "手",
+    "lang": "zh-CN",
+    "say": "手",
+    "file": "e6898b-zh-CN.mp3"
+  },
+  {
+    "text": "书",
+    "lang": "zh-CN",
+    "say": "书",
+    "file": "e4b9a6-zh-CN.mp3"
+  },
+  {
+    "text": "水",
+    "lang": "zh-CN",
+    "say": "水",
+    "file": "e6b0b4-zh-CN.mp3"
+  },
+  {
+    "text": "睡",
+    "lang": "zh-CN",
+    "say": "睡",
+    "file": "e79da1-zh-CN.mp3"
+  },
+  {
+    "text": "说",
+    "lang": "zh-CN",
+    "say": "说",
+    "file": "e8afb4-zh-CN.mp3"
+  },
+  {
+    "text": "四",
+    "lang": "zh-CN",
+    "say": "四",
+    "file": "e59b9b-zh-CN.mp3"
+  },
+  {
+    "text": "他",
+    "lang": "zh-CN",
+    "say": "他",
+    "file": "e4bb96-zh-CN.mp3"
+  },
+  {
+    "text": "天",
+    "lang": "zh-CN",
+    "say": "天",
+    "file": "e5a4a9-zh-CN.mp3"
+  },
+  {
+    "text": "田",
+    "lang": "zh-CN",
+    "say": "田",
+    "file": "e794b0-zh-CN.mp3"
+  },
+  {
+    "text": "听",
+    "lang": "zh-CN",
+    "say": "听",
+    "file": "e590ac-zh-CN.mp3"
+  },
+  {
+    "text": "土",
+    "lang": "zh-CN",
+    "say": "土",
+    "file": "e59c9f-zh-CN.mp3"
+  },
+  {
+    "text": "晚",
+    "lang": "zh-CN",
+    "say": "晚",
+    "file": "e6999a-zh-CN.mp3"
+  },
+  {
+    "text": "我",
+    "lang": "zh-CN",
+    "say": "我",
+    "file": "e68891-zh-CN.mp3"
+  },
+  {
+    "text": "五",
+    "lang": "zh-CN",
+    "say": "五",
+    "file": "e4ba94-zh-CN.mp3"
+  },
+  {
+    "text": "西",
+    "lang": "zh-CN",
+    "say": "西",
+    "file": "e8a5bf-zh-CN.mp3"
+  },
+  {
+    "text": "下",
+    "lang": "zh-CN",
+    "say": "下",
+    "file": "e4b88b-zh-CN.mp3"
+  },
+  {
+    "text": "夏",
+    "lang": "zh-CN",
+    "say": "夏",
+    "file": "e5a48f-zh-CN.mp3"
+  },
+  {
+    "text": "小",
+    "lang": "zh-CN",
+    "say": "小",
+    "file": "e5b08f-zh-CN.mp3"
+  },
+  {
+    "text": "校",
+    "lang": "zh-CN",
+    "say": "校",
+    "file": "e6a0a1-zh-CN.mp3"
+  },
+  {
+    "text": "笑",
+    "lang": "zh-CN",
+    "say": "笑",
+    "file": "e7ac91-zh-CN.mp3"
+  },
+  {
+    "text": "心",
+    "lang": "zh-CN",
+    "say": "心",
+    "file": "e5bf83-zh-CN.mp3"
+  },
+  {
+    "text": "星",
+    "lang": "zh-CN",
+    "say": "星",
+    "file": "e6989f-zh-CN.mp3"
+  },
+  {
+    "text": "学",
+    "lang": "zh-CN",
+    "say": "学",
+    "file": "e5ada6-zh-CN.mp3"
+  },
+  {
+    "text": "雪",
+    "lang": "zh-CN",
+    "say": "雪",
+    "file": "e99baa-zh-CN.mp3"
+  },
+  {
+    "text": "牙",
+    "lang": "zh-CN",
+    "say": "牙",
+    "file": "e78999-zh-CN.mp3"
+  },
+  {
+    "text": "羊",
+    "lang": "zh-CN",
+    "say": "羊",
+    "file": "e7be8a-zh-CN.mp3"
+  },
+  {
+    "text": "一",
+    "lang": "zh-CN",
+    "say": "一",
+    "file": "e4b880-zh-CN.mp3"
+  },
+  {
+    "text": "衣",
+    "lang": "zh-CN",
+    "say": "衣",
+    "file": "e8a1a3-zh-CN.mp3"
+  },
+  {
+    "text": "友",
+    "lang": "zh-CN",
+    "say": "友",
+    "file": "e58f8b-zh-CN.mp3"
+  },
+  {
+    "text": "鱼",
+    "lang": "zh-CN",
+    "say": "鱼",
+    "file": "e9b1bc-zh-CN.mp3"
+  },
+  {
+    "text": "雨",
+    "lang": "zh-CN",
+    "say": "雨",
+    "file": "e99ba8-zh-CN.mp3"
+  },
+  {
+    "text": "月",
+    "lang": "zh-CN",
+    "say": "月",
+    "file": "e69c88-zh-CN.mp3"
+  },
+  {
+    "text": "云",
+    "lang": "zh-CN",
+    "say": "云",
+    "file": "e4ba91-zh-CN.mp3"
+  },
+  {
+    "text": "早",
+    "lang": "zh-CN",
+    "say": "早",
+    "file": "e697a9-zh-CN.mp3"
+  },
+  {
+    "text": "中",
+    "lang": "zh-CN",
+    "say": "中",
+    "file": "e4b8ad-zh-CN.mp3"
+  },
+  {
+    "text": "子",
+    "lang": "zh-CN",
+    "say": "子",
+    "file": "e5ad90-zh-CN.mp3"
+  },
+  {
+    "text": "字",
+    "lang": "zh-CN",
+    "say": "字",
+    "file": "e5ad97-zh-CN.mp3"
+  },
+  {
+    "text": "走",
+    "lang": "zh-CN",
+    "say": "走",
+    "file": "e8b5b0-zh-CN.mp3"
+  },
+  {
+    "text": "ài",
+    "lang": "zh-CN",
+    "say": "爱",
+    "file": "c3a069-zh-CN.mp3"
+  },
+  {
+    "text": "áng",
+    "lang": "zh-CN",
+    "say": "昂",
+    "file": "c3a16e67-zh-CN.mp3"
+  },
+  {
+    "text": "bā",
+    "lang": "zh-CN",
+    "say": "八",
+    "file": "62c481-zh-CN.mp3"
+  },
+  {
+    "text": "bà",
+    "lang": "zh-CN",
+    "say": "爸",
+    "file": "62c3a0-zh-CN.mp3"
+  },
+  {
+    "text": "bái",
+    "lang": "zh-CN",
+    "say": "白",
+    "file": "62c3a169-zh-CN.mp3"
+  },
+  {
+    "text": "bǎi",
+    "lang": "zh-CN",
+    "say": "百",
+    "file": "62c78e69-zh-CN.mp3"
+  },
+  {
+    "text": "běi",
+    "lang": "zh-CN",
+    "say": "北",
+    "file": "62c49b69-zh-CN.mp3"
+  },
+  {
+    "text": "bù",
+    "lang": "zh-CN",
+    "say": "不",
+    "file": "62c3b9-zh-CN.mp3"
+  },
+  {
+    "text": "cǎo",
+    "lang": "zh-CN",
+    "say": "草",
+    "file": "63c78e6f-zh-CN.mp3"
+  },
+  {
+    "text": "chē",
+    "lang": "zh-CN",
+    "say": "车",
+    "file": "6368c493-zh-CN.mp3"
+  },
+  {
+    "text": "chī",
+    "lang": "zh-CN",
+    "say": "吃",
+    "file": "6368c4ab-zh-CN.mp3"
+  },
+  {
+    "text": "chóng",
+    "lang": "zh-CN",
+    "say": "虫",
+    "file": "6368c3b36e67-zh-CN.mp3"
+  },
+  {
+    "text": "chuán",
+    "lang": "zh-CN",
+    "say": "船",
+    "file": "636875c3a16e-zh-CN.mp3"
+  },
+  {
+    "text": "chūn",
+    "lang": "zh-CN",
+    "say": "春",
+    "file": "6368c5ab6e-zh-CN.mp3"
+  },
+  {
+    "text": "dǎ",
+    "lang": "zh-CN",
+    "say": "打",
+    "file": "64c78e-zh-CN.mp3"
+  },
+  {
+    "text": "dà",
+    "lang": "zh-CN",
+    "say": "大",
+    "file": "64c3a0-zh-CN.mp3"
+  },
+  {
+    "text": "diàn",
+    "lang": "zh-CN",
+    "say": "电",
+    "file": "6469c3a06e-zh-CN.mp3"
+  },
+  {
+    "text": "dōng",
+    "lang": "zh-CN",
+    "say": "东",
+    "file": "64c58d6e67-zh-CN.mp3"
+  },
+  {
+    "text": "ēn",
+    "lang": "zh-CN",
+    "say": "恩",
+    "file": "c4936e-zh-CN.mp3"
+  },
+  {
+    "text": "ěr",
+    "lang": "zh-CN",
+    "say": "耳",
+    "file": "c49b72-zh-CN.mp3"
+  },
+  {
+    "text": "èr",
+    "lang": "zh-CN",
+    "say": "二",
+    "file": "c3a872-zh-CN.mp3"
+  },
+  {
+    "text": "fā",
+    "lang": "zh-CN",
+    "say": "发",
+    "file": "66c481-zh-CN.mp3"
+  },
+  {
+    "text": "fēi",
+    "lang": "zh-CN",
+    "say": "飞",
+    "file": "66c49369-zh-CN.mp3"
+  },
+  {
+    "text": "fēng",
+    "lang": "zh-CN",
+    "say": "风",
+    "file": "66c4936e67-zh-CN.mp3"
+  },
+  {
+    "text": "gē",
+    "lang": "zh-CN",
+    "say": "哥",
+    "file": "67c493-zh-CN.mp3"
+  },
+  {
+    "text": "gè",
+    "lang": "zh-CN",
+    "say": "个",
+    "file": "67c3a8-zh-CN.mp3"
+  },
+  {
+    "text": "gǒu",
+    "lang": "zh-CN",
+    "say": "狗",
+    "file": "67c79275-zh-CN.mp3"
+  },
+  {
+    "text": "hǎi",
+    "lang": "zh-CN",
+    "say": "海",
+    "file": "68c78e69-zh-CN.mp3"
+  },
+  {
+    "text": "hǎo",
+    "lang": "zh-CN",
+    "say": "好",
+    "file": "68c78e6f-zh-CN.mp3"
+  },
+  {
+    "text": "hē",
+    "lang": "zh-CN",
+    "say": "喝",
+    "file": "68c493-zh-CN.mp3"
+  },
+  {
+    "text": "hé",
+    "lang": "zh-CN",
+    "say": "河",
+    "file": "68c3a9-zh-CN.mp3"
+  },
+  {
+    "text": "hóng",
+    "lang": "zh-CN",
+    "say": "红",
+    "file": "68c3b36e67-zh-CN.mp3"
+  },
+  {
+    "text": "huā",
+    "lang": "zh-CN",
+    "say": "花",
+    "file": "6875c481-zh-CN.mp3"
+  },
+  {
+    "text": "huǒ",
+    "lang": "zh-CN",
+    "say": "火",
+    "file": "6875c792-zh-CN.mp3"
+  },
+  {
+    "text": "jiā",
+    "lang": "zh-CN",
+    "say": "家",
+    "file": "6a69c481-zh-CN.mp3"
+  },
+  {
+    "text": "jīn",
+    "lang": "zh-CN",
+    "say": "金",
+    "file": "6ac4ab6e-zh-CN.mp3"
+  },
+  {
+    "text": "jiǔ",
+    "lang": "zh-CN",
+    "say": "九",
+    "file": "6a69c794-zh-CN.mp3"
+  },
+  {
+    "text": "kāi",
+    "lang": "zh-CN",
+    "say": "开",
+    "file": "6bc48169-zh-CN.mp3"
+  },
+  {
+    "text": "kàn",
+    "lang": "zh-CN",
+    "say": "看",
+    "file": "6bc3a06e-zh-CN.mp3"
+  },
+  {
+    "text": "kè",
+    "lang": "zh-CN",
+    "say": "课",
+    "file": "6bc3a8-zh-CN.mp3"
+  },
+  {
+    "text": "kǒu",
+    "lang": "zh-CN",
+    "say": "口",
+    "file": "6bc79275-zh-CN.mp3"
+  },
+  {
+    "text": "kū",
+    "lang": "zh-CN",
+    "say": "哭",
+    "file": "6bc5ab-zh-CN.mp3"
+  },
+  {
+    "text": "lǎ",
+    "lang": "zh-CN",
+    "say": "喇",
+    "file": "6cc78e-zh-CN.mp3"
+  },
+  {
+    "text": "lái",
+    "lang": "zh-CN",
+    "say": "来",
+    "file": "6cc3a169-zh-CN.mp3"
+  },
+  {
+    "text": "liù",
+    "lang": "zh-CN",
+    "say": "六",
+    "file": "6c69c3b9-zh-CN.mp3"
+  },
+  {
+    "text": "lüè",
+    "lang": "zh-CN",
+    "say": "略",
+    "file": "6cc3bcc3a8-zh-CN.mp3"
+  },
+  {
+    "text": "mā",
+    "lang": "zh-CN",
+    "say": "妈",
+    "file": "6dc481-zh-CN.mp3"
+  },
+  {
+    "text": "má",
+    "lang": "zh-CN",
+    "say": "麻",
+    "file": "6dc3a1-zh-CN.mp3"
+  },
+  {
+    "text": "mǎ",
+    "lang": "zh-CN",
+    "say": "马",
+    "file": "6dc78e-zh-CN.mp3"
+  },
+  {
+    "text": "mà",
+    "lang": "zh-CN",
+    "say": "骂",
+    "file": "6dc3a0-zh-CN.mp3"
+  },
+  {
+    "text": "māo",
+    "lang": "zh-CN",
+    "say": "猫",
+    "file": "6dc4816f-zh-CN.mp3"
+  },
+  {
+    "text": "mén",
+    "lang": "zh-CN",
+    "say": "门",
+    "file": "6dc3a96e-zh-CN.mp3"
+  },
+  {
+    "text": "míng",
+    "lang": "zh-CN",
+    "say": "明",
+    "file": "6dc3ad6e67-zh-CN.mp3"
+  },
+  {
+    "text": "mù",
+    "lang": "zh-CN",
+    "say": "目",
+    "file": "6dc3b9-zh-CN.mp3"
+  },
+  {
+    "text": "nà",
+    "lang": "zh-CN",
+    "say": "那",
+    "file": "6ec3a0-zh-CN.mp3"
+  },
+  {
+    "text": "nán",
+    "lang": "zh-CN",
+    "say": "南",
+    "file": "6ec3a16e-zh-CN.mp3"
+  },
+  {
+    "text": "nǐ",
+    "lang": "zh-CN",
+    "say": "你",
+    "file": "6ec790-zh-CN.mp3"
+  },
+  {
+    "text": "niǎo",
+    "lang": "zh-CN",
+    "say": "鸟",
+    "file": "6e69c78e6f-zh-CN.mp3"
+  },
+  {
+    "text": "niú",
+    "lang": "zh-CN",
+    "say": "牛",
+    "file": "6e69c3ba-zh-CN.mp3"
+  },
+  {
+    "text": "nǚ",
+    "lang": "zh-CN",
+    "say": "女",
+    "file": "6ec79a-zh-CN.mp3"
+  },
+  {
+    "text": "pá",
+    "lang": "zh-CN",
+    "say": "爬",
+    "file": "70c3a1-zh-CN.mp3"
+  },
+  {
+    "text": "pǎo",
+    "lang": "zh-CN",
+    "say": "跑",
+    "file": "70c78e6f-zh-CN.mp3"
+  },
+  {
+    "text": "qī",
+    "lang": "zh-CN",
+    "say": "七",
+    "file": "71c4ab-zh-CN.mp3"
+  },
+  {
+    "text": "qiū",
+    "lang": "zh-CN",
+    "say": "秋",
+    "file": "7169c5ab-zh-CN.mp3"
+  },
+  {
+    "text": "qù",
+    "lang": "zh-CN",
+    "say": "去",
+    "file": "71c3b9-zh-CN.mp3"
+  },
+  {
+    "text": "rén",
+    "lang": "zh-CN",
+    "say": "人",
+    "file": "72c3a96e-zh-CN.mp3"
+  },
+  {
+    "text": "rì",
+    "lang": "zh-CN",
+    "say": "日",
+    "file": "72c3ac-zh-CN.mp3"
+  },
+  {
+    "text": "sān",
+    "lang": "zh-CN",
+    "say": "三",
+    "file": "73c4816e-zh-CN.mp3"
+  },
+  {
+    "text": "shān",
+    "lang": "zh-CN",
+    "say": "山",
+    "file": "7368c4816e-zh-CN.mp3"
+  },
+  {
+    "text": "shàng",
+    "lang": "zh-CN",
+    "say": "上",
+    "file": "7368c3a06e67-zh-CN.mp3"
+  },
+  {
+    "text": "shí",
+    "lang": "zh-CN",
+    "say": "十",
+    "file": "7368c3ad-zh-CN.mp3"
+  },
+  {
+    "text": "shǒu",
+    "lang": "zh-CN",
+    "say": "手",
+    "file": "7368c79275-zh-CN.mp3"
+  },
+  {
+    "text": "shū",
+    "lang": "zh-CN",
+    "say": "书",
+    "file": "7368c5ab-zh-CN.mp3"
+  },
+  {
+    "text": "shuǐ",
+    "lang": "zh-CN",
+    "say": "水",
+    "file": "736875c790-zh-CN.mp3"
+  },
+  {
+    "text": "shuì",
+    "lang": "zh-CN",
+    "say": "睡",
+    "file": "736875c3ac-zh-CN.mp3"
+  },
+  {
+    "text": "shuō",
+    "lang": "zh-CN",
+    "say": "说",
+    "file": "736875c58d-zh-CN.mp3"
+  },
+  {
+    "text": "sì",
+    "lang": "zh-CN",
+    "say": "四",
+    "file": "73c3ac-zh-CN.mp3"
+  },
+  {
+    "text": "tā",
+    "lang": "zh-CN",
+    "say": "他",
+    "file": "74c481-zh-CN.mp3"
+  },
+  {
+    "text": "tiān",
+    "lang": "zh-CN",
+    "say": "天",
+    "file": "7469c4816e-zh-CN.mp3"
+  },
+  {
+    "text": "tián",
+    "lang": "zh-CN",
+    "say": "田",
+    "file": "7469c3a16e-zh-CN.mp3"
+  },
+  {
+    "text": "tīng",
+    "lang": "zh-CN",
+    "say": "听",
+    "file": "74c4ab6e67-zh-CN.mp3"
+  },
+  {
+    "text": "tǔ",
+    "lang": "zh-CN",
+    "say": "土",
+    "file": "74c794-zh-CN.mp3"
+  },
+  {
+    "text": "wǎn",
+    "lang": "zh-CN",
+    "say": "晚",
+    "file": "77c78e6e-zh-CN.mp3"
+  },
+  {
+    "text": "wǒ",
+    "lang": "zh-CN",
+    "say": "我",
+    "file": "77c792-zh-CN.mp3"
+  },
+  {
+    "text": "wǔ",
+    "lang": "zh-CN",
+    "say": "五",
+    "file": "77c794-zh-CN.mp3"
+  },
+  {
+    "text": "xī",
+    "lang": "zh-CN",
+    "say": "西",
+    "file": "78c4ab-zh-CN.mp3"
+  },
+  {
+    "text": "xià",
+    "lang": "zh-CN",
+    "say": "下",
+    "file": "7869c3a0-zh-CN.mp3"
+  },
+  {
+    "text": "xiǎo",
+    "lang": "zh-CN",
+    "say": "小",
+    "file": "7869c78e6f-zh-CN.mp3"
+  },
+  {
+    "text": "xiào",
+    "lang": "zh-CN",
+    "say": "校",
+    "file": "7869c3a06f-zh-CN.mp3"
+  },
+  {
+    "text": "xīn",
+    "lang": "zh-CN",
+    "say": "心",
+    "file": "78c4ab6e-zh-CN.mp3"
+  },
+  {
+    "text": "xīng",
+    "lang": "zh-CN",
+    "say": "星",
+    "file": "78c4ab6e67-zh-CN.mp3"
+  },
+  {
+    "text": "xué",
+    "lang": "zh-CN",
+    "say": "学",
+    "file": "7875c3a9-zh-CN.mp3"
+  },
+  {
+    "text": "xuě",
+    "lang": "zh-CN",
+    "say": "雪",
+    "file": "7875c49b-zh-CN.mp3"
+  },
+  {
+    "text": "yá",
+    "lang": "zh-CN",
+    "say": "牙",
+    "file": "79c3a1-zh-CN.mp3"
+  },
+  {
+    "text": "yáng",
+    "lang": "zh-CN",
+    "say": "羊",
+    "file": "79c3a16e67-zh-CN.mp3"
+  },
+  {
+    "text": "yī",
+    "lang": "zh-CN",
+    "say": "一",
+    "file": "79c4ab-zh-CN.mp3"
+  },
+  {
+    "text": "yǒu",
+    "lang": "zh-CN",
+    "say": "友",
+    "file": "79c79275-zh-CN.mp3"
+  },
+  {
+    "text": "yú",
+    "lang": "zh-CN",
+    "say": "鱼",
+    "file": "79c3ba-zh-CN.mp3"
+  },
+  {
+    "text": "yǔ",
+    "lang": "zh-CN",
+    "say": "雨",
+    "file": "79c794-zh-CN.mp3"
+  },
+  {
+    "text": "yuè",
+    "lang": "zh-CN",
+    "say": "月",
+    "file": "7975c3a8-zh-CN.mp3"
+  },
+  {
+    "text": "yún",
+    "lang": "zh-CN",
+    "say": "云",
+    "file": "79c3ba6e-zh-CN.mp3"
+  },
+  {
+    "text": "zǎo",
+    "lang": "zh-CN",
+    "say": "早",
+    "file": "7ac78e6f-zh-CN.mp3"
+  },
+  {
+    "text": "zhōng",
+    "lang": "zh-CN",
+    "say": "中",
+    "file": "7a68c58d6e67-zh-CN.mp3"
+  },
+  {
+    "text": "zǐ",
+    "lang": "zh-CN",
+    "say": "子",
+    "file": "7ac790-zh-CN.mp3"
+  },
+  {
+    "text": "zì",
+    "lang": "zh-CN",
+    "say": "字",
+    "file": "7ac3ac-zh-CN.mp3"
+  },
+  {
+    "text": "zǒu",
+    "lang": "zh-CN",
+    "say": "走",
+    "file": "7ac79275-zh-CN.mp3"
+  }
+]

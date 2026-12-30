@@ -1,0 +1,239 @@
+[
+  {
+    "kind": "bark",
+    "bark": "excited",
+    "file": "tuantuan-bark-excited.mp3"
+  },
+  {
+    "kind": "bark",
+    "bark": "happy",
+    "file": "tuantuan-bark-happy.mp3"
+  },
+  {
+    "kind": "bark",
+    "bark": "soft",
+    "file": "tuantuan-bark-soft.mp3"
+  },
+  {
+    "kind": "speech",
+    "speaker": "doudou",
+    "text": "一颗、两颗、三颗……团团你也来数呀！",
+    "file": "doudou-e4b880e9a297e38081e4b8a4e9a297e38081e4b889e9a297e280a6e280a6e59ba2e59ba2e4bda0e4b99fe69da5e695b0e59180efbc81.mp3"
+  },
+  {
+    "kind": "speech",
+    "speaker": "doudou",
+    "text": "不管走到哪，回家的路你都认得，对不对？",
+    "file": "doudou-e4b88de7aea1e8b5b0e588b0e593aaefbc8ce59b9ee5aeb6e79a84e8b7afe4bda0e983bde8aea4e5be97efbc8ce5afb9e4b88de5afb9efbc9f.mp3"
+  },
+  {
+    "kind": "speech",
+    "speaker": "doudou",
+    "text": "今天的任务完成啦！",
+    "file": "doudou-e4bb8ae5a4a9e79a84e4bbbbe58aa1e5ae8ce68890e595a6efbc81.mp3"
+  },
+  {
+    "kind": "speech",
+    "speaker": "doudou",
+    "text": "哇，团团穿这个真好看！",
+    "file": "doudou-e59387efbc8ce59ba2e59ba2e7a9bfe8bf99e4b8aae79c9fe5a5bde79c8befbc81.mp3"
+  },
+  {
+    "kind": "speech",
+    "speaker": "doudou",
+    "text": "哇，这朵花开得真好看！",
+    "file": "doudou-e59387efbc8ce8bf99e69cb5e88ab1e5bc80e5be97e79c9fe5a5bde79c8befbc81.mp3"
+  },
+  {
+    "kind": "speech",
+    "speaker": "doudou",
+    "text": "哎呀，辫子又跑掉了！",
+    "file": "doudou-e5938ee59180efbc8ce8beabe5ad90e58f88e8b791e68e89e4ba86efbc81.mp3"
+  },
+  {
+    "kind": "speech",
+    "speaker": "doudou",
+    "text": "团团找到小贝壳啦！",
+    "file": "doudou-e59ba2e59ba2e689bee588b0e5b08fe8b49de5a3b3e595a6efbc81.mp3"
+  },
+  {
+    "kind": "speech",
+    "speaker": "doudou",
+    "text": "团团最舒服啦，再摸摸～",
+    "file": "doudou-e59ba2e59ba2e69c80e88892e69c8de595a6efbc8ce5868de691b8e691b8efbd9e.mp3"
+  },
+  {
+    "kind": "speech",
+    "speaker": "doudou",
+    "text": "团团，你想不想去看看桥那边？",
+    "file": "doudou-e59ba2e59ba2efbc8ce4bda0e683b3e4b88de683b3e58ebbe79c8be79c8be6a1a5e982a3e8beb9efbc9f.mp3"
+  },
+  {
+    "kind": "speech",
+    "speaker": "doudou",
+    "text": "团团，开饭啦！",
+    "file": "doudou-e59ba2e59ba2efbc8ce5bc80e9a5ade595a6efbc81.mp3"
+  },
+  {
+    "kind": "speech",
+    "speaker": "doudou",
+    "text": "团团，我们去踩一串爪印吧！",
+    "file": "doudou-e59ba2e59ba2efbc8ce68891e4bbace58ebbe8b8a9e4b880e4b8b2e788aae58db0e590a7efbc81.mp3"
+  },
+  {
+    "kind": "speech",
+    "speaker": "doudou",
+    "text": "团团，我们说好啦：先数清果园的苹果，再去码头看海！",
+    "file": "doudou-e59ba2e59ba2efbc8ce68891e4bbace8afb4e5a5bde595a6efbc9ae58588e695b0e6b885e69e9ce59bade79a84e88bb9e69e9cefbc8ce5868de58ebbe7a081e5a4b4e79c8be6b5b7efbc81.mp3"
+  },
+  {
+    "kind": "speech",
+    "speaker": "doudou",
+    "text": "太棒啦！你答对了！",
+    "file": "doudou-e5a4aae6a392e595a6efbc81e4bda0e7ad94e5afb9e4ba86efbc81.mp3"
+  },
+  {
+    "kind": "speech",
+    "speaker": "doudou",
+    "text": "尾巴不算苹果，不过可以算一次拥抱！",
+    "file": "doudou-e5b0bee5b7b4e4b88de7ae97e88bb9e69e9cefbc8ce4b88de8bf87e58fafe4bba5e7ae97e4b880e6aca1e68ba5e68ab1efbc81.mp3"
+  },
+  {
+    "kind": "speech",
+    "speaker": "doudou",
+    "text": "我们一起去数苹果吧！",
+    "file": "doudou-e68891e4bbace4b880e8b5b7e58ebbe695b0e88bb9e69e9ce590a7efbc81.mp3"
+  },
+  {
+    "kind": "speech",
+    "speaker": "doudou",
+    "text": "我们先看数字，再看一共是多少。",
+    "file": "doudou-e68891e4bbace58588e79c8be695b0e5ad97efbc8ce5868de79c8be4b880e585b1e698afe5a49ae5b091e38082.mp3"
+  },
+  {
+    "kind": "speech",
+    "speaker": "doudou",
+    "text": "我们到啦！",
+    "file": "doudou-e68891e4bbace588b0e595a6efbc81.mp3"
+  },
+  {
+    "kind": "speech",
+    "speaker": "doudou",
+    "text": "我把做好的玉米汤留在碗边，等你醒了再吃。",
+    "file": "doudou-e68891e68a8ae5819ae5a5bde79a84e78e89e7b1b3e6b1a4e79599e59ca8e7a297e8beb9efbc8ce7ad89e4bda0e98692e4ba86e5868de59083e38082.mp3"
+  },
+  {
+    "kind": "speech",
+    "speaker": "doudou",
+    "text": "我最喜欢和你一起玩！",
+    "file": "doudou-e68891e69c80e5969ce6aca2e5928ce4bda0e4b880e8b5b7e78ea9efbc81.mp3"
+  },
+  {
+    "kind": "speech",
+    "speaker": "doudou",
+    "text": "数对啦！船长猫会送我们一颗小贝壳。",
+    "file": "doudou-e695b0e5afb9e595a6efbc81e888b9e995bfe78cabe4bc9ae98081e68891e4bbace4b880e9a297e5b08fe8b49de5a3b3e38082.mp3"
+  },
+  {
+    "kind": "speech",
+    "speaker": "doudou",
+    "text": "晒过太阳的垫子软软的，团团最喜欢在这里打盹。",
+    "file": "doudou-e69992e8bf87e5a4aae998b3e79a84e59eabe5ad90e8bdafe8bdafe79a84efbc8ce59ba2e59ba2e69c80e5969ce6aca2e59ca8e8bf99e9878ce68993e79bb9e38082.mp3"
+  },
+  {
+    "kind": "speech",
+    "speaker": "doudou",
+    "text": "没关系，我们再试一次～",
+    "file": "doudou-e6b2a1e585b3e7b3bbefbc8ce68891e4bbace5868de8af95e4b880e6aca1efbd9e.mp3"
+  },
+  {
+    "kind": "speech",
+    "speaker": "doudou",
+    "text": "玩够啦，我们坐船回主岛！",
+    "file": "doudou-e78ea9e5a49fe595a6efbc8ce68891e4bbace59d90e888b9e59b9ee4b8bbe5b29befbc81.mp3"
+  },
+  {
+    "kind": "speech",
+    "speaker": "doudou",
+    "text": "要去找团团玩吗？",
+    "file": "doudou-e8a681e58ebbe689bee59ba2e59ba2e78ea9e59097efbc9f.mp3"
+  },
+  {
+    "kind": "speech",
+    "speaker": "narrator",
+    "text": "东边果园的苹果圆圆的，是豆豆带团团数数的地方。",
+    "file": "narrator-e4b89ce8beb9e69e9ce59bade79a84e88bb9e69e9ce59c86e59c86e79a84efbc8ce698afe8b186e8b186e5b8a6e59ba2e59ba2e695b0e695b0e79a84e59cb0e696b9e38082.mp3"
+  },
+  {
+    "kind": "speech",
+    "speaker": "narrator",
+    "text": "南边沙滩的小摊摆着一元硬币和五元纸币。",
+    "file": "narrator-e58d97e8beb9e6b299e6bba9e79a84e5b08fe6918ae69186e79d80e4b880e58583e7a1ace5b881e5928ce4ba94e58583e7bab8e5b881e38082.mp3"
+  },
+  {
+    "kind": "speech",
+    "speaker": "narrator",
+    "text": "团团已经在门口等她了，尾巴摇得像小扇子。",
+    "file": "narrator-e59ba2e59ba2e5b7b2e7bb8fe59ca8e997a8e58fa3e7ad89e5a5b9e4ba86efbc8ce5b0bee5b7b4e69187e5be97e5838fe5b08fe68987e5ad90e38082.mp3"
+  },
+  {
+    "kind": "speech",
+    "speaker": "narrator",
+    "text": "团团把爪子搭在桥栏上，说自己会一直跟着。",
+    "file": "narrator-e59ba2e59ba2e68a8ae788aae5ad90e690ade59ca8e6a1a5e6a08fe4b88aefbc8ce8afb4e887aae5b7b1e4bc9ae4b880e79bb4e8b79fe79d80e38082.mp3"
+  },
+  {
+    "kind": "speech",
+    "speaker": "narrator",
+    "text": "团团数着数着，会把自己的尾巴也算进去。",
+    "file": "narrator-e59ba2e59ba2e695b0e79d80e695b0e79d80efbc8ce4bc9ae68a8ae887aae5b7b1e79a84e5b0bee5b7b4e4b99fe7ae97e8bf9be58ebbe38082.mp3"
+  },
+  {
+    "kind": "speech",
+    "speaker": "narrator",
+    "text": "团团的家在小岛东头，门口有一块爪印。",
+    "file": "narrator-e59ba2e59ba2e79a84e5aeb6e59ca8e5b08fe5b29be4b89ce5a4b4efbc8ce997a8e58fa3e69c89e4b880e59d97e788aae58db0e38082.mp3"
+  },
+  {
+    "kind": "speech",
+    "speaker": "narrator",
+    "text": "她把辫子扎好，才跑去广场的星星喷泉洗脸。",
+    "file": "narrator-e5a5b9e68a8ae8beabe5ad90e6898ee5a5bdefbc8ce6898de8b791e58ebbe5b9bfe59cbae79a84e6989fe6989fe596b7e6b389e6b497e884b8e38082.mp3"
+  },
+  {
+    "kind": "speech",
+    "speaker": "narrator",
+    "text": "清晨的小岛安安静静，豆豆的辫子还是乱的。",
+    "file": "narrator-e6b885e699a8e79a84e5b08fe5b29be5ae89e5ae89e99d99e99d99efbc8ce8b186e8b186e79a84e8beabe5ad90e8bf98e698afe4b9b1e79a84e38082.mp3"
+  },
+  {
+    "kind": "speech",
+    "speaker": "narrator",
+    "text": "西边的桥通向岛外，要等豆豆长大一点才能出发。",
+    "file": "narrator-e8a5bfe8beb9e79a84e6a1a5e9809ae59091e5b29be5a496efbc8ce8a681e7ad89e8b186e8b186e995bfe5a4a7e4b880e782b9e6898de883bde587bae58f91e38082.mp3"
+  },
+  {
+    "kind": "speech",
+    "speaker": "narrator",
+    "text": "豆豆把漂亮的贝壳排成一排。",
+    "file": "narrator-e8b186e8b186e68a8ae6bc82e4baaee79a84e8b49de5a3b3e68e92e68890e4b880e68e92e38082.mp3"
+  },
+  {
+    "kind": "speech",
+    "speaker": "narrator",
+    "text": "豆豆放轻脚步，怕吵醒它。",
+    "file": "narrator-e8b186e8b186e694bee8bdbbe8849ae6ada5efbc8ce68095e590b5e98692e5ae83e38082.mp3"
+  },
+  {
+    "kind": "speech",
+    "speaker": "narrator",
+    "text": "豆豆教团团认钱，团团听得歪着脑袋。",
+    "file": "narrator-e8b186e8b186e69599e59ba2e59ba2e8aea4e992b1efbc8ce59ba2e59ba2e590ace5be97e6adaae79d80e88491e8a28be38082.mp3"
+  },
+  {
+    "kind": "speech",
+    "speaker": "narrator",
+    "text": "贝壳湾很小，没有题目，只有沙和海。",
+    "file": "narrator-e8b49de5a3b3e6b9bee5be88e5b08fefbc8ce6b2a1e69c89e9a298e79baeefbc8ce58faae69c89e6b299e5928ce6b5b7e38082.mp3"
+  }
+]

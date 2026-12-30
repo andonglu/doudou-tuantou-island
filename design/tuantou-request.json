@@ -1,0 +1,15 @@
+{
+  "requests": [
+    {
+      "output_file": "tuantou-design",
+      "aspect_ratio": "3:4",
+      "prompt": "Create an original high-quality 3D character design for a casual raising-game pet: a small fluffy puppy named Tuantou. 图1 supplies the puppy subject and its identity cues (dark coat, floppy ears, pale muzzle area); use it only as subject reference and design a completely new face and new body proportions.\n\nStyle: premium 3D render combining a soft plush-toy surface with a matte clay figurine; cute, warm, clean, with a distinctive original character silhouette; studio product-shot quality; matte materials.\n\nForm: the head is about 60% of the total height with a rounded dome crown; two wide soft droopy ears spreading outward naturally; a small compact body; short clearly separated limbs; rounded paws; standing naturally on all four legs.\n\nFace: bright eyes set at a natural distance with only a couple of tiny catchlights; a soft cream-colored muzzle region; a small dark nose; mouth corners turned up very slightly; calm friendly expression.\n\nFur: the black coat is rendered with deep charcoal, muted grey-violet and a soft rim light so the fur reads with depth and never as one flat pure-black mass.\n\nThe puppy wears a teal-green collar around its neck.\n\nImage: exactly one character, full body including all paws, standing, front view turned slightly three-quarter; soft even studio lighting; clean plain very light background; no text, no props, no floor and no scenery; the character is fully inside the frame, centered, with generous empty margin around it.\n\nDesign target: the ears, eyes, cream muzzle, collar and body silhouette must stay clearly readable when the character is scaled down to 108 pixels tall.",
+      "reference_images": [
+        {
+          "url": "https://matrix-internal-cn.oss-cn-shanghai.aliyuncs.com/user_file_upload_tmp/2026-12-27/e8239039-5e79-4063-8156-4d98e3fc32f7.png",
+          "mime_type": "image/png"
+        }
+      ]
+    }
+  ]
+}
