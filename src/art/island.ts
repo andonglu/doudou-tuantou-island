@@ -55,18 +55,16 @@ function meadow(ctx: Ctx) {
   g.addColorStop(1, P('#62be4c'))
   ctx.fillStyle = g
   ctx.fillRect(0, 0, 1280, 720)
+  // V1.0：大块柔和明暗补丁营造草地起伏，不撒颗粒点。
   const rnd = mulberry32(21)
-  for (let i = 0; i < 42; i++) {
-    ctx.globalAlpha = 0.3
+  for (let i = 0; i < 26; i++) {
+    ctx.globalAlpha = 0.16
     ctx.fillStyle = rnd() > 0.5 ? P('#c8f5a4') : P('#5aaa46')
     ctx.beginPath()
-    ctx.ellipse(rnd() * 1280, rnd() * 720, 50 + rnd() * 130, 16 + rnd() * 34, 0, 0, Math.PI * 2)
+    ctx.ellipse(rnd() * 1280, rnd() * 720, 70 + rnd() * 150, 22 + rnd() * 42, 0, 0, Math.PI * 2)
     ctx.fill()
   }
   ctx.globalAlpha = 1
-  for (let i = 0; i < 90; i++) {
-    ball(ctx, rnd() * 1280, rnd() * 720, 2 + rnd() * 2.4, rnd() > 0.45 ? P('#9adf78') : P('#4f9a3e'), 0.62)
-  }
 }
 
 function flower(ctx: Ctx, x: number, y: number, color: string, s = 1) {
@@ -127,7 +125,7 @@ function windowBox(ctx: Ctx, x: number, y: number, w: number, h: number) {
   g.addColorStop(1, P('#8fd4f2'))
   ctx.fillStyle = g
   ctx.fill()
-  ctx.fillStyle = 'rgba(255,255,255,0.45)'
+  ctx.fillStyle = 'rgba(255,255,255,0.3)'
   roundRect(ctx, x + 3, y + 3, w * 0.34, h * 0.28, 4)
   ctx.fill()
   ctx.strokeStyle = P('#c98a4b')

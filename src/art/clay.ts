@@ -30,53 +30,47 @@ export function ball(ctx: Ctx, x: number, y: number, r: number, color: string, s
   if (r <= 0.4) return
   const rx = r
   const ry = Math.max(0.6, r * squash)
+  // V1.0 宽而柔的顶部漫射光：亮区覆盖左上大半面，不出现塑料珠点高光。
   const g = ctx.createRadialGradient(
-    x - rx * 0.34,
-    y - ry * 0.4,
-    Math.max(0.4, r * 0.08),
-    x + rx * 0.08,
-    y + ry * 0.12,
-    Math.max(1, Math.max(rx, ry) * 1.08)
+    x - rx * 0.38,
+    y - ry * 0.48,
+    Math.max(0.4, r * 0.1),
+    x + rx * 0.1,
+    y + ry * 0.16,
+    Math.max(1, Math.max(rx, ry) * 1.22)
   )
-  g.addColorStop(0, tint(color, 0.72))
-  g.addColorStop(0.2, tint(color, 0.26))
-  g.addColorStop(0.52, color)
-  g.addColorStop(0.8, shade(color, 0.22))
-  g.addColorStop(1, shade(color, 0.38))
+  g.addColorStop(0, tint(color, 0.46))
+  g.addColorStop(0.34, tint(color, 0.14))
+  g.addColorStop(0.62, color)
+  g.addColorStop(0.85, shade(color, 0.12))
+  g.addColorStop(1, shade(color, 0.26))
   ctx.fillStyle = g
   ctx.beginPath()
   ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2)
   ctx.fill()
-  if (r > 3.6) {
-    ctx.fillStyle = 'rgba(255,255,255,0.28)'
-    ctx.beginPath()
-    ctx.ellipse(x - rx * 0.32, y - ry * 0.36, rx * 0.26, ry * 0.15, -0.65, 0, Math.PI * 2)
-    ctx.fill()
-    ctx.fillStyle = 'rgba(255,255,255,0.12)'
-    ctx.beginPath()
-    ctx.ellipse(x - rx * 0.08, y - ry * 0.12, rx * 0.11, ry * 0.065, -0.4, 0, Math.PI * 2)
-    ctx.fill()
-  }
 }
 
-/** 躺在地面上的圆饼，适合石头、水面和飞盘。 */
+/** 躺在地面上的圆饼，适合石头、水面和飞盘。V1.0：去硬描边，柔渐变 + 弱顶光。 */
 export function disc(ctx: Ctx, x: number, y: number, rx: number, ry: number, color: string): void {
-  const g = ctx.createRadialGradient(x - rx * 0.15, y - ry * 0.45, rx * 0.05, x, y + ry * 0.1, Math.max(rx, ry))
-  g.addColorStop(0, tint(color, 0.42))
-  g.addColorStop(0.55, color)
-  g.addColorStop(1, shade(color, 0.32))
+  const g = ctx.createRadialGradient(x - rx * 0.2, y - ry * 0.5, rx * 0.08, x, y + ry * 0.12, Math.max(rx, ry) * 1.05)
+  g.addColorStop(0, tint(color, 0.3))
+  g.addColorStop(0.6, color)
+  g.addColorStop(1, shade(color, 0.18))
   ctx.fillStyle = g
   ctx.beginPath()
   ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2)
   ctx.fill()
-  ctx.strokeStyle = shade(color, 0.16)
-  ctx.lineWidth = Math.max(1.2, rx * 0.035)
-  ctx.stroke()
-  ctx.strokeStyle = 'rgba(255,255,255,0.3)'
-  ctx.lineWidth = Math.max(1, rx * 0.025)
+}
+
+/** 大面积地面（草地/广场/沙地）：干净的柔渐变椭圆，无描边无高光弧。 */
+export function softDisc(ctx: Ctx, x: number, y: number, rx: number, ry: number, top: string, bottom: string): void {
+  const g = ctx.createRadialGradient(x - rx * 0.18, y - ry * 0.55, Math.max(rx, ry) * 0.1, x, y, Math.max(rx, ry) * 1.15)
+  g.addColorStop(0, top)
+  g.addColorStop(1, bottom)
+  ctx.fillStyle = g
   ctx.beginPath()
-  ctx.ellipse(x - rx * 0.05, y - ry * 0.2, rx * 0.62, ry * 0.38, 0, Math.PI * 1.05, Math.PI * 1.9)
-  ctx.stroke()
+  ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2)
+  ctx.fill()
 }
 
 /**
@@ -115,31 +109,22 @@ export function roundRect(ctx: Ctx, x: number, y: number, w: number, h: number, 
   ctx.closePath()
 }
 
-/** 有厚度的圆角黏土板，右下能看到暗面。 */
+/** 有厚度的圆角黏土板。V1.0：厚度边收浅、顶面亮区更宽，像软陶砖而不是硬塑料片。 */
 export function slab(ctx: Ctx, x: number, y: number, w: number, h: number, r: number, color: string, depth = 12): void {
   if (w < 2 || h < 2) return
-  roundRect(ctx, x + depth * 0.55, y + depth * 0.42, w, h, r)
-  ctx.fillStyle = shade(color, 0.38)
+  roundRect(ctx, x + depth * 0.4, y + depth * 0.5, w, h, r)
+  ctx.fillStyle = shade(color, 0.26)
   ctx.fill()
-  roundRect(ctx, x + depth * 0.15, y + depth * 0.55, w, h, r)
-  ctx.fillStyle = shade(color, 0.22)
+  roundRect(ctx, x + depth * 0.12, y + depth * 0.3, w, h, r)
+  ctx.fillStyle = shade(color, 0.12)
   ctx.fill()
   roundRect(ctx, x, y, w, h, r)
-  const g = ctx.createLinearGradient(x, y, x + w * 0.2, y + h)
-  g.addColorStop(0, tint(color, 0.34))
-  g.addColorStop(0.45, color)
-  g.addColorStop(1, shade(color, 0.16))
+  const g = ctx.createLinearGradient(x, y - h * 0.2, x + w * 0.25, y + h)
+  g.addColorStop(0, tint(color, 0.3))
+  g.addColorStop(0.5, color)
+  g.addColorStop(1, shade(color, 0.1))
   ctx.fillStyle = g
   ctx.fill()
-  ctx.save()
-  roundRect(ctx, x, y, w, h, r)
-  ctx.clip()
-  const sheen = ctx.createLinearGradient(x, y, x + w * 0.85, y + h)
-  sheen.addColorStop(0, 'rgba(255,255,255,0.28)')
-  sheen.addColorStop(0.42, 'rgba(255,255,255,0)')
-  ctx.fillStyle = sheen
-  ctx.fillRect(x, y, w, h)
-  ctx.restore()
 }
 
 function roofOutline(ctx: Ctx, x: number, y: number, w: number, h: number): void {
@@ -160,16 +145,16 @@ export function roof(ctx: Ctx, x: number, y: number, w: number, h: number, color
   ctx.fill()
   ctx.restore()
   roofOutline(ctx, x, y, w, h)
-  const g = ctx.createLinearGradient(x, y, x + w * 0.15, y + h)
-  g.addColorStop(0, tint(color, 0.42))
-  g.addColorStop(0.46, color)
-  g.addColorStop(1, shade(color, 0.26))
+  const g = ctx.createLinearGradient(x, y - h * 0.3, x + w * 0.2, y + h)
+  g.addColorStop(0, tint(color, 0.36))
+  g.addColorStop(0.5, color)
+  g.addColorStop(1, shade(color, 0.18))
   ctx.fillStyle = g
   ctx.fill()
   ctx.save()
   roofOutline(ctx, x, y, w, h)
   ctx.clip()
-  ctx.strokeStyle = 'rgba(255,255,255,0.35)'
+  ctx.strokeStyle = 'rgba(255,255,255,0.22)'
   ctx.lineWidth = Math.max(3, w * 0.025)
   ctx.lineCap = 'round'
   ctx.beginPath()
@@ -225,23 +210,22 @@ export function paintPath(ctx: Ctx, d: string, color: string, x: number, y: numb
   ctx.fill(p)
 }
 
-/** 沙土或发光小路。d 是 SVG 路径。 */
-export function clayRoad(ctx: Ctx, d: string, width: number, edge = '#e4c48c', fill = '#f7e6b8'): void {
+/** 沙土或发光小路。d 是 SVG 路径。V1.0：软阴影收边，去掉白色高光线。 */
+export function clayRoad(ctx: Ctx, d: string, width: number, edge = '#E9CD9C', fill = '#F6E7BE'): void {
   const p = new Path2D(d)
   ctx.save()
   ctx.lineCap = 'round'
   ctx.lineJoin = 'round'
-  ctx.strokeStyle = 'rgba(80, 54, 24, 0.16)'
-  ctx.lineWidth = width + 16
+  ctx.filter = `blur(${Math.max(3, width * 0.08)}px)`
+  ctx.strokeStyle = 'rgba(89, 70, 56, 0.14)'
+  ctx.lineWidth = width + 14
   ctx.stroke(p)
+  ctx.filter = 'none'
   ctx.strokeStyle = edge
   ctx.lineWidth = width
   ctx.stroke(p)
   ctx.strokeStyle = fill
-  ctx.lineWidth = width * 0.66
-  ctx.stroke(p)
-  ctx.strokeStyle = 'rgba(255,255,255,0.26)'
-  ctx.lineWidth = Math.max(2, width * 0.1)
+  ctx.lineWidth = width * 0.7
   ctx.stroke(p)
   ctx.restore()
 }
