@@ -345,11 +345,12 @@ kept completely clear and empty
 2. `src/game/nutrition/nutrition.test.ts`：把 `expect(FOODS.length).toBe(30)` 改成 `expect(FOODS.length).toBe(48)`。该测试会自动检查 id 唯一、分类合法、搭配 id 存在、营养引用与等级阈值一致。
 3. 图标：给这 18 种也按任务 B 的规格生成 `src/assets/food/{id}.webp` 放进目录（自动生效）。如果想让它们在没有 webp 时也好看，可以在 `src/components/food/FoodIcon.tsx` 的 `switch (id)` 里补简单 SVG case（不加 case 会走默认红色圆球兜底——有 webp 时不会走到 default）。
 4. 健康餐厅与任务自动受益：餐盘托盘会自动多出新食物（`HealthyMeal.tsx` 遍历 `FOODS`），`nutrition.test.ts` 的「所有推荐食谱任务都存在可达成的完美组合」会继续跑。`mealTasks` 在 `src/game/nutrition/recipes.ts` 里可按需再补几道新任务（如果加了任务 id，无需改测试，`MEAL_TASKS` 长度变化会自动在 UI 显示，注意 `NutritionHubModal` 用的是 `MEAL_TASKS.length` 动态计算）。
-5. **重新生成新食物的离线语音 mp3**（在 Windows 上、装有 ffmpeg 和中文语音 `Microsoft Huihui` 的环境下执行）：
+5. **重新生成新食物的离线语音 mp3**：营养语音已经改用本机 **VoxCPM2 语音大模型**合成（不再是 SAPI 机械音），音色由固定参考音频 `scripts/voice-refs/nutrition-guide.wav` 锁定。只要本机已启动 VoxCPM2 服务（默认 `http://127.0.0.1:8000`，接口 `POST /tts/upload`，可用环境变量 `VOXCPM_URL` 覆盖）并且有 ffmpeg 即可：
    ```bash
-   npm run voice:items   # 用 esbuild 打包 voiceTexts.ts，更新 voice-items.json 与 public/audio/manifest.json
-   npm run voice:build   # PowerShell + SAPI 合成 wav，再用 ffmpeg 转 mp3；已存在的 mp3 会自动跳过
+   npm run voice:items      # 刷新 manifest.json（把新增食物名与口播稿加进去）
+   npm run voice:nutrition  # 增量合成：只合成新食物/改过的文案，已合成的自动跳过；参考音频换了会全部自动重跑
    ```
+   合成结果记录在 `scripts/nutrition-voice-manifest.json`（随仓库提交）。想全部重跑加 `--force`，只试跑前几条加 `--limit=3`。**注意**：老的 `npm run voice:build`（SAPI Huihui）只用于最初的汉字/拼音/字母语音——它会跳过已存在的 mp3，所以平时别删除营养 mp3 后再跑 `voice:build`，否则新补的营养语音会变回 SAPI 机械声。任务 D/E 跑完后若 mp3 文件名没变但内容更新，记得把 `public/sw.js` 的 `CACHE` 版本号再 +1 以清掉旧离线缓存。
    跑完必须确认 `voice-items.json` 总数比原来多出的条数都已生成 mp3，再跑 `npm test`（`voice.test.ts` 会检查清单里每条都真实有 mp3 文件，且文件名与 `voiceFileName` 完全一致）。如果你接手的运行环境没有 Windows SAPI 中文语音或 ffmpeg，**不要强行修改 `voice.test.ts` 跳过检查**，应把环境需求告诉用户，在有 Windows 语音环境的机器上完成语音合成再提交。
 
 ---
@@ -404,7 +405,7 @@ kept completely clear and empty
    npm test
    npm run build
    ```
-   如果改了可见页面、图标或语音文件，**同步把 `public/sw.js` 第 1 行 `CACHE = 'doudou-island-v11'` 的数字加 1**，再重新 `npm run build`。
+   如果改了可见页面、图标或语音文件，**同步把 `public/sw.js` 第 1 行 `CACHE = 'doudou-island-v12'` 的数字加 1**，再重新 `npm run build`。
 
 ---
 

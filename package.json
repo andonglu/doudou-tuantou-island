@@ -15,7 +15,8 @@
     "cert": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/make-cert.ps1",
     "cert:trust": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/trust-cert.ps1",
     "cert:untrust": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/untrust-cert.ps1",
-    "scenes:build": "node scripts/build-clay-scenes.mjs"
+    "scenes:build": "node scripts/build-clay-scenes.mjs",
+    "voice:nutrition": "node scripts/build-nutrition-voices.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",

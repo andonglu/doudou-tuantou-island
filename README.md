@@ -85,6 +85,13 @@ npm run voice:build   # 合成 mp3 到 public/audio/（只补缺的，已有的�
 
 `scripts/list-voices.ps1` 可以查看这台机器上装了哪些语音。
 
+「美食营养王国」的食物、营养精灵、身体部位和餐盘口播语音（146 条）是用本机 **VoxCPM2 语音模型**合成的自然女声（固定参考音频 `scripts/voice-refs/nutrition-guide.wav` 锁定音色），同样放在 `public/audio/`。新增或修改营养文案后运行：
+
+```bash
+npm run voice:items      # 刷新文案清单与 manifest.json
+npm run voice:nutrition  # 用本机 VoxCPM2 服务增量合成（已用当前音色合成过的自动跳过）
+```
+
 ## 人物配音（豆豆和团团）
 
 故事和互动里的角色台词也用**离线语音包**，同样在本机合成，不联网。
