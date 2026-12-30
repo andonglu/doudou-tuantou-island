@@ -1,4 +1,5 @@
 import type { GardenState } from './garden'
+import type { NutritionLearnState } from './nutrition/types'
 
 export type Op = '+' | '-'
 export type Difficulty = '20' | '100'
@@ -58,6 +59,7 @@ export type ActivityId =
   | 'boat'
   | 'flip'
   | 'flight'
+  | 'nutrition'
 
 export interface SkillStat {
   attempts: number
@@ -108,6 +110,8 @@ export interface DailyState {
   flipMatchXp: boolean
   flightChessCoins: boolean
   flightChessXp: boolean
+  /** 营养小游戏每天前几次给金币奖励的已计次 */
+  nutritionGamePlays: number
 }
 
 export interface PetState {
@@ -165,6 +169,11 @@ export interface SaveState {
   place: 'main' | 'hanzi' | 'pinyin' | 'english' | 'shell'
   garden: GardenState
   learn: LearnState
+  /** 厨房食材库：foodId -> 数量 */
+  pantry: Record<string, number>
+  /** 做好的宠物口粮：recipeId -> 份数；pet.foodReady 始终等于它的总和 */
+  petMeals: Record<string, number>
+  nutrition: NutritionLearnState
 }
 
 export type ModalKind =
@@ -198,6 +207,7 @@ export type ModalKind =
   | 'boat'
   | 'flip-match'
   | 'flight-chess'
+  | 'nutrition'
   | null
 
 export type StoryId = 'morning' | 'orchard' | 'beach' | 'bridge' | 'nap' | 'shell'

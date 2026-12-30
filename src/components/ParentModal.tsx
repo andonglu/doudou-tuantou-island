@@ -15,6 +15,10 @@ import {
   summarizeWeek
 } from '../game/stats'
 import { serializeBackup } from '../game/backup'
+import { FOODS } from '../game/nutrition/foods'
+import { NUTRIENT_MAP } from '../game/nutrition/nutrients'
+import { BODY_PARTS } from '../game/nutrition/bodySystems'
+import { MEAL_TASKS } from '../game/nutrition/recipes'
 import type { SaveState } from '../game/types'
 
 const GATE_CHOICES = [32, 42, 44]
@@ -97,7 +101,10 @@ export default function ParentModal() {
       stats: st.stats,
       place: st.place ?? 'main',
       garden: st.garden,
-      learn: st.learn
+      learn: st.learn,
+      pantry: st.pantry ?? {},
+      petMeals: st.petMeals ?? {},
+      nutrition: st.nutrition
     }
     const raw = serializeBackup(saveData, Date.now())
     const blob = new Blob([raw], { type: 'application/json' })
@@ -262,6 +269,14 @@ export default function ParentModal() {
 
           <div className="parent-section">
             <div className="ps-head">
+              <b>营养与食物学习进度</b>
+              <span>点主岛「营养王国」可进入学习</span>
+            </div>
+            <NutritionParentSummary />
+          </div>
+
+          <div className="parent-section">
+            <div className="ps-head">
               <b>学习设置</b>
               <span>修改后立即生效</span>
             </div>
@@ -333,5 +348,30 @@ export default function ParentModal() {
         </>
       )}
     </Modal>
+  )
+}
+
+
+function NutritionParentSummary() {
+  const nutrition = useSave((s) => s.nutrition)
+  const acc = nutrition.quizAnswered > 0 ? Math.round((nutrition.quizCorrect / nutrition.quizAnswered) * 100) : null
+  return (
+    <div className="parent-nutrition-summary">
+      <div className="nut-parent-chips">
+        <span className="nut-parent-chip">认识食物 <b>{nutrition.discoveredFoods.length}/{FOODS.length}</b></span>
+        <span className="nut-parent-chip">营养精灵 <b>{nutrition.learnedNutrients.length}/9</b></span>
+        <span className="nut-parent-chip">身体任务 <b>{nutrition.completedBodyParts.length}/{BODY_PARTS.length}</b></span>
+        <span className="nut-parent-chip">餐盘挑战 <b>{nutrition.mealTasksCompleted.length}/{MEAL_TASKS.length}</b></span>
+        <span className="nut-parent-chip">
+          营养问答 <b>{acc === null ? '未答题' : `${acc}%（共 ${nutrition.quizAnswered} 题）`}</b>
+        </span>
+      </div>
+      {nutrition.wrongNutrients.length > 0 && (
+        <p className="tip-line">
+          最近容易答错的营养：{nutrition.wrongNutrients.map((id) => NUTRIENT_MAP[id]?.name ?? id).join('、')}。可以陪孩子去「营养实验室」看看对应小精灵。
+        </p>
+      )}
+      <p className="tip-line">营养知识参考《中国食物成分表》与《中国居民膳食指南（2022）》整理，缺乏表述仅作科普，不替代医疗建议。</p>
+    </div>
   )
 }

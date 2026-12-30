@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { HANZI, LETTERS, PINYIN_SAMPLES } from './hanzi'
 import { voiceFileName, type SpeakLang } from './voice'
+import { NUTRITION_VOICE_TEXTS } from './nutrition/voiceTexts'
 
 const audioDir = fileURLToPath(new URL('../../public/audio/', import.meta.url))
 const manifest: Record<string, string> = JSON.parse(
@@ -21,6 +22,7 @@ describe('离线语音包', () => {
     }
     for (const sample of PINYIN_SAMPLES) check(sample.text, 'zh-CN')
     for (const letter of LETTERS) check(letter, 'en-US')
+    for (const text of NUTRITION_VOICE_TEXTS) check(text, 'zh-CN')
     expect(missing).toEqual([])
   })
 

@@ -1,6 +1,13 @@
 import { CROPS, emptyGarden, type CropId, type GardenState } from './garden'
 import type { DailyState, LearnState, RecentAnswer, SaveState } from './types'
 import type { PlaceId } from './world'
+import type { NutritionLearnState, NutrientId, BodyPartId } from './nutrition/types'
+import { isFoodId } from './nutrition/foods'
+import { isNutrientId } from './nutrition/nutrients'
+import { isBodyPartId } from './nutrition/bodySystems'
+import { MEAL_TASK_MAP } from './nutrition/recipes'
+import { initialNutritionState } from './nutrition/nutrition'
+import { normalizePantry, readPetMeals, starterPantry, totalPetMeals } from './petFood'
 
 function isObj(v: unknown): v is Record<string, unknown> {
   return !!v && typeof v === 'object' && !Array.isArray(v)
@@ -45,7 +52,8 @@ export function normalizeSave(persisted: unknown, base: SaveState, _now?: number
     flipMatchCoins: oldDaily.flipMatchCoins ?? base.daily.flipMatchCoins,
     flipMatchXp: oldDaily.flipMatchXp ?? base.daily.flipMatchXp,
     flightChessCoins: oldDaily.flightChessCoins ?? base.daily.flightChessCoins,
-    flightChessXp: oldDaily.flightChessXp ?? base.daily.flightChessXp
+    flightChessXp: oldDaily.flightChessXp ?? base.daily.flightChessXp,
+    nutritionGamePlays: oldDaily.nutritionGamePlays ?? base.daily.nutritionGamePlays
   }
   const settings: SaveState['settings'] = {
     ...base.settings,
@@ -77,9 +85,39 @@ export function normalizeSave(persisted: unknown, base: SaveState, _now?: number
     recentAnswers: readRecent(src.recentAnswers),
     place: readPlace(src.place),
     garden: readGarden(src.garden),
-    learn: readLearn(src.learn)
+    learn: readLearn(src.learn),
+    pantry: src.pantry === undefined ? starterPantry() : normalizePantry(src.pantry),
+    petMeals: {},
+    nutrition: readNutrition(src.nutrition)
   }
+  const petMeals = readPetMeals(src.petMeals, save.pet.foodReady)
+  save.petMeals = petMeals
+  save.pet = { ...save.pet, foodReady: totalPetMeals(petMeals) }
   return save
+}
+
+function readNutrition(value: unknown): NutritionLearnState {
+  const base = initialNutritionState()
+  if (!isObj(value)) return base
+  const strList = (v: unknown, pred: (s: string) => boolean) =>
+    Array.isArray(v) ? [...new Set(v.filter((x): x is string => typeof x === 'string' && pred(x)))] : []
+  const quizAnswered =
+    typeof value.quizAnswered === 'number' && Number.isFinite(value.quizAnswered)
+      ? Math.max(0, Math.floor(value.quizAnswered))
+      : 0
+  const quizCorrect =
+    typeof value.quizCorrect === 'number' && Number.isFinite(value.quizCorrect)
+      ? Math.max(0, Math.floor(value.quizCorrect))
+      : 0
+  return {
+    discoveredFoods: strList(value.discoveredFoods, isFoodId),
+    learnedNutrients: strList(value.learnedNutrients, isNutrientId) as NutrientId[],
+    completedBodyParts: strList(value.completedBodyParts, isBodyPartId) as BodyPartId[],
+    mealTasksCompleted: strList(value.mealTasksCompleted, (id) => id in MEAL_TASK_MAP),
+    quizAnswered,
+    quizCorrect: Math.min(quizAnswered, quizCorrect),
+    wrongNutrients: strList(value.wrongNutrients, isNutrientId).slice(0, 12) as NutrientId[]
+  }
 }
 
 const PLACES: PlaceId[] = ['main', 'hanzi', 'pinyin', 'english', 'shell']

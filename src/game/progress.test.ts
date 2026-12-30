@@ -107,7 +107,8 @@ describe('学习统计', () => {
     const day = emptyDayStats()
     expect(Object.keys(day.skills).sort()).toEqual([...SKILL_IDS].sort())
     expect(day.plays).toEqual({})
-    expect(ACTIVITY_IDS.length).toBe(23)
+    expect(ACTIVITY_IDS.length).toBe(24)
+    expect(ACTIVITY_IDS).toContain('nutrition')
     expect(ACTIVITY_IDS).toContain('flip')
     expect(ACTIVITY_IDS).toContain('flight')
     expect(ACTIVITY_IDS).toContain('count')
@@ -153,7 +154,9 @@ describe('存档备份与迁移', () => {
     expect(s.settings.difficulty).toBe('100')
     expect(s.stats).toEqual({ days: {} })
     expect(s.clearedStages).toEqual(['coral'])
-    expect(s.version).toBe(4)
+    expect(s.version).toBe(5)
+    expect(s.petMeals['clam-corn-soup']).toBe(1)
+    expect(s.pet.foodReady).toBe(1)
   })
 
   it('导出后再解析能还原存档；垃圾数据会被拒绝，负数金币会被修正', () => {

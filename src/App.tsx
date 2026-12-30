@@ -30,6 +30,7 @@ import LearnModal from './components/LearnModal'
 import BoatModal from './components/BoatModal'
 import FlipMatchModal from './components/FlipMatchModal'
 import FlightChessModal from './components/FlightChessModal'
+import NutritionHubModal from './components/nutrition/NutritionHubModal'
 import { useSave } from './game/store'
 import { useUi } from './game/ui'
 import { levelForXp } from './game/economy'
@@ -62,7 +63,8 @@ const ACTIVITY_BY_MODAL: Partial<Record<NonNullable<ModalKind>, ActivityId>> = {
   letter: 'letter',
   boat: 'boat',
   'flip-match': 'flip',
-  'flight-chess': 'flight'
+  'flight-chess': 'flight',
+  nutrition: 'nutrition'
 }
 
 export default function App() {
@@ -206,6 +208,7 @@ export default function App() {
       {modal === 'boat' && <BoatModal />}
       {modal === 'flip-match' && <FlipMatchModal />}
       {modal === 'flight-chess' && <FlightChessModal />}
+      {modal === 'nutrition' && <NutritionHubModal />}
       {showRest && <RestOverlay />}
       {toast && (
         <div className="toast" key={toast.id}>

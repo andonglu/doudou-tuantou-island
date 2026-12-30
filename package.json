@@ -14,7 +14,8 @@
     "cast:build": "npm run cast:items && powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-cast-voice-bank.ps1",
     "cert": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/make-cert.ps1",
     "cert:trust": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/trust-cert.ps1",
-    "cert:untrust": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/untrust-cert.ps1"
+    "cert:untrust": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/untrust-cert.ps1",
+    "scenes:build": "node scripts/build-clay-scenes.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",

@@ -223,7 +223,8 @@ npm run dev -- --host 0.0.0.0 --port 5173        # 开发模式，带热更新
 | 拼音岛 | 北边海上。声母、韵母和四声 |
 | 英语岛 | 西边海上。A 到 Z 的大写和小写 |
 | 贝壳湾 | 南边海上的小休息岛，没有新题目 |
-| 存档 | localStorage，版本 4。旧的单人存档会自动变成第一个小朋友「豆豆」，不会丢掉。左上角名字可以再加小朋友，每人一份金币、经验和认字进度 |
+| 美食营养王国 | 主岛菜园旁的「营养王国」招牌。含 8 类 30 种食物图鉴与分类游戏、9 种营养小精灵实验室、7 部位身体小剧场、健康餐厅餐盘搭配、营养侦探问答；菜园收获进食材库，厨房 6 种狗饭食谱，离线讲解语音，家长中心可看进度。后续扩资源交接见 [docs/food-nutrition-and-art-handoff.md](docs/food-nutrition-and-art-handoff.md) |
+| 存档 | localStorage，版本 5。旧的单人存档会自动变成第一个小朋友「豆豆」，不会丢掉。左上角名字可以再加小朋友，每人一份金币、经验和认字进度 |
 
 ## 目录
 
@@ -232,7 +233,7 @@ src/
 ├─ art/          # 黏土绘制：clay / pigment，以及岛、精灵王国、岛外、房间、海底、角色几何与配色
 ├─ game/         # 纯逻辑，另有 audio / music / scores（原创循环音乐）
 ├─ hooks/
-├─ components/   # 场景、角色、弹窗；SceneArt / ClayCanvas 负责把画布铺进原来的舞台
+├─ components/   # 场景、角色、弹窗；SceneArt / ClayCanvas 负责把画布铺进原来的舞台；nutrition/ 为营养模块，food/ 为食物与营养插画（支持 src/assets/food 自动换图）
 ├─ App.tsx
 └─ styles.css
 ```

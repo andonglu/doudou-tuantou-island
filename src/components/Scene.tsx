@@ -65,6 +65,7 @@ const HOTSPOTS: HotspotDef[] = [
   { id: 'story-bridge', ...coreToWorld(200, 640), label: '桥边故事', icon: '💬', modal: 'story', story: 'bridge' },
   { id: 'story-nap', ...coreToWorld(1760, 380), label: '团团午睡', icon: '💬', modal: 'story', story: 'nap' },
   { id: 'garden', ...coreToWorld(430, 1000), label: '种菜', icon: '🥕', modal: 'garden' },
+  { id: 'nutrition', ...coreToWorld(590, 930), label: '营养王国', icon: '🍎', modal: 'nutrition' },
   { id: 'match', ...coreToWorld(1860, 500), label: '消消乐', icon: '🍎', modal: 'match' },
   { id: 'flip-match', ...coreToWorld(1760, 980), label: '翻牌配对', icon: '🃏', modal: 'flip-match' },
   { id: 'flight-chess', ...coreToWorld(720, 1070), label: '飞行棋', icon: '🎲', modal: 'flight-chess' },

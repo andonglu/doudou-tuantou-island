@@ -1,3 +1,5 @@
+import { PET_RECIPES } from './petFood'
+
 export interface Outfit {
   id: string
   name: string
@@ -18,14 +20,8 @@ export function getOutfit(id: string): Outfit {
   return OUTFITS.find((o) => o.id === id) ?? OUTFITS[0]
 }
 
-export const RECIPE = {
-  id: 'clam-corn-soup',
-  name: '蛤蜊玉米汤',
-  durationMs: 20000,
-  satiety: 40,
-  mood: 10,
-  icon: '🍲'
-}
+/** 默认宠物食谱（蛤蜊玉米汤），多食谱列表见 petFood.ts 的 PET_RECIPES。 */
+export const RECIPE = PET_RECIPES[0]
 
 export interface Milestone {
   level: number

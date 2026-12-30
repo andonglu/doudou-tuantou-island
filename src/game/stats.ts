@@ -40,7 +40,8 @@ export const ACTIVITY_IDS: ActivityId[] = [
   'letter',
   'boat',
   'flip',
-  'flight'
+  'flight',
+  'nutrition'
 ]
 export const ACTIVITY_LABELS: Record<ActivityId, string> = {
   chest: '金币宝箱',
@@ -65,7 +66,8 @@ export const ACTIVITY_LABELS: Record<ActivityId, string> = {
   letter: '英语岛',
   boat: '坐船',
   flip: '翻牌配对',
-  flight: '飞行棋'
+  flight: '飞行棋',
+  nutrition: '营养王国'
 }
 export const ACTIVITY_ICONS: Record<ActivityId, string> = {
   chest: '🎁',
@@ -90,7 +92,8 @@ export const ACTIVITY_ICONS: Record<ActivityId, string> = {
   letter: '🅰️',
   boat: '⛵',
   flip: '🃏',
-  flight: '🎲'
+  flight: '🎲',
+  nutrition: '🍎'
 }
 
 export const MAX_STAT_DAYS = 14

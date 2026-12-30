@@ -5,6 +5,7 @@ import { HANZI, PINYIN_SAMPLES, LETTERS } from '../src/game/hanzi.ts'
 import { writeFileSync, mkdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, resolve } from 'node:path'
+import { createRequire } from 'node:module'
 
 const here = dirname(fileURLToPath(import.meta.url))
 
@@ -25,7 +26,17 @@ const EXTRA_PINYIN_CHAR = {
 }
 
 /** 文件名 = 文本 UTF-8 字节的十六进制 + 语言标记，前后端共用这一套规则。 */
+function shortTextHash(text) {
+  let h = 0x811c9dc5
+  for (let i = 0; i < text.length; i++) {
+    h ^= text.charCodeAt(i)
+    h = Math.imul(h, 0x01000193)
+  }
+  return (h >>> 0).toString(16).padStart(8, '0')
+}
+
 export function voiceFileName(text, lang) {
+  if (text.length > 30) return `n${shortTextHash(text)}${text.length.toString(36)}-${lang}.mp3`
   const hex = Buffer.from(text, 'utf8').toString('hex')
   return `${hex}-${lang}.mp3`
 }
@@ -55,6 +66,20 @@ for (const sample of PINYIN_SAMPLES) {
 
 // 4. 字母：英文语音读字母本身
 for (const letter of LETTERS) add(letter, 'en-US', letter)
+
+// 5. 营养与食物模块：打包纯数据文案后逐条朗读
+const require = createRequire(import.meta.url)
+const esbuild = require('esbuild')
+const bundled = esbuild.buildSync({
+  entryPoints: [resolve(here, '../src/game/nutrition/voiceTexts.ts')],
+  bundle: true,
+  write: false,
+  format: 'esm',
+  platform: 'node'
+})
+const code = bundled.outputFiles[0].text
+const { NUTRITION_VOICE_TEXTS } = await import('data:text/javascript;base64,' + Buffer.from(code, 'utf8').toString('base64'))
+for (const text of NUTRITION_VOICE_TEXTS) add(text, 'zh-CN', text)
 
 const list = [...items.values()].sort((a, b) => (a.lang === b.lang ? a.text.localeCompare(b.text) : a.lang.localeCompare(b.lang)))
 

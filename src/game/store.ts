@@ -9,6 +9,7 @@ import {
   FOOD_MAX,
   MINIGAME_COINS,
   MINIGAME_XP,
+  NUTRITION_GAME_DAILY_LIMIT,
   PAT_COOLDOWN_MS,
   REWARD_COINS,
   REWARD_XP,
@@ -32,6 +33,20 @@ import {
   writeProfileBundle
 } from './profiles'
 import { getQuest, questClaimed, questProgress, type QuestId } from './quests'
+import {
+  DEFAULT_PET_RECIPE_ID,
+  PET_RECIPES,
+  petRecipeById,
+  planCooking,
+  readPetMeals,
+  starterPantry,
+  totalPetMeals
+} from './petFood'
+import { initialNutritionState } from './nutrition/nutrition'
+import { FOOD_MAP } from './nutrition/foods'
+import { isNutrientId } from './nutrition/nutrients'
+import { isBodyPartId } from './nutrition/bodySystems'
+import { MEAL_TASK_MAP } from './nutrition/recipes'
 import { recordAnswerInStats, recordPlayInStats } from './stats'
 import {
   ELF_MEMORY_COINS,
@@ -52,12 +67,11 @@ import {
   MISSING_XP,
   PATTERN_COINS,
   PATTERN_XP,
-  RECIPE,
   WHACK_TARGET,
   getOutfit
 } from './content'
 
-const SAVE_VERSION = 4
+const SAVE_VERSION = 5
 
 function initialPet(now: number): PetState {
   return {
@@ -94,7 +108,10 @@ export function createInitialSave(now: number): SaveState {
     recentAnswers: [],
     place: 'main',
     garden: emptyGarden(),
-    learn: emptyLearn()
+    learn: emptyLearn(),
+    pantry: starterPantry(),
+    petMeals: {},
+    nutrition: initialNutritionState()
   }
 }
 
@@ -116,7 +133,10 @@ function pickSave(s: Store): SaveState {
     recentAnswers: s.recentAnswers ?? [],
     place: s.place ?? 'main',
     garden: s.garden ?? emptyGarden(),
-    learn: s.learn ?? emptyLearn()
+    learn: s.learn ?? emptyLearn(),
+    pantry: s.pantry ?? starterPantry(),
+    petMeals: s.petMeals ?? {},
+    nutrition: s.nutrition ?? initialNutritionState()
   }
 }
 
@@ -131,18 +151,51 @@ function settle(s: SaveState, now: number): Partial<SaveState> {
     patch.pet = pet
   }
   if (s.cooking && now >= s.cooking.finishAt) {
+    const meals = effectiveMeals(s)
     patch.cooking = null
-    pet = { ...pet, foodReady: Math.min(FOOD_MAX, pet.foodReady + 1) }
+    if (totalPetMeals(meals) < FOOD_MAX) {
+      const recipeId = petRecipeById(s.cooking.recipeId).id
+      meals[recipeId] = (meals[recipeId] ?? 0) + 1
+      patch.petMeals = meals
+    }
+    pet = { ...pet, foodReady: totalPetMeals(meals) }
     patch.pet = pet
   }
   return patch
 }
 
+function effectiveMeals(s: Pick<SaveState, 'petMeals' | 'pet'>): Record<string, number> {
+  const direct = s.petMeals ?? {}
+  const cleaned: Record<string, number> = {}
+  for (const r of PET_RECIPES) {
+    const n = direct[r.id]
+    if (typeof n === 'number' && n > 0) cleaned[r.id] = Math.floor(n)
+  }
+  if (Object.keys(cleaned).length > 0) return cleaned
+  return readPetMeals(direct, s.pet.foodReady)
+}
+
+function nutritionGameReward(daily: DailyState, coins: number, xp: number) {
+  if ((daily.nutritionGamePlays ?? 0) >= NUTRITION_GAME_DAILY_LIMIT) {
+    return { coins: 0, xp: 0, daily }
+  }
+  const xpGain = xpGainWithinDailyCap(daily, xp)
+  return {
+    coins,
+    xp: xpGain,
+    daily: {
+      ...daily,
+      nutritionGamePlays: (daily.nutritionGamePlays ?? 0) + 1,
+      xpEarned: daily.xpEarned + xpGain
+    }
+  }
+}
+
 interface Store extends SaveState {
   refresh: (now?: number) => void
   rewardQuestion: (now?: number) => { rewarded: boolean; coins: number; xp: number }
-  startCooking: (now?: number) => boolean
-  feedPet: (now?: number) => { ok: boolean; xp: number; msg: string }
+  startCooking: (recipeId?: string, now?: number) => { ok: boolean; msg: string }
+  feedPet: (recipeIdOrNow?: string | number, nowArg?: number) => { ok: boolean; xp: number; satiety: number; msg: string }
   patPet: (now?: number) => { ok: boolean; msg: string }
   findTreasure: (now?: number) => { ok: boolean; coins: number; msg: string }
   buyOutfit: (id: string) => { ok: boolean; msg: string }
@@ -182,7 +235,13 @@ interface Store extends SaveState {
   setPlace: (place: PlaceId) => void
   plantCrop: (index: number, crop: CropId) => void
   waterCrop: (index: number, now?: number) => void
-  harvestCrop: (index: number, now?: number) => { ok: boolean; coins: number; xp: number }
+  harvestCrop: (index: number, now?: number) => { ok: boolean; coins: number; xp: number; crop: CropId | null }
+  discoverFood: (foodId: string, now?: number) => { first: boolean; coins: number; xp: number }
+  learnNutrient: (nutrientId: string, now?: number) => { first: boolean; xp: number }
+  completeBodyPartTask: (partId: string, now?: number) => { first: boolean; coins: number; xp: number }
+  completeMealTask: (taskId: string, now?: number) => { first: boolean; coins: number; xp: number }
+  completeFoodSort: (now?: number) => { coins: number; xp: number }
+  recordNutritionQuiz: (nutrientId: string, correct: boolean, now?: number) => { coins: number; xp: number }
   finishMatch: (score: number, now?: number) => { cleared: boolean; coins: number; xp: number }
   markHanzi: (char: string) => void
   markPinyin: () => void
@@ -226,38 +285,68 @@ export const useSave = create<Store>()(
         set({ coins: s.coins + REWARD_COINS, xp: s.xp + xpGain, daily })
         return { rewarded: true, coins: REWARD_COINS, xp: xpGain }
       },
-      startCooking: (now = Date.now()) => {
+      startCooking: (recipeId = DEFAULT_PET_RECIPE_ID, now = Date.now()) => {
         const s = settled(get, now)
-        if (s.cooking) return true
-        if (s.pet.foodReady >= FOOD_MAX) return false
+        if (s.cooking) return { ok: false, msg: '锅里正在做饭呢，等这一锅做好吧～' }
+        const meals = effectiveMeals(s)
+        if (totalPetMeals(meals) >= FOOD_MAX) {
+          return { ok: false, msg: '喂食栏已经放满啦，先去喂团团吃几顿吧～' }
+        }
+        const recipe = petRecipeById(recipeId)
+        const plan = planCooking(s.pantry ?? {}, recipe, s.coins)
+        if (!plan.ok) return { ok: false, msg: plan.msg }
         set({
-          cooking: { recipeId: RECIPE.id, startedAt: now, finishAt: now + RECIPE.durationMs }
+          cooking: { recipeId: recipe.id, startedAt: now, finishAt: now + recipe.durationMs },
+          pantry: plan.nextPantry,
+          coins: s.coins - plan.costCoins,
+          petMeals: meals,
+          pet: { ...s.pet, foodReady: totalPetMeals(meals) }
         })
-        return true
+        return {
+          ok: true,
+          msg: plan.costCoins > 0 ? `食材下锅啦！补买缺的食材花了 ${plan.costCoins} 金币` : '自家食材下锅啦，开火做饭！'
+        }
       },
-      feedPet: (now = Date.now()) => {
+      feedPet: (recipeIdOrNow?: string | number, nowArg?: number) => {
+        const recipeId = typeof recipeIdOrNow === 'string' ? recipeIdOrNow : undefined
+        const now = typeof recipeIdOrNow === 'number' ? recipeIdOrNow : (nowArg ?? Date.now())
         const s = settled(get, now)
-        if (s.pet.foodReady <= 0) {
-          return { ok: false, xp: 0, msg: '还没有做好的饭，先去厨房煮一碗吧～' }
+        const meals = effectiveMeals(s)
+        if (totalPetMeals(meals) <= 0) {
+          return { ok: false, xp: 0, satiety: 0, msg: '还没有做好的饭，先去厨房煮一碗吧～' }
         }
         if (s.pet.satiety >= 100) {
-          return { ok: false, xp: 0, msg: '团团已经吃得饱饱的啦' }
+          return { ok: false, xp: 0, satiety: 0, msg: '团团已经吃得饱饱的啦' }
         }
+        const chosen =
+          (recipeId && (meals[recipeId] ?? 0) > 0 ? recipeId : undefined) ??
+          PET_RECIPES.find((r) => (meals[r.id] ?? 0) > 0)?.id
+        if (!chosen) return { ok: false, xp: 0, satiety: 0, msg: '还没有做好的饭，先去厨房煮一碗吧～' }
+        const recipe = petRecipeById(chosen)
+        const nextMeals = { ...meals }
+        if (nextMeals[chosen] <= 1) delete nextMeals[chosen]
+        else nextMeals[chosen] -= 1
         let xpGain = 0
         let daily: DailyState = { ...s.daily, feedCount: s.daily.feedCount + 1 }
         if (!daily.fedXp) {
           xpGain = xpGainWithinDailyCap(daily, FEED_XP)
           daily = { ...daily, fedXp: true, xpEarned: daily.xpEarned + xpGain }
         }
+        const nextSatiety = Math.min(100, s.pet.satiety + recipe.satiety)
         const pet: PetState = {
           ...s.pet,
-          foodReady: s.pet.foodReady - 1,
-          satiety: Math.min(100, s.pet.satiety + RECIPE.satiety),
-          mood: Math.min(100, s.pet.mood + RECIPE.mood),
+          foodReady: totalPetMeals(nextMeals),
+          satiety: nextSatiety,
+          mood: Math.min(100, s.pet.mood + recipe.mood),
           affection: Math.min(99, s.pet.affection + 1)
         }
-        set({ pet, daily, xp: s.xp + xpGain })
-        return { ok: true, xp: xpGain, msg: '团团吃得好开心！' }
+        set({ pet, petMeals: nextMeals, daily, xp: s.xp + xpGain })
+        return {
+          ok: true,
+          xp: xpGain,
+          satiety: nextSatiety - s.pet.satiety,
+          msg: `团团吃光了${recipe.name}，好开心！`
+        }
       },
       patPet: (now = Date.now()) => {
         const s = settled(get, now)
@@ -615,15 +704,23 @@ export const useSave = create<Store>()(
       harvestCrop: (index, now = Date.now()) => {
         const s = settled(get, now)
         const result = harvestPlot(s.garden ?? emptyGarden(), index, now)
-        if (!result.crop) return { ok: false, coins: 0, xp: 0 }
+        if (!result.crop) return { ok: false, coins: 0, xp: 0, crop: null }
         let xpGain = 0
         let daily = s.daily
         if (!daily.gardenXp) {
           xpGain = xpGainWithinDailyCap(daily, GARDEN_HARVEST_XP)
           daily = { ...daily, gardenXp: true, xpEarned: daily.xpEarned + xpGain }
         }
-        set({ garden: result.garden, coins: s.coins + GARDEN_HARVEST_COINS, xp: s.xp + xpGain, daily })
-        return { ok: true, coins: GARDEN_HARVEST_COINS, xp: xpGain }
+        const pantry = { ...(s.pantry ?? {}) }
+        if (FOOD_MAP[result.crop]) pantry[result.crop] = (pantry[result.crop] ?? 0) + 1
+        set({
+          garden: result.garden,
+          pantry,
+          coins: s.coins + GARDEN_HARVEST_COINS,
+          xp: s.xp + xpGain,
+          daily
+        })
+        return { ok: true, coins: GARDEN_HARVEST_COINS, xp: xpGain, crop: result.crop }
       },
       finishMatch: (score, now = Date.now()) => {
         const s = settled(get, now)
@@ -645,6 +742,96 @@ export const useSave = create<Store>()(
       markHanzi: (char) => {
         const learn = get().learn ?? emptyLearn()
         set({ learn: { ...learn, hanzi: { ...learn.hanzi, [char]: (learn.hanzi[char] ?? 0) + 1 } } })
+      },
+      discoverFood: (foodId, now = Date.now()) => {
+        if (!FOOD_MAP[foodId]) return { first: false, coins: 0, xp: 0 }
+        const s = settled(get, now)
+        const nutrition = s.nutrition ?? initialNutritionState()
+        if (nutrition.discoveredFoods.includes(foodId)) return { first: false, coins: 0, xp: 0 }
+        const xpGain = xpGainWithinDailyCap(s.daily, 3)
+        const daily: DailyState = { ...s.daily, xpEarned: s.daily.xpEarned + xpGain }
+        set({
+          coins: s.coins + 2,
+          xp: s.xp + xpGain,
+          daily,
+          nutrition: { ...nutrition, discoveredFoods: [...nutrition.discoveredFoods, foodId] }
+        })
+        return { first: true, coins: 2, xp: xpGain }
+      },
+      learnNutrient: (nutrientId, now = Date.now()) => {
+        if (!isNutrientId(nutrientId)) return { first: false, xp: 0 }
+        const s = settled(get, now)
+        const nutrition = s.nutrition ?? initialNutritionState()
+        if (nutrition.learnedNutrients.includes(nutrientId)) return { first: false, xp: 0 }
+        const xpGain = xpGainWithinDailyCap(s.daily, 5)
+        const daily: DailyState = { ...s.daily, xpEarned: s.daily.xpEarned + xpGain }
+        set({
+          xp: s.xp + xpGain,
+          daily,
+          nutrition: { ...nutrition, learnedNutrients: [...nutrition.learnedNutrients, nutrientId] }
+        })
+        return { first: true, xp: xpGain }
+      },
+      completeBodyPartTask: (partId, now = Date.now()) => {
+        if (!isBodyPartId(partId)) return { first: false, coins: 0, xp: 0 }
+        const s = settled(get, now)
+        const nutrition = s.nutrition ?? initialNutritionState()
+        if (nutrition.completedBodyParts.includes(partId)) return { first: false, coins: 0, xp: 0 }
+        const xpGain = xpGainWithinDailyCap(s.daily, 5)
+        const daily: DailyState = { ...s.daily, xpEarned: s.daily.xpEarned + xpGain }
+        set({
+          coins: s.coins + 5,
+          xp: s.xp + xpGain,
+          daily,
+          nutrition: { ...nutrition, completedBodyParts: [...nutrition.completedBodyParts, partId] }
+        })
+        return { first: true, coins: 5, xp: xpGain }
+      },
+      completeMealTask: (taskId, now = Date.now()) => {
+        if (!MEAL_TASK_MAP[taskId]) return { first: false, coins: 0, xp: 0 }
+        const s = settled(get, now)
+        const nutrition = s.nutrition ?? initialNutritionState()
+        const first = !nutrition.mealTasksCompleted.includes(taskId)
+        const reward = nutritionGameReward(s.daily, 10, 10)
+        set({
+          coins: s.coins + reward.coins,
+          xp: s.xp + reward.xp,
+          daily: reward.daily,
+          nutrition: {
+            ...nutrition,
+            mealTasksCompleted: first ? [...nutrition.mealTasksCompleted, taskId] : nutrition.mealTasksCompleted
+          }
+        })
+        return { first, coins: reward.coins, xp: reward.xp }
+      },
+      completeFoodSort: (now = Date.now()) => {
+        const s = settled(get, now)
+        const reward = nutritionGameReward(s.daily, 8, 8)
+        set({ coins: s.coins + reward.coins, xp: s.xp + reward.xp, daily: reward.daily })
+        return { coins: reward.coins, xp: reward.xp }
+      },
+      recordNutritionQuiz: (nutrientId, correct, now = Date.now()) => {
+        const s = settled(get, now)
+        const nutrition = s.nutrition ?? initialNutritionState()
+        const validNutrient = isNutrientId(nutrientId) ? nutrientId : null
+        const wrongSet = new Set(nutrition.wrongNutrients)
+        if (validNutrient) {
+          if (correct) wrongSet.delete(validNutrient)
+          else wrongSet.add(validNutrient)
+        }
+        const reward = correct ? nutritionGameReward(s.daily, 8, 8) : { coins: 0, xp: 0, daily: s.daily }
+        set({
+          coins: s.coins + reward.coins,
+          xp: s.xp + reward.xp,
+          daily: reward.daily,
+          nutrition: {
+            ...nutrition,
+            quizAnswered: nutrition.quizAnswered + 1,
+            quizCorrect: nutrition.quizCorrect + (correct ? 1 : 0),
+            wrongNutrients: [...wrongSet].slice(-12)
+          }
+        })
+        return { coins: reward.coins, xp: reward.xp }
       },
       markPinyin: () => {
         const learn = get().learn ?? emptyLearn()

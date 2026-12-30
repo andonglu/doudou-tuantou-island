@@ -13,7 +13,8 @@ export const STAGE_CLEAR_XP = 5
 export const MAX_LEVEL = 30
 export const PAT_COOLDOWN_MS = 4000
 export const FIND_COOLDOWN_MS = 60000
-export const FOOD_MAX = 2
+export const FOOD_MAX = 6
+export const NUTRITION_GAME_DAILY_LIMIT = 5
 export const SATIETY_DECAY_MS = 3 * 60 * 1000
 
 /** 达到某一等级所需的累计经验 */
@@ -100,7 +101,8 @@ export function freshDaily(now: number): DailyState {
     flipMatchCoins: false,
     flipMatchXp: false,
     flightChessCoins: false,
-    flightChessXp: false
+    flightChessXp: false,
+    nutritionGamePlays: 0
   }
 }
 

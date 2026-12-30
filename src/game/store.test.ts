@@ -95,7 +95,7 @@ describe('store 经济与每日上限', () => {
   })
 
   it('做饭完成自动进喂食栏，喂食增加饱食/心情与每日首次经验', () => {
-    expect(useSave.getState().startCooking(NOW)).toBe(true)
+    expect(useSave.getState().startCooking('clam-corn-soup', NOW).ok).toBe(true)
     expect(useSave.getState().cooking?.finishAt).toBe(NOW + RECIPE.durationMs)
     const tooEarly = useSave.getState().feedPet(NOW + 1000)
     expect(tooEarly.ok).toBe(false)
@@ -402,7 +402,10 @@ describe('每日任务与家长中心', () => {
         recentAnswers: st.recentAnswers ?? [],
         place: st.place ?? 'main',
         garden: st.garden,
-        learn: st.learn
+        learn: st.learn,
+        pantry: st.pantry,
+        petMeals: st.petMeals,
+        nutrition: st.nutrition
       },
       NOW
     )

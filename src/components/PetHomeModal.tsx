@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import Modal from './Modal'
 import Dog, { type DogPose } from './Dog'
+import Girl from './Girl'
 import ClayCanvas from './ClayCanvas'
 import { paintPetRoom } from '../art/room'
 import { HeartIcon } from './Icons'
@@ -10,14 +11,17 @@ import { sfx } from '../game/sfx'
 import { INTERACTIVE } from '../game/cast'
 import { playCastSteps, stopCast } from '../game/castVoice'
 import { useNow } from '../hooks/useNow'
-import { OUTFITS, RECIPE, getOutfit } from '../game/content'
+import { OUTFITS, getOutfit } from '../game/content'
+import PetDishIcon from './food/PetDishIcon'
+import { PET_RECIPES, petRecipeById } from '../game/petFood'
 import { FIND_COOLDOWN_MS, PAT_COOLDOWN_MS } from '../game/economy'
 import GameSceneBanner from './GameSceneBanner'
-import petSceneArt from '../assets/pet/doudou-tuantuan-pet-scene.jpg'
+import petSceneArt from '../assets/pet/clay-living-scene.jpg'
 
 export default function PetHomeModal() {
   const pet = useSave((s) => s.pet)
   const cooking = useSave((s) => s.cooking)
+  const petMeals = useSave((s) => s.petMeals)
   const coins = useSave((s) => s.coins)
   const feedPet = useSave((s) => s.feedPet)
   const patPet = useSave((s) => s.patPet)
@@ -52,13 +56,13 @@ export default function PetHomeModal() {
   const findWait = Math.max(0, FIND_COOLDOWN_MS - (now - pet.lastFindAt))
   const cookRemain = cooking ? Math.max(0, Math.ceil((cooking.finishAt - now) / 1000)) : 0
 
-  const onFeed = () => {
-    const r = feedPet()
+  const onFeed = (recipeId?: string) => {
+    const r = recipeId ? feedPet(recipeId) : feedPet()
     sfx.click()
     if (r.ok) {
       sfx.correct()
       showPose('eat')
-      showToast(r.xp > 0 ? `${r.msg} 饱食 +40，经验 +${r.xp}` : `${r.msg} 饱食 +40`)
+      showToast(r.xp > 0 ? `${r.msg} 饱食 +${r.satiety}，经验 +${r.xp}` : `${r.msg} 饱食 +${r.satiety}`)
       void playCastSteps([
         { kind: 'speech', speaker: 'doudou', text: INTERACTIVE.petFeed },
         { kind: 'bark', bark: 'excited' }
@@ -114,7 +118,10 @@ export default function PetHomeModal() {
 
   return (
     <Modal title={`${pet.name}的家`} icon="🏠" className="pet-modal">
-      <GameSceneBanner src={petSceneArt} caption="团团的客厅 · 一起陪团团" />
+      <GameSceneBanner src={petSceneArt} caption="团团的客厅 · 一起陪团团" className="clay-scene-banner">
+        <div className="scene-cast scene-cast-girl sc-l-girl"><Girl /></div>
+        <div className="scene-cast scene-cast-dog sc-l-dog"><Dog outfit={pet.outfit} /></div>
+      </GameSceneBanner>
       <div className="pet-layout">
         <div className="pet-stage">
           <div className="pet-room">
@@ -184,22 +191,44 @@ export default function PetHomeModal() {
 
           {tab === 'feed' && (
             <div className="feed-panel">
-              <div className="food-basket">
-                <div className="food-icon">{RECIPE.icon}</div>
-                <div>
-                  <div className="food-name">
-                    美食篮：{pet.foodReady > 0 ? `${RECIPE.name} × ${pet.foodReady}` : '空空的'}
+              <div className="pet-cooked-list">
+                {PET_RECIPES.filter((r) => (petMeals[r.id] ?? 0) > 0).length === 0 ? (
+                  <div className="food-basket pet-basket-empty">
+                    <PetDishIcon recipeId={petRecipeById(cooking?.recipeId ?? 'clam-corn-soup').id} size={62} />
+                    <div>
+                      <div className="food-name">美食篮空空的</div>
+                      <div className="food-sub">
+                        {cooking
+                          ? `正在做${petRecipeById(cooking.recipeId).name}… 还剩 ${cookRemain} 秒`
+                          : '去小厨房给团团做一碗热乎的狗饭吧'}
+                      </div>
+                    </div>
                   </div>
-                  <div className="food-sub">
-                    {cooking
-                      ? `正在做${RECIPE.name}… 还剩 ${cookRemain} 秒`
-                      : `去厨房煮一碗${RECIPE.name}（${RECIPE.durationMs / 1000} 秒）吧`}
-                  </div>
-                </div>
+                ) : (
+                  PET_RECIPES.filter((r) => (petMeals[r.id] ?? 0) > 0).map((r) => (
+                    <div key={r.id} className="pet-meal-row">
+                      <PetDishIcon recipeId={r.id} size={56} />
+                      <div className="pm-info">
+                        <div className="food-name">{r.name} × {petMeals[r.id]}</div>
+                        <div className="food-sub">饱食 +{r.satiety} · 心情 +{r.mood}</div>
+                      </div>
+                      <button
+                        className="btn btn-small btn-yellow"
+                        onClick={() => onFeed(r.id)}
+                        disabled={pet.satiety >= 100}
+                      >
+                        喂这份
+                      </button>
+                    </div>
+                  ))
+                )}
+                {cooking && PET_RECIPES.some((r) => (petMeals[r.id] ?? 0) > 0) && (
+                  <div className="food-sub cooking-sub">⏳ 正在做{petRecipeById(cooking.recipeId).name}… 还剩 {cookRemain} 秒</div>
+                )}
               </div>
               <div className="action-grid">
-                <button className="btn btn-yellow" onClick={onFeed} disabled={pet.foodReady <= 0 || pet.satiety >= 100}>
-                  🍚 喂食
+                <button className="btn btn-yellow" onClick={() => onFeed()} disabled={pet.foodReady <= 0 || pet.satiety >= 100}>
+                  🍚 喂一份
                 </button>
                 <button className="btn btn-blue" onClick={onPat} disabled={patWait > 0}>
                   🤚 摸摸头{patWait > 0 ? ` ${Math.ceil(patWait / 1000)}s` : ''}
