@@ -17,7 +17,7 @@ export function mulberry32(seed: number): () => number {
 export function shadow(ctx: Ctx, x: number, y: number, rx: number, ry: number, alpha = 0.22): void {
   ctx.save()
   ctx.filter = `blur(${Math.max(3, rx * 0.16)}px)`
-  ctx.fillStyle = `rgba(48, 42, 28, ${alpha})`
+  ctx.fillStyle = `rgba(89, 70, 56, ${alpha})`
   ctx.beginPath()
   ctx.ellipse(x, y, Math.max(1, rx), Math.max(1, ry), 0, 0, Math.PI * 2)
   ctx.fill()
@@ -135,7 +135,7 @@ export function slab(ctx: Ctx, x: number, y: number, w: number, h: number, r: nu
   roundRect(ctx, x, y, w, h, r)
   ctx.clip()
   const sheen = ctx.createLinearGradient(x, y, x + w * 0.85, y + h)
-  sheen.addColorStop(0, 'rgba(255,255,255,0.4)')
+  sheen.addColorStop(0, 'rgba(255,255,255,0.28)')
   sheen.addColorStop(0.42, 'rgba(255,255,255,0)')
   ctx.fillStyle = sheen
   ctx.fillRect(x, y, w, h)
@@ -169,7 +169,7 @@ export function roof(ctx: Ctx, x: number, y: number, w: number, h: number, color
   ctx.save()
   roofOutline(ctx, x, y, w, h)
   ctx.clip()
-  ctx.strokeStyle = 'rgba(255,255,255,0.5)'
+  ctx.strokeStyle = 'rgba(255,255,255,0.35)'
   ctx.lineWidth = Math.max(3, w * 0.025)
   ctx.lineCap = 'round'
   ctx.beginPath()
@@ -240,7 +240,7 @@ export function clayRoad(ctx: Ctx, d: string, width: number, edge = '#e4c48c', f
   ctx.strokeStyle = fill
   ctx.lineWidth = width * 0.66
   ctx.stroke(p)
-  ctx.strokeStyle = 'rgba(255,255,255,0.42)'
+  ctx.strokeStyle = 'rgba(255,255,255,0.26)'
   ctx.lineWidth = Math.max(2, width * 0.1)
   ctx.stroke(p)
   ctx.restore()
@@ -278,20 +278,17 @@ export function star(ctx: Ctx, x: number, y: number, r: number, color: string): 
 /** 左上角暖光和四周轻轻压暗，让整张画有同一盏灯。 */
 export function sunWash(ctx: Ctx, w: number, h: number): void {
   const g = ctx.createRadialGradient(w * 0.16, h * 0.02, 30, w * 0.55, h * 0.5, w * 0.78)
-  g.addColorStop(0, 'rgba(255, 246, 214, 0.34)')
+  g.addColorStop(0, 'rgba(255, 248, 222, 0.28)')
   g.addColorStop(0.42, 'rgba(255,255,255,0)')
-  g.addColorStop(1, 'rgba(36, 52, 32, 0.1)')
+  g.addColorStop(1, 'rgba(89, 70, 56, 0.06)')
   ctx.fillStyle = g
   ctx.fillRect(0, 0, w, h)
 }
 
-export function grain(ctx: Ctx, w: number, h: number, seed: number): void {
-  const rnd = mulberry32(seed)
-  for (let i = 0; i < 700; i++) {
-    const x = rnd() * w
-    const y = rnd() * h
-    const a = 0.015 + rnd() * 0.04
-    ctx.fillStyle = rnd() > 0.5 ? `rgba(255,255,255,${a})` : `rgba(70, 48, 28, ${a * 0.7})`
-    ctx.fillRect(x, y, 1.6, 1.6)
-  }
+/**
+ * V1.0 禁噪点（spec §8.2 NO speckles/dots/grain/noise）。
+ * 保留空实现以兼容旧调用方，任何画面都不再叠加颗粒。
+ */
+export function grain(_ctx: Ctx, _w: number, _h: number, _seed: number): void {
+  // no-op：V1.0 轻拟物材质不允许颗粒噪点
 }

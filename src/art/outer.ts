@@ -5,7 +5,6 @@ import {
   ball,
   cylinder,
   disc,
-  grain,
   paintPath,
   roof,
   roundRect,
@@ -248,7 +247,6 @@ function drawOuter(ctx: Ctx) {
   for (const [x, y, c] of FLOWERS) flower(ctx, x, y, c)
   star(ctx, 268, 600, 10, '#ff9a6b')
   sunWash(ctx, 1280, 720)
-  grain(ctx, 1280, 720, 19)
 }
 
 export function paintOuter(ctx: Ctx, w: number, h: number) {

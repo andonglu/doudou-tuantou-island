@@ -5,7 +5,6 @@ import {
   clayRoad,
   cylinder,
   disc,
-  grain,
   mulberry32,
   paintPath,
   shadow,
@@ -282,7 +281,6 @@ function drawElf(ctx: Ctx) {
   }
 
   sunWash(ctx, 1280, 720)
-  grain(ctx, 1280, 720, 15)
 }
 
 export function paintElf(ctx: Ctx, w: number, h: number) {
