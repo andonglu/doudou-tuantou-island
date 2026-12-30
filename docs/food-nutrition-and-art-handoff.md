@@ -349,7 +349,12 @@ kept completely clear and empty
    - `assets(food): 新增 N 张食物软黏土图标`（只放 `src/assets/food/*.webp`）
    - `assets(scene): 重绘厨房/菜园/客厅 3D 场景横幅`（替换 3 个 JPG）
    - `feat(nutrition): 食物库扩充至 48 种并补充离线语音`（改 `foods.ts`、测试断言、新 mp3 与 manifest、`sw.js` 版本 +1）
-4. 每次 push 前必须跑通：
+4. **本机代理排障**：本机 `.gitconfig` 配了全局代理 `http.proxy = http://127.0.0.1:7897`，当代理上游不稳定时 `git push` 会报 `schannel: failed to receive handshake, SSL/TLS connection failed`。已验证直连 GitHub 正常，遇到这种情况**只对当前命令绕开代理**推送（不要改用户的全局 git 配置）：
+   ```bash
+   git -c http.proxy= pull --rebase origin main
+   git -c http.proxy= push origin main
+   ```
+5. 每次 push 前必须跑通：
    ```bash
    npm test
    npm run build
