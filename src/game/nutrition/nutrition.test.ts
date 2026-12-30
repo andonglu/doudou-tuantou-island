@@ -38,7 +38,7 @@ describe('食物与营养数据完整性', () => {
         expect(['high', 'medium', 'low']).toContain(lv)
       }
     }
-    expect(FOODS.length).toBe(30)
+    expect(FOODS.length).toBe(48)
   })
 
   it('9 种营养阈值 high > medium >= 0，且每种营养都有可推荐的食物来源', () => {

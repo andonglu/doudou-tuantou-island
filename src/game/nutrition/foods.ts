@@ -497,7 +497,487 @@ export const FOODS: Food[] = [
     voiceText:
       '黄油是淡黄色的块状油脂，是从牛奶脂肪里提炼出来的，放在热面包上涂一点特别香。它几乎全都是脂肪，主要作用是给食物增香、提供能量。黄油的饱和脂肪比较多，所以要吃得少少的，只当作调味用一小块就够。'
   }
-]
+,
+  {
+    "id": "kiwi",
+    "name": "猕猴桃",
+    "category": "fruit",
+    "appearance": "椭圆的果子，外皮棕褐色带着细细的绒毛，切开后果肉鲜绿，中间有一圈黑色小籽。",
+    "nutrients": [
+      {
+        "nutrientId": "vitaminC",
+        "amount": 62
+      },
+      {
+        "nutrientId": "fiber",
+        "amount": 2.6
+      },
+      {
+        "nutrientId": "carbs",
+        "amount": 14.7
+      }
+    ],
+    "pairingIds": [
+      "yogurt",
+      "banana",
+      "milk"
+    ],
+    "eatingTip": "软一点的猕猴桃比较甜，对半切开用小勺子挖着吃最方便。果皮绒毛要洗干净再削皮，别让绒毛沾到嘴巴痒。",
+    "funFact": "猕猴桃也叫奇异果。它的维生素 C 含量比橙子还要高不少，熟透后软软的特别甜。",
+    "voiceText": "猕猴桃外面有一层棕褐色的细绒毛，切开以后里面是鲜绿色的果肉和一圈黑色小籽。它最厉害的地方是维生素 C 含量特别丰富，比橙子还多，能帮助牙龈和皮肤健康，也有膳食纤维帮助肠道。把它对半切开，用小勺挖着吃最方便啦。"
+  },
+  {
+    "id": "pear",
+    "name": "梨",
+    "category": "fruit",
+    "appearance": "上面小下面大的葫芦形，外皮黄绿色或浅褐色，果肉雪白，咬一口水分特别多。",
+    "nutrients": [
+      {
+        "nutrientId": "fiber",
+        "amount": 3.1
+      },
+      {
+        "nutrientId": "carbs",
+        "amount": 13.3
+      }
+    ],
+    "pairingIds": [
+      "yogurt",
+      "tofu",
+      "bread"
+    ],
+    "eatingTip": "梨核里的籽不要去咬，果肉洗干净带皮吃或削皮吃都可以。梨糖分不算低，一天吃一两个中等大小的就够。",
+    "funFact": "梨被称为“天然的矿泉水”，因为它大部分重量都是水分。煮熟做成冰糖炖梨后质地更软和。",
+    "voiceText": "梨上面小下面大，切开后果肉雪白雪白的，咬一口汁水直流。梨含有丰富的碳水化合物提供能量，还有膳食纤维帮助肠道顺畅工作。梨的水分特别足，洗干净可以带皮吃，记得把果核去掉哦。"
+  },
+  {
+    "id": "watermelon",
+    "name": "西瓜",
+    "category": "fruit",
+    "appearance": "大大的圆球或椭圆瓜，外皮绿色带深绿条纹，切开里面是鲜红多汁的瓜瓤和黑色瓜子。",
+    "nutrients": [
+      {
+        "nutrientId": "carbs",
+        "amount": 7.6
+      },
+      {
+        "nutrientId": "vitaminC",
+        "amount": 8.1
+      }
+    ],
+    "pairingIds": [
+      "yogurt",
+      "bread",
+      "banana"
+    ],
+    "eatingTip": "西瓜水分多很解渴，但糖也是糖，一次吃一两块就够，不能抱着半个用勺子挖个没完。切开的西瓜要放冰箱冷藏并尽快吃完。",
+    "funFact": "西瓜身体里有百分之九十以上都是水。瓜皮靠近外皮那层白色部分也可以炒菜吃，清脆清爽。",
+    "voiceText": "西瓜圆圆的穿着绿条纹外衣，切开是红红的瓜瓤。它含的水分特别多，夏天吃几块又解渴又补充水分，也有碳水化合物和一点点维生素 C。不过西瓜甜甜的也是糖，一次吃一两块就好，不要贪多哦。"
+  },
+  {
+    "id": "blueberry",
+    "name": "蓝莓",
+    "category": "fruit",
+    "appearance": "小小的深蓝色圆果子，表面像蒙了一层薄薄的白霜，顶端有一个小小的五角星形果蒂。",
+    "nutrients": [
+      {
+        "nutrientId": "vitaminC",
+        "amount": 10
+      },
+      {
+        "nutrientId": "fiber",
+        "amount": 2.4
+      },
+      {
+        "nutrientId": "carbs",
+        "amount": 14.5
+      }
+    ],
+    "pairingIds": [
+      "yogurt",
+      "oats",
+      "milk"
+    ],
+    "eatingTip": "蓝莓表面那层白霜叫果粉，是它自己长出来的天然保护层，用清水轻轻冲洗就能吃。一小把一小把慢慢嚼，比一口吞一大把更安全。",
+    "funFact": "蓝莓的蓝紫色来自果皮里的花青素。把它撒在酸奶或燕麦粥上，酸酸甜甜颜色也很好看。",
+    "voiceText": "蓝莓是一颗颗深蓝色的小果子，表面那层薄薄的白霜是它自己长的果粉，洗干净就能吃。蓝莓含有维生素 C、膳食纤维和碳水化合物，小小的身材营养不少。把它拌进酸奶或燕麦粥里，又好看又好吃。"
+  },
+  {
+    "id": "mango",
+    "name": "芒果",
+    "category": "fruit",
+    "appearance": "椭圆或肾形的大果子，外皮黄灿灿的有的带一点红晕，果肉橙黄细腻，中间有一片扁扁的大核。",
+    "nutrients": [
+      {
+        "nutrientId": "vitaminA",
+        "amount": 54
+      },
+      {
+        "nutrientId": "vitaminC",
+        "amount": 27
+      },
+      {
+        "nutrientId": "carbs",
+        "amount": 14.5
+      }
+    ],
+    "pairingIds": [
+      "yogurt",
+      "milk",
+      "oats"
+    ],
+    "eatingTip": "芒果皮容易沾到汁液引起过敏，削皮切块后吃，吃完擦擦嘴。有的小朋友接触芒果皮会嘴边发红发痒，不舒服要马上告诉家长。",
+    "funFact": "芒果是热带水果，喜欢暖暖的阳光。橙黄色的果肉里藏着β-胡萝卜素，进到身体里能变成维生素 A。",
+    "voiceText": "芒果黄澄澄的，剥开皮后果肉橙黄香甜，中间有一片扁扁的大核。芒果里的β-胡萝卜素能变成维生素 A，对眼睛和皮肤好，还含有维生素 C 和碳水化合物。削皮切成小块吃最干净，如果吃完嘴边发痒发红要告诉爸爸妈妈。"
+  },
+  {
+    "id": "spinach",
+    "name": "菠菜",
+    "category": "vegetable",
+    "appearance": "叶片长长的尖尖的，颜色深绿，底下有细细的粉红色菜根，叶子上纹路很清楚。",
+    "nutrients": [
+      {
+        "nutrientId": "vitaminA",
+        "amount": 469
+      },
+      {
+        "nutrientId": "vitaminC",
+        "amount": 32
+      },
+      {
+        "nutrientId": "iron",
+        "amount": 2.9
+      },
+      {
+        "nutrientId": "calcium",
+        "amount": 66
+      }
+    ],
+    "pairingIds": [
+      "egg",
+      "tofu",
+      "beef"
+    ],
+    "eatingTip": "菠菜含有较多草酸，直接炒会有点涩口，先用开水焯烫半分钟捞出来再炒或煮汤更好吃也更舒服。",
+    "funFact": "大力水手吃菠菜的故事很有名，但菠菜里的铁是植物性铁，吸收率比瘦肉里的铁低，所以补铁要荤素搭配。",
+    "voiceText": "菠菜有着深绿色的大叶子和小小的粉红色菜根。它含有β-胡萝卜素能变成维生素 A 保护眼睛，也含有维生素 C、铁和钙。菠菜草酸比较多，先焯水再炒着吃更好。而且菠菜里的铁没有牛肉里的铁那么好吸收，所以补铁不能只靠菠菜哦。"
+  },
+  {
+    "id": "pumpkin",
+    "name": "南瓜",
+    "category": "vegetable",
+    "appearance": "扁圆的大瓜，外皮橙黄色或橙红色，身上有一道道竖棱，切开里面有很多籽和金黄色的瓜肉。",
+    "nutrients": [
+      {
+        "nutrientId": "vitaminA",
+        "amount": 300
+      },
+      {
+        "nutrientId": "carbs",
+        "amount": 6.5
+      }
+    ],
+    "pairingIds": [
+      "milk",
+      "rice",
+      "chicken"
+    ],
+    "eatingTip": "老南瓜皮硬，大人帮忙削皮切块后蒸熟或煮粥。南瓜子晒干炒熟也能吃，但不要一次吃一大把。",
+    "funFact": "我们常说南瓜是菜，其实它的碳水化合物不少，蒸南瓜也可以当一部分主食替换米饭。",
+    "voiceText": "南瓜胖胖的、橙黄色的，身上有一道道的纹路。它的橙黄色来自丰富的β-胡萝卜素，进到身体里能变成维生素 A，对眼睛特别友好。南瓜也含有一些碳水化合物，蒸着吃甜甜的软软的，也可以煮进小米粥里。"
+  },
+  {
+    "id": "bell-pepper",
+    "name": "甜椒",
+    "category": "vegetable",
+    "appearance": "胖胖的灯笼形，有红的、黄的、绿的，外皮光亮厚实，切开里面是空心的一腔，有白色筋络和籽。",
+    "nutrients": [
+      {
+        "nutrientId": "vitaminC",
+        "amount": 128
+      },
+      {
+        "nutrientId": "vitaminA",
+        "amount": 157
+      },
+      {
+        "nutrientId": "fiber",
+        "amount": 2.1
+      },
+      {
+        "nutrientId": "carbs",
+        "amount": 6
+      }
+    ],
+    "pairingIds": [
+      "beef",
+      "egg",
+      "chicken"
+    ],
+    "eatingTip": "甜椒也叫彩椒、柿子椒，味道清甜不辣，可以和辣的辣椒区分开。切开后把里面的白筋和籽去掉洗净，快炒几分钟脆脆的最好吃。",
+    "funFact": "红甜椒的维生素 C 含量在常见蔬菜里数一数二，比橙子高出好几倍，而且越熟透变红的甜椒营养越足。",
+    "voiceText": "甜椒长得像小灯笼，有红有黄，吃起来脆脆甜甜的一点都不辣。它的维生素 C 含量超级高，比橙子高出好几倍，能帮助皮肤、牙龈和免疫系统保持健康，还有丰富的维生素 A。甜椒不要煮太久，快炒一下保留营养更好哦。"
+  },
+  {
+    "id": "cucumber",
+    "name": "黄瓜",
+    "category": "vegetable",
+    "appearance": "长长的绿色瓜条，表皮上有小小的刺瘤，切开里面浅绿色的果肉中间有一排透明的小籽。",
+    "nutrients": [
+      {
+        "nutrientId": "vitaminC",
+        "amount": 9
+      },
+      {
+        "nutrientId": "carbs",
+        "amount": 3.6
+      }
+    ],
+    "pairingIds": [
+      "egg",
+      "tofu",
+      "rice"
+    ],
+    "eatingTip": "黄瓜表面的小刺容易扎手也可能藏泥土，用流动水搓洗干净再吃。它还带一点清香气，切片或拍碎加少量醋凉拌很清爽。",
+    "funFact": "黄瓜身体里绝大部分都是水，脆脆的口感主要来自水分和细胞壁里的纤维。",
+    "voiceText": "黄瓜长长的、绿绿的，表皮有小刺瘤，咬一口清脆又多水。黄瓜热量不高，含有一点维生素 C，生吃凉拌都很清爽。不过黄瓜的营养比较单一，吃饭时不能只挑黄瓜吃，要和主食、蛋肉和别的蔬菜搭配起来哦。"
+  },
+  {
+    "id": "mushroom",
+    "name": "香菇",
+    "category": "vegetable",
+    "appearance": "上面一把圆圆厚厚的褐色小伞盖，伞盖上有浅色花纹，下面一根米白色的粗柄，翻过来伞底下有细细的褶皱。",
+    "nutrients": [
+      {
+        "nutrientId": "fiber",
+        "amount": 3.3
+      },
+      {
+        "nutrientId": "carbs",
+        "amount": 5.2
+      }
+    ],
+    "pairingIds": [
+      "chicken",
+      "rice",
+      "cabbage"
+    ],
+    "eatingTip": "香菇柄底下和伞褶里容易藏泥沙，用流水快速冲洗或湿布擦净，一定要煮熟煮透。野外不认识的蘑菇绝对不要采回家吃。",
+    "funFact": "香菇属于食用菌，长在木头上。香菇经过太阳晒一晒，身体里的麦角固醇还能转变成一些维生素 D。",
+    "voiceText": "香菇像一把褐色的小伞，伞盖厚墩墩的，炖汤或者炒鸡肉都特别鲜。香菇里有膳食纤维，能帮助肠道正常工作，也含一些碳水化合物。菌菇类必须煮熟煮透再吃，野外的野蘑菇不认识的可千万不能采来吃哦。"
+  },
+  {
+    "id": "green-bean",
+    "name": "四季豆",
+    "category": "vegetable",
+    "appearance": "细细长长的绿色豆荚，扁圆的一条，两头尖尖的，掰开里面排着几粒小豆子。",
+    "nutrients": [
+      {
+        "nutrientId": "vitaminC",
+        "amount": 12
+      },
+      {
+        "nutrientId": "vitaminA",
+        "amount": 35
+      },
+      {
+        "nutrientId": "fiber",
+        "amount": 2.1
+      }
+    ],
+    "pairingIds": [
+      "pork-lean",
+      "rice",
+      "egg"
+    ],
+    "eatingTip": "四季豆一定要煮熟煮透！生的或半生不熟的四季豆吃了容易肚子痛、呕吐，炒的时候要炒到豆荚完全变软变色，最好焯水后再炒。",
+    "funFact": "四季豆两边的硬筋叫做“豆筋”，掐掉两头时顺手撕掉，吃起来就不会塞牙缝啦。",
+    "voiceText": "四季豆是细细长长的绿色豆荚，掰开里面藏着小豆子。它含有维生素 C、维生素 A 和膳食纤维，营养不错，但有一个特别重要的安全知识：四季豆绝不能生吃，半生的也不行！一定要煮熟煮透才能吃哦。"
+  },
+  {
+    "id": "noodles",
+    "name": "面条",
+    "category": "grain",
+    "appearance": "一根根长长的白色或淡黄色面条，煮好以后软软的，盛在碗里滑溜溜的。",
+    "nutrients": [
+      {
+        "nutrientId": "carbs",
+        "amount": 24
+      },
+      {
+        "nutrientId": "protein",
+        "amount": 4.5
+      }
+    ],
+    "pairingIds": [
+      "egg",
+      "beef",
+      "spinach"
+    ],
+    "eatingTip": "面条刚煮好很烫，吹一吹再吸溜着吃，别大口吞烫着喉咙。煮面时加个蛋、几片青菜和瘦肉，就是营养很全的一碗面。",
+    "funFact": "面条和小麦做的馒头面包一样属于谷物主食。小麦磨成面粉做成面团，再压成或拉成一根根细条就是面条。",
+    "voiceText": "面条是用小麦面粉做出来的主食，长长的软软的。它含有许多碳水化合物，能像小电池一样给身体提供跑跳和学习的能量，也有少量蛋白质。煮面条的时候加上鸡蛋、牛肉和青菜一起煮，这一碗的营养一下子就丰富起来啦。"
+  },
+  {
+    "id": "oats",
+    "name": "燕麦片",
+    "category": "grain",
+    "appearance": "一片片扁扁的椭圆形小薄片，颜色是浅麦色或奶白色，泡进热水或热牛奶里会吸水变软膨胀。",
+    "nutrients": [
+      {
+        "nutrientId": "carbs",
+        "amount": 61
+      },
+      {
+        "nutrientId": "protein",
+        "amount": 12
+      },
+      {
+        "nutrientId": "fiber",
+        "amount": 10
+      }
+    ],
+    "pairingIds": [
+      "milk",
+      "yogurt",
+      "blueberry"
+    ],
+    "eatingTip": "数据是按每 100 克干燕麦片算的。燕麦片吸水很强，平时一小把（约三四十克）加热水或热牛奶煮几分钟就变软了。选配料表只有燕麦的原味燕麦片。",
+    "funFact": "燕麦片里的膳食纤维含量很高，其中有一种叫β-葡聚糖的可溶性纤维，煮熟以后会让燕麦粥变得黏黏滑滑的。",
+    "voiceText": "燕麦片是扁扁的浅麦色小薄片，它和米饭馒头一样属于谷物主食。燕麦片的蛋白质比普通大米高，膳食纤维尤其丰富，里面有一种叫β-葡聚糖的营养素，煮出来黏黏滑滑的对肠道很好。早上用牛奶泡燕麦片，再放几颗蓝莓，是很棒的营养早餐。"
+  },
+  {
+    "id": "mantou",
+    "name": "馒头",
+    "category": "grain",
+    "appearance": "白白胖胖圆鼓鼓的一团，表皮光滑细腻，用手按一下能慢慢弹回来，撕开里面全是细小的气孔。",
+    "nutrients": [
+      {
+        "nutrientId": "carbs",
+        "amount": 47
+      },
+      {
+        "nutrientId": "protein",
+        "amount": 7
+      }
+    ],
+    "pairingIds": [
+      "egg",
+      "milk",
+      "soy-milk"
+    ],
+    "eatingTip": "馒头冷掉变硬后可以上锅蒸热再吃，不要用微波炉干烤太久容易变得干硬。馒头也是主食，吃了馒头就少吃点米饭。",
+    "funFact": "馒头里的小气孔是酵母菌发酵“吹”出来的二氧化碳泡泡。蒸馒头时泡泡受热撑开，馒头就变得又大又松软。",
+    "voiceText": "馒头白白的圆圆的，掰开里面有许多细小的气孔，又松又软。它是用小麦面粉发酵蒸出来的谷物主食，含有碳水化合物提供能量，也有少量蛋白质。吃馒头可以搭配牛奶、鸡蛋和蔬菜，不要只吃白馒头当一餐哦。"
+  },
+  {
+    "id": "potato",
+    "name": "土豆",
+    "category": "grain",
+    "appearance": "圆圆或椭圆形的浅土黄色块茎，皮上有几个凹下去的小芽眼，切开里面是浅黄色或乳白色的肉。",
+    "nutrients": [
+      {
+        "nutrientId": "carbs",
+        "amount": 17.2
+      },
+      {
+        "nutrientId": "vitaminC",
+        "amount": 14
+      },
+      {
+        "nutrientId": "fiber",
+        "amount": 2.2
+      }
+    ],
+    "pairingIds": [
+      "beef",
+      "chicken",
+      "broccoli"
+    ],
+    "eatingTip": "土豆一定要去皮煮熟吃。已经发芽或者表皮变绿的土豆含有较多龙葵素，可能让人中毒，必须整个扔掉不能吃！",
+    "funFact": "土豆和红薯一样长在地底下，但红薯是根，土豆是植物的块茎。土豆的英文名叫 potato，在国外常当主食吃。",
+    "voiceText": "土豆圆滚滚的带着小芽眼，长在泥土底下。土豆主要是碳水化合物，是可以当主食的薯类，还含有维生素 C 和膳食纤维。炖土豆烧牛肉香喷喷的很好吃。但是记住哦，发芽了或者皮变绿的土豆有毒，千万不能吃，一定要扔掉！"
+  },
+  {
+    "id": "shrimp",
+    "name": "虾",
+    "category": "protein",
+    "appearance": "弯弯的虾身像一座小桥，外壳青灰色，煮熟后变成漂亮的橙红色，长着长长的触须和扇子一样的尾巴。",
+    "nutrients": [
+      {
+        "nutrientId": "protein",
+        "amount": 18.6
+      },
+      {
+        "nutrientId": "calcium",
+        "amount": 62
+      }
+    ],
+    "pairingIds": [
+      "rice",
+      "broccoli",
+      "noodles"
+    ],
+    "eatingTip": "虾要彻底煮熟，煮到虾身完全变成橙红色弯曲起来。吃之前请大人帮忙去掉虾枪、虾须和背上的虾线，虾壳较硬小朋友最好剥壳后再吃。",
+    "funFact": "虾煮熟变红是因为壳里原本藏着虾红色素，遇热后其他颜色退掉，漂亮的虾红色就显出来啦。",
+    "voiceText": "虾煮熟以后身体弯弯的，变成漂亮的橙红色。虾肉里的优质蛋白质非常丰富，脂肪却很少，还含一些钙，能帮身体长肌肉。虾煮熟时弯成一座小桥最好看。吃虾一定要大人帮忙处理干净虾线和虾壳，彻底煮熟后再吃哦。"
+  },
+  {
+    "id": "pork-lean",
+    "name": "猪瘦肉",
+    "category": "protein",
+    "appearance": "鲜嫩的粉红色瘦肉块，纹理比牛肉细一些，边缘可能带薄薄一层白色脂肪，煮熟后变成浅灰白色。",
+    "nutrients": [
+      {
+        "nutrientId": "protein",
+        "amount": 20
+      },
+      {
+        "nutrientId": "iron",
+        "amount": 3
+      },
+      {
+        "nutrientId": "fat",
+        "amount": 6
+      }
+    ],
+    "pairingIds": [
+      "rice",
+      "green-bean",
+      "cabbage"
+    ],
+    "eatingTip": "瘦肉要彻底煮熟，不吃里面还带粉红血水的猪肉。把白色肥肉部分切掉一些再炒，脂肪会更少。",
+    "funFact": "猪瘦肉里的铁和牛肉里的铁一样属于血红素铁，比菠菜里的铁更容易被身体吸收利用。",
+    "voiceText": "猪瘦肉煮熟后白白嫩嫩，含有丰富的优质蛋白质和容易被身体吸收的铁。铁能帮助血液把氧气运到全身，蛋白质帮助身体长高和修补组织。选瘦肉要比选肥五花肉好，把肥肉部分切掉一些，而且一定要彻底煮熟才能吃。"
+  },
+  {
+    "id": "mung-bean",
+    "name": "绿豆",
+    "category": "legume",
+    "appearance": "一颗颗小小的圆形绿豆子，穿着深绿色的外衣，用水煮开花后里面露出浅黄色的豆蓉。",
+    "nutrients": [
+      {
+        "nutrientId": "protein",
+        "amount": 21.6
+      },
+      {
+        "nutrientId": "fiber",
+        "amount": 6.4
+      },
+      {
+        "nutrientId": "iron",
+        "amount": 6.5
+      }
+    ],
+    "pairingIds": [
+      "rice",
+      "milk",
+      "sweet-potato"
+    ],
+    "eatingTip": "干绿豆煮之前先泡一两个小时更容易煮软烂。夏天煮的绿豆汤冷藏后别冰得太凉，小朋友喝温温的最好。",
+    "funFact": "绿豆发芽以后就是菜市场里白白脆脆的绿豆芽！豆瓣提供营养，让小小的芽苗在几天里长大。",
+    "voiceText": "绿豆是穿着绿衣服的小圆豆子，别看它小，干绿豆里的蛋白质含量很高，还有丰富的膳食纤维和铁。把绿豆提前泡一泡，和大米一起煮成绿豆粥，或者煮开花做绿豆汤都很好喝。绿豆泡在水里发芽，就变成脆脆的绿豆芽啦。"
+  }]
 
 
 export const FOOD_MAP: Record<string, Food> = Object.fromEntries(FOODS.map((f) => [f.id, f]))

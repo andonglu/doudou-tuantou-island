@@ -9,7 +9,7 @@ import { NUTRIENTS } from '../../game/nutrition/nutrients'
 import { PET_RECIPES } from '../../game/petFood'
 
 describe('食物与营养插画组件', () => {
-  it('30 种食物、6 道狗饭、9 个精灵都能渲染出非空图形', () => {
+  it('全部食物、狗饭与营养精灵都能渲染出非空图形', () => {
     for (const f of FOODS) {
       const html = renderToStaticMarkup(createElement(FoodIcon, { id: f.id, size: 64 }))
       expect(html.startsWith('<svg') || html.startsWith('<img')).toBe(true)

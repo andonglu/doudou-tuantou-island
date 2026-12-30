@@ -527,6 +527,254 @@ export default function FoodIcon({ id, size = 72, className }: FoodIconProps) {
         </>
       )
       break
+    case 'kiwi':
+      art = (
+        <>
+          <ellipse cx="42" cy="56" rx="20" ry="28" fill={clay('#B98A5E', '#8E6037', '#633E20')} transform="rotate(-18 42 56)" />
+          <g transform="rotate(14 72 68)">
+            <ellipse cx="72" cy="68" rx="25" ry="32" fill={clay('#B98A5E', '#8E6037', '#633E20')} />
+            <ellipse cx="72" cy="68" rx="21" ry="28" fill={clay('#C4EE82', '#83CE47', '#5BA62E')} />
+            <ellipse cx="72" cy="68" rx="6" ry="9" fill="#F4F8D8" />
+            {Array.from({ length: 14 }).map((_, i) => {
+              const a = (i * Math.PI * 2) / 14
+              return <ellipse key={i} cx={72 + Math.cos(a) * 13} cy={68 + Math.sin(a) * 19} rx="1.1" ry="2" fill="#2B2A1E" transform={`rotate(${(a * 180) / Math.PI + 90} ${72 + Math.cos(a) * 13} ${68 + Math.sin(a) * 19})`} />
+            })}
+          </g>
+        </>
+      )
+      break
+    case 'pear':
+      art = (
+        <>
+          <path
+            d="M60 24 C68 24 70 38 72 46 C76 54 88 60 86 76 C84 94 72 101 60 101 C48 101 36 94 34 76 C32 60 44 54 48 46 C50 38 52 24 60 24 Z"
+            fill={clay('#E9F59A', '#C8DE58', '#96B32E', '35%', '28%')}
+          />
+          <path d="M60 25 C59 18 61 14 64 11" stroke="#7E532B" strokeWidth="5" strokeLinecap="round" fill="none" />
+          {leafPath(61, 21, 0.85, -22)}
+          {softSheen(48, 62, 11, 14)}
+        </>
+      )
+      break
+    case 'watermelon':
+      art = (
+        <>
+          <path d="M18 84 L60 24 L102 84 Q60 102 18 84 Z" fill={clay('#69C454', '#3F9A34', '#2A7326')} />
+          <path d="M25 82 L60 31 L95 82 Q60 96 25 82 Z" fill="#E8F6D4" />
+          <path d="M30 80 L60 36 L90 80 Q60 91 30 80 Z" fill={clay('#FF7B76', '#EE4448', '#C42B35')} />
+          {[[52, 58], [68, 58], [60, 70], [45, 72], [75, 72]].map(([x, y]) => (
+            <ellipse key={`${x}-${y}`} cx={x} cy={y} rx="2" ry="3.2" fill="#2B1D1D" />
+          ))}
+        </>
+      )
+      break
+    case 'blueberry': {
+      const berry = (cx: number, cy: number, r: number) => (
+        <g>
+          <circle cx={cx} cy={cy} r={r} fill={clay('#7A92D9', '#3F559E', '#26326B')} />
+          <path d={`M${cx - 4} ${cy - r * 0.45} l4 -3 4 3 l-2 4 h-4 Z`} fill="#25305E" opacity="0.7" />
+          <ellipse cx={cx - r * 0.3} cy={cy - r * 0.3} rx={r * 0.28} ry={r * 0.16} fill="rgba(255,255,255,0.35)" transform={`rotate(-30 ${cx - r * 0.3} ${cy - r * 0.3})`} />
+        </g>
+      )
+      art = (
+        <>
+          {berry(40, 46, 18)}
+          {berry(74, 44, 18)}
+          {berry(28, 74, 17)}
+          {berry(90, 74, 17)}
+          {berry(60, 70, 20)}
+          {leafPath(58, 28, 0.8, -60)}
+        </>
+      )
+      break
+    }
+    case 'mango':
+      art = (
+        <>
+          <path
+            d="M38 30 C64 16 98 32 94 62 C90 90 62 104 40 96 C24 90 22 68 28 50 C31 40 32 34 38 30 Z"
+            fill={clay('#FFDF6B', '#F8AD33', '#DE6A26', '38%', '28%')}
+          />
+          <path d="M80 30 C94 38 98 56 90 74 C94 52 88 40 76 34 Z" fill="#F2644C" opacity="0.32" />
+          <path d="M38 32 Q34 22 28 20" stroke="#6C4B2A" strokeWidth="5" strokeLinecap="round" fill="none" />
+          {leafPath(36, 28, 0.85, -150)}
+          {softSheen(44, 52, 12, 16, -15)}
+        </>
+      )
+      break
+    case 'spinach':
+      art = (
+        <>
+          <path d="M52 100 L38 42 M60 100 L60 30 M68 100 L82 42" stroke="#9BC97A" strokeWidth="5" strokeLinecap="round" />
+          <path d="M46 96 C22 80 14 50 26 32 C44 34 54 62 46 96 Z" fill={clay('#7CCB63', '#439B3C', '#2A7030')} />
+          <path d="M62 96 C40 68 44 26 62 16 C80 28 82 68 62 96 Z" fill={clay('#8BD66F', '#4DA645', '#2E7A33')} />
+          <path d="M74 96 C68 64 78 38 94 30 C104 48 96 80 74 96 Z" fill={clay('#76C65E', '#3F963B', '#276B2C')} />
+          <path d="M62 26 V88 M26 42 Q36 64 44 88 M94 40 Q84 62 76 88" stroke="#BCE79E" strokeWidth="2" fill="none" strokeLinecap="round" opacity="0.65" />
+          <rect x="46" y="88" width="28" height="8" rx="4" fill="#D47C86" opacity="0.75" />
+        </>
+      )
+      break
+    case 'pumpkin':
+      art = (
+        <>
+          <path d="M56 28 C52 18 58 10 66 12 C64 18 66 24 68 28 Z" fill={clay('#8BA356', '#5E7B36', '#3D5624')} />
+          <ellipse cx="34" cy="66" rx="20" ry="28" fill={clay('#FFA84D', '#ED7822', '#C25012')} transform="rotate(-8 34 66)" />
+          <ellipse cx="86" cy="66" rx="20" ry="28" fill={clay('#FFA84D', '#ED7822', '#C25012')} transform="rotate(8 86 66)" />
+          <ellipse cx="47" cy="66" rx="20" ry="30" fill={clay('#FFC06A', '#FA8C28', '#D45D14')} />
+          <ellipse cx="73" cy="66" rx="20" ry="30" fill={clay('#FFBA60', '#F68224', '#CD5812')} />
+          <ellipse cx="60" cy="66" rx="21" ry="31" fill={clay('#FFCA78', '#FF962F', '#D96416', '38%', '26%')} />
+          <ellipse cx="54" cy="50" rx="9" ry="12" fill="rgba(255,255,255,0.28)" transform="rotate(-20 54 50)" />
+        </>
+      )
+      break
+    case 'bell-pepper':
+      art = (
+        <>
+          <path d="M58 32 C54 22 58 16 64 16 C66 22 66 26 68 32" stroke="#4E9335" strokeWidth="7" strokeLinecap="round" fill="none" />
+          <path
+            d="M34 38 C44 30 76 30 86 38 C98 48 98 78 88 92 C80 98 72 94 60 95 C48 94 40 98 32 92 C22 78 22 48 34 38 Z"
+            fill={clay('#FF8B7A', '#EC4136', '#B42425', '34%', '26%')}
+          />
+          <ellipse cx="45" cy="66" rx="12" ry="26" fill="#FF6D5E" opacity="0.35" />
+          <path d="M44 34 Q60 26 76 34" fill="none" stroke="#4FA338" strokeWidth="5" strokeLinecap="round" />
+          {softSheen(40, 52, 8, 16, -10)}
+        </>
+      )
+      break
+    case 'cucumber':
+      art = (
+        <>
+          <g transform="rotate(32 56 58)">
+            <rect x="44" y="16" width="24" height="82" rx="12" fill={clay('#8CD86A', '#4DA53E', '#2E7C2B', '32%', '28%')} />
+            <path d="M50 24 V88 M61 24 V88" stroke="#B4EC98" strokeWidth="2" strokeLinecap="round" opacity="0.45" />
+          </g>
+          <ellipse cx="80" cy="82" rx="20" ry="17" fill={clay('#6FBE50', '#45993A', '#2B762B')} transform="rotate(-12 80 82)" />
+          <ellipse cx="80" cy="82" rx="15" ry="12" fill={clay('#E4F7C8', '#C2E897', '#95CA6B')} transform="rotate(-12 80 82)" />
+          {[[75, 80], [84, 79], [80, 86]].map(([x, y]) => (
+            <ellipse key={`${x}-${y}`} cx={x} cy={y} rx="1.6" ry="2.4" fill="#A4CE74" />
+          ))}
+        </>
+      )
+      break
+    case 'mushroom':
+      art = (
+        <>
+          <path d="M52 62 H66 L68 96 Q59 100 50 96 Z" fill={clay('#FBF4E4', '#E8DCC4', '#C7B493')} />
+          <path d="M22 64 C20 34 38 22 59 22 C80 22 98 34 96 64 C80 70 38 70 22 64 Z" fill={clay('#B8865A', '#855833', '#59381E', '38%', '26%')} />
+          <path d="M42 34 L48 40 L44 46 M62 30 L68 36 L64 42 M74 44 L80 48" stroke="#E2C298" strokeWidth="3" strokeLinecap="round" fill="none" opacity="0.65" />
+        </>
+      )
+      break
+    case 'green-bean':
+      art = (
+        <>
+          {[-24, 0, 24].map((rot, i) => (
+            <g key={i} transform={`rotate(${rot} 60 66)`}>
+              <path d={`M${55 + i} 98 C${45 + i * 5} 76 ${48 + i * 5} 42 ${58 + i} 26 Q${63 + i} 22 ${66 + i} 28 C72 50 74 80 ${62 + i} 100 Z`} fill={clay('#AEE486', '#69BE4E', '#3E8E34', '35%', '25%')} />
+              <path d={`M${58 + i} 32 C${56 + i} 56 ${57 + i} 78 ${58 + i} 94`} stroke="#D6F3B5" strokeWidth="2" fill="none" strokeLinecap="round" opacity="0.7" />
+            </g>
+          ))}
+        </>
+      )
+      break
+    case 'noodles':
+      art = (
+        <>
+          <path d="M20 54 H100 C98 84 80 98 60 98 C40 98 22 84 20 54 Z" fill={lin('#F7C78D', '#DE9B53', '#B87432')} />
+          <ellipse cx="60" cy="54" rx="40" ry="11" fill="#FFF4D6" />
+          <path d="M34 52 Q42 46 50 52 T66 52 T82 52 M38 57 Q48 51 58 57 T80 57" fill="none" stroke="#E8BE64" strokeWidth="3.2" strokeLinecap="round" />
+          <path d="M46 48 L50 32 M52 48 L58 32 M58 48 L64 32" stroke="#F0CA76" strokeWidth="3" strokeLinecap="round" />
+          <path d="M52 32 L104 12" stroke="#B7793A" strokeWidth="5" strokeLinecap="round" />
+          <path d="M64 34 L110 24" stroke="#CE8E48" strokeWidth="5" strokeLinecap="round" />
+        </>
+      )
+      break
+    case 'oats': {
+      const flakes = [
+        [40, 44, -20], [54, 38, 15], [68, 42, -10], [80, 48, 25], [34, 56, 30], [48, 54, -25], [62, 54, 10], [74, 58, -30], [44, 64, 5], [60, 66, -15], [88, 84, 20], [98, 76, -30]
+      ]
+      art = (
+        <>
+          <path d="M24 60 H96 C94 84 80 96 60 96 C40 96 26 84 24 60 Z" fill={lin('#D8B38C', '#B78B60', '#8F633C')} />
+          <ellipse cx="60" cy="60" rx="36" ry="10" fill="#C49A6C" />
+          {flakes.map(([x, y, r], i) => (
+            <g key={i} transform={`rotate(${r} ${x} ${y})`}>
+              <ellipse cx={x} cy={y} rx="8" ry="5.5" fill={i > 9 ? '#F5E8CC' : i % 2 ? '#F2E2BF' : '#E8D3AA'} stroke="#CFAF7B" strokeWidth="1" />
+              <path d={`M${x - 4} ${y} H${x + 4}`} stroke="#D8BE8E" strokeWidth="1.2" />
+            </g>
+          ))}
+        </>
+      )
+      break
+    }
+    case 'mantou':
+      art = (
+        <>
+          <ellipse cx="60" cy="96" rx="42" ry="9" fill={lin('#D9A969', '#B98545', '#966832')} />
+          <ellipse cx="41" cy="66" rx="23" ry="25" fill={clay('#FFFFFF', '#F8F3E8', '#DCD2BF')} />
+          <ellipse cx="78" cy="68" rx="23" ry="25" fill={clay('#FFFFFF', '#F8F3E8', '#DCD2BF')} />
+          <ellipse cx="60" cy="54" rx="26" ry="30" fill={clay('#FFFFFF', '#FCF8EE', '#E2D8C5', '36%', '26%')} />
+        </>
+      )
+      break
+    case 'potato':
+      art = (
+        <>
+          <ellipse cx="42" cy="58" rx="24" ry="29" fill={clay('#E6C492', '#C69A61', '#9A6F3D', '34%', '26%')} transform="rotate(-22 42 58)" />
+          <ellipse cx="74" cy="72" rx="27" ry="22" fill={clay('#EED09F', '#CFA86E', '#A17746', '36%', '28%')} transform="rotate(14 74 72)" />
+          {[[36, 48], [48, 62], [68, 66], [82, 76], [70, 80]].map(([x, y]) => (
+            <ellipse key={`${x}-${y}`} cx={x} cy={y} rx="2" ry="1.4" fill="#8E6334" opacity="0.6" />
+          ))}
+        </>
+      )
+      break
+    case 'shrimp': {
+      const one = (x: number, y: number, rot: number) => (
+        <g transform={`translate(${x} ${y}) rotate(${rot})`}>
+          <path d="M-18 8 C-26 -10 -8 -26 10 -20 C24 -14 24 6 10 12 C2 16 -6 14 -8 8 C-2 8 8 8 10 0 C10 -8 -4 -10 -10 0 Z" fill={clay('#FFB49A', '#F57C5E', '#D44E36', '35%', '30%')} />
+          <path d="M-8 -14 L-4 -6 M4 -18 L6 -9 M14 -12 L12 -3" stroke="#C9452E" strokeWidth="2" strokeLinecap="round" opacity="0.5" />
+          <path d="M-18 8 L-32 2 L-28 14 L-20 16 Z" fill="#F47E60" />
+          <circle cx="12" cy="-13" r="2" fill="#2C2320" />
+        </g>
+      )
+      art = (
+        <>
+          {one(46, 58, -12)}
+          {one(74, 74, 22)}
+        </>
+      )
+      break
+    }
+    case 'pork-lean':
+      art = (
+        <g transform="rotate(-10 60 64)">
+          <path d="M22 52 C22 38 98 38 98 52 L96 86 C96 98 22 98 22 86 Z" fill={clay('#FAD7CD', '#F0BEB1', '#D69A8E')} />
+          <path d="M22 52 C22 38 98 38 98 52 L96 80 C96 90 22 90 22 80 Z" fill={clay('#FFB4AA', '#EE7E77', '#C8524F', '36%', '26%')} />
+          <path d="M34 56 Q48 48 62 58 T86 56" fill="none" stroke="#FFCBC2" strokeWidth="3" strokeLinecap="round" opacity="0.7" />
+        </g>
+      )
+      break
+    case 'mung-bean': {
+      const gbean = (cx: number, cy: number, r: number) => (
+        <circle cx={cx} cy={cy} r={r} fill={clay('#9CE07A', '#55AF3D', '#347D2A', '32%', '28%')} />
+      )
+      art = (
+        <>
+          <path d="M26 46 C44 28 76 28 94 46 C76 54 44 54 26 46 Z" fill={lin('#A8DE7E', '#77C255', '#4E9333')} />
+          {gbean(36, 54, 11)}
+          {gbean(56, 50, 11.5)}
+          {gbean(76, 54, 11)}
+          {gbean(26, 72, 10.5)}
+          {gbean(46, 72, 11.5)}
+          {gbean(66, 71, 11.5)}
+          {gbean(86, 73, 10.5)}
+          {gbean(38, 89, 11)}
+          {gbean(58, 88, 11.5)}
+          {gbean(78, 89, 11)}
+        </>
+      )
+      break
+    }
     default:
       art = (
         <>
