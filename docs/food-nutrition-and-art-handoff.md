@@ -45,7 +45,7 @@
   - `src/game/nutrition/voiceTexts.ts` 汇总了全部需离线语音的固定文案（`NUTRITION_VOICE_TEXTS`），已被 `scripts/voice-items.mjs` 自动读取。
   - 110 条营养语音 mp3 **已生成并入库**在 `public/audio/`。
   - **文件名规则**：`voice.ts` 的 `voiceFileName(text, lang)` 对 `text.length <= 30` 用旧的 UTF-8 hex 文件名（保证老字词不变）；对 `text.length > 30` 用 `n{fnv1a哈希}{base36长度}-{lang}.mp3` 短文件名（避免 Windows 255 字节文件名 / 260 路径长度上限）。`scripts/voice-items.mjs` 里有完全相同的实现，**改一处必须同步另一处**。
-- PWA 缓存：`public/sw.js` 的 `CACHE` 当前为 `'doudou-island-v9'`。**每次发布可见改动前把它 +1（例如改成 `v10`）**，让平板/手机上已安装的 PWA 顺利更新缓存。
+- PWA 缓存：`public/sw.js` 的 `CACHE` 当前为 `'doudou-island-v14'`。**每次发布可见改动前把它 +1（例如改成 `v10`）**，让平板/手机上已安装的 PWA 顺利更新缓存。
 
 ### 图标自动替换机制（重要，生图后不用改代码）
 
@@ -371,6 +371,14 @@ kept completely clear and empty
 
 ### 任务 G（P2，可选）：主岛 Canvas 光影与房间背景微调
 
+> **第 1 步已完成（2026-12-30）**：只改了 `src/art/clay.ts` 的 `ball()` 与 `disc()`，按下面建议值落地——
+> `ball()` 第一层高光 `0.78 → 0.28` 且椭圆略放大（`0.2/0.11 → 0.26/0.15`），第二层 `0.28 → 0.12`（`0.09/0.05 → 0.11/0.065`）；
+> 暗部色标 `shade 0.3/0.52 → 0.22/0.38`；`disc()` 外圈描边 `shade 0.28 → 0.16`、线宽系数 `0.045 → 0.035`，
+> 白色内弧 `0.55 → 0.3`、线宽系数 `0.03 → 0.025`。已用 Edge 无头把 `paintIslandWorld` 画到离屏 canvas，
+> 裁初始相机视口（camX=2810, camY=1708，即 `islandToWorld(640,478)` 起点）截修改前/后对比：
+> 树冠、灌木、蘑菇的塑料白点消失、暗部变浅但立体感仍在，草地/屋顶/海水颜色未动、没有糊成一团。
+> 22 文件 / 133 测试全绿，build 通过，`sw.js` 升至 `v14`。**第 2 步的全岛色板提亮尚未做**，可后续小步推进。
+
 如果要把主岛 Canvas 2D 画布的质感也往新横幅靠（目前主岛是 `src/art/` 程序化绘制）：
 
 1. `src/art/clay.ts`：
@@ -409,7 +417,7 @@ kept completely clear and empty
    npm test
    npm run build
    ```
-   如果改了可见页面、图标或语音文件，**同步把 `public/sw.js` 第 1 行 `CACHE = 'doudou-island-v13'` 的数字加 1**，再重新 `npm run build`。
+   如果改了可见页面、图标或语音文件，**同步把 `public/sw.js` 第 1 行 `CACHE = 'doudou-island-v14'` 的数字加 1**，再重新 `npm run build`。
 
 ---
 
