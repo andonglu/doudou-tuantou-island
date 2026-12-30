@@ -131,6 +131,8 @@ no text, no letters, no words, no logos, no watermarks, no picture-in-picture, s
 
 ### 任务 A（P0，纯替换图片文件，零代码改动）：三张场景横幅的 AI 3D 渲染版
 
+> **已完成（2026-12-30，提交 `3dfb411`）**：三张横幅已替换为 1400×365 JPG（厨房 68.9 KB / 菜园 83.5 KB / 客厅 75.1 KB，上限 180 KB）。厨房右下、菜园右下、客厅中部的三个角色叠加避让区均已留空，左下角文字标签区留白。下面的提示词保留，供后续重绘参考。
+
 当前三张横幅是用 SVG 矢量分层渲染导出的（色彩构图已对齐参考图，但质感是“矢量插画感”，不是真 3D 渲染感）。可以用生图模型生成**真正有 3D 渲染厚度**的同构图底图直接替换。
 
 **只需覆盖这三个同名文件（路径、文件名不要改）**：
@@ -227,7 +229,11 @@ kept completely clear and empty
 | 坚果种子 (4) | `walnut`=核桃（一个带壳核桃+半个核桃仁）、`peanut`=花生（带网纹葫芦形花生壳，最好一个完整一个剥开露红衣花生仁）、`sesame`=芝麻（一小木勺或浅碟装白芝麻粒，别画成蘑菇）、`almond`=杏仁（3 颗水滴形棕色杏仁，分散摆开不重叠） |
 | 油脂类 (3) | `avocado`=牛油果（切开一半带大圆核）、`olive-oil`=橄榄油（深绿玻璃瓶+金色瓶盖+空白橄榄枝图案标签，无文字）、`butter`=黄油（奶黄小方块放在小碟上） |
 
-> 提示：这些食物图标放进目录后，`FoodIcon` 会自动用图片替换 SVG。所有用到 `<FoodIcon>` 的地方（图鉴、详情、分类篮、菜园地块、厨房食材标签、实验室来源食物、餐厅托盘与餐盘、侦探选项）都会自动更新，不需要改任何 tsx。`npm test` 中的 `foodIcons.test.ts` 已兼容 `<img>` 路径。
+> 提示：这些食物图标放进目录后，`FoodIcon` 会自动用图片替换 SVG。所有用到 `<FoodIcon>` 的地方（图鉴、详情、分类篮、菜园地块、厨房食材标签、实验室来源食物、餐厅托盘与餐盘、侦探选项）都会自动更新，不需要改任何 tsx。
+>
+> **已完成（2026-12-30，提交 `ccf8760`）**：30 张食物 + 6 张狗饭图标已落盘 `src/assets/food/`，全部 512×512 透明底 WebP（q=85），食物 11.5~27.7 KB、狗饭 16.6~23.3 KB。
+>
+> **关于 `foodIcons.test.ts`**：原测试只对 `FoodIcon` 兼容 `<img>`，对 `PetDishIcon` 仍硬断言 `<svg>`，且「SVG 渐变 id 不重复」用例是拿真实 id 渲染、靠 SVG 的 `id=` 属性断言——图片一旦到位这两条必然失败。已改为：SVG 分支用注册表中不存在的 id（如 `__svg-fallback-apple`）走回落路径；另加一条图片分支用例，断言 `<img>` 的 `src` 一致、`alt` 正确。后续新增图标**不需要再改这个测试**。
 
 ---
 
@@ -354,12 +360,17 @@ kept completely clear and empty
    git -c http.proxy= pull --rebase origin main
    git -c http.proxy= push origin main
    ```
+   如果上面两条仍报 `Recv failure: Connection was reset`，说明代理不是来自 `.gitconfig`，而是来自**环境变量**（`echo $env:HTTPS_PROXY` 能看到 `http://127.0.0.1:...`）。`-c http.proxy=` 只覆盖 git 自身配置，压不住环境变量，需要在同一条命令里把环境变量也清空：
+   ```bash
+   HTTP_PROXY= HTTPS_PROXY= git -c http.proxy= push origin main
+   ```
+   （PowerShell 写法：`$env:HTTP_PROXY=''; $env:HTTPS_PROXY=''; git -c http.proxy= push origin main`）
 5. 每次 push 前必须跑通：
    ```bash
    npm test
    npm run build
    ```
-   如果改了可见页面、图标或语音文件，**同步把 `public/sw.js` 第 1 行 `CACHE = 'doudou-island-v9'` 的数字加 1**，再重新 `npm run build`。
+   如果改了可见页面、图标或语音文件，**同步把 `public/sw.js` 第 1 行 `CACHE = 'doudou-island-v10'` 的数字加 1**，再重新 `npm run build`。
 
 ---
 
