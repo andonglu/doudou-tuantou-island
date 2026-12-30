@@ -41,20 +41,20 @@ export function ball(ctx: Ctx, x: number, y: number, r: number, color: string, s
   g.addColorStop(0, tint(color, 0.72))
   g.addColorStop(0.2, tint(color, 0.26))
   g.addColorStop(0.52, color)
-  g.addColorStop(0.8, shade(color, 0.3))
-  g.addColorStop(1, shade(color, 0.52))
+  g.addColorStop(0.8, shade(color, 0.22))
+  g.addColorStop(1, shade(color, 0.38))
   ctx.fillStyle = g
   ctx.beginPath()
   ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2)
   ctx.fill()
   if (r > 3.6) {
-    ctx.fillStyle = 'rgba(255,255,255,0.78)'
-    ctx.beginPath()
-    ctx.ellipse(x - rx * 0.32, y - ry * 0.36, rx * 0.2, ry * 0.11, -0.65, 0, Math.PI * 2)
-    ctx.fill()
     ctx.fillStyle = 'rgba(255,255,255,0.28)'
     ctx.beginPath()
-    ctx.ellipse(x - rx * 0.08, y - ry * 0.12, rx * 0.09, ry * 0.05, -0.4, 0, Math.PI * 2)
+    ctx.ellipse(x - rx * 0.32, y - ry * 0.36, rx * 0.26, ry * 0.15, -0.65, 0, Math.PI * 2)
+    ctx.fill()
+    ctx.fillStyle = 'rgba(255,255,255,0.12)'
+    ctx.beginPath()
+    ctx.ellipse(x - rx * 0.08, y - ry * 0.12, rx * 0.11, ry * 0.065, -0.4, 0, Math.PI * 2)
     ctx.fill()
   }
 }
@@ -69,11 +69,11 @@ export function disc(ctx: Ctx, x: number, y: number, rx: number, ry: number, col
   ctx.beginPath()
   ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2)
   ctx.fill()
-  ctx.strokeStyle = shade(color, 0.28)
-  ctx.lineWidth = Math.max(1.4, rx * 0.045)
+  ctx.strokeStyle = shade(color, 0.16)
+  ctx.lineWidth = Math.max(1.2, rx * 0.035)
   ctx.stroke()
-  ctx.strokeStyle = 'rgba(255,255,255,0.55)'
-  ctx.lineWidth = Math.max(1, rx * 0.03)
+  ctx.strokeStyle = 'rgba(255,255,255,0.3)'
+  ctx.lineWidth = Math.max(1, rx * 0.025)
   ctx.beginPath()
   ctx.ellipse(x - rx * 0.05, y - ry * 0.2, rx * 0.62, ry * 0.38, 0, Math.PI * 1.05, Math.PI * 1.9)
   ctx.stroke()
