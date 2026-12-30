@@ -45,7 +45,7 @@
   - `src/game/nutrition/voiceTexts.ts` 汇总了全部需离线语音的固定文案（`NUTRITION_VOICE_TEXTS`），已被 `scripts/voice-items.mjs` 自动读取。
   - 110 条营养语音 mp3 **已生成并入库**在 `public/audio/`。
   - **文件名规则**：`voice.ts` 的 `voiceFileName(text, lang)` 对 `text.length <= 30` 用旧的 UTF-8 hex 文件名（保证老字词不变）；对 `text.length > 30` 用 `n{fnv1a哈希}{base36长度}-{lang}.mp3` 短文件名（避免 Windows 255 字节文件名 / 260 路径长度上限）。`scripts/voice-items.mjs` 里有完全相同的实现，**改一处必须同步另一处**。
-- PWA 缓存：`public/sw.js` 的 `CACHE` 当前为 `'doudou-island-v16'`。**每次发布可见改动前把它 +1（例如改成 `v10`）**，让平板/手机上已安装的 PWA 顺利更新缓存。
+- PWA 缓存：`public/sw.js` 的 `CACHE` 当前为 `'doudou-island-v17'`。**每次发布可见改动前把它 +1（例如改成 `v10`）**，让平板/手机上已安装的 PWA 顺利更新缓存。
 
 ### 图标自动替换机制（重要，生图后不用改代码）
 
@@ -389,6 +389,17 @@ kept completely clear and empty
 > 英语岛 A/B/C 升级为木质牌面、贝壳湾海星移到沙滩避开船身。**几何布局、`world.ts` 坐标、`ISLES`、
 > `HOTSPOTS`、角色组件全部未动**。Edge 无头截图核验主岛视口 + 四岛特写通过，22 文件 / 133 测试全绿，
 > `sw.js` 升至 `v16`。视觉标准见 `docs/kids-learning-art-spec-v1.md`。
+>
+> **第 3 步已完成（2026-12-31）：地图材质与场景真正按 V1.0 重做**（第 2 步只换了色值，质感提升不够）。
+> `clay.ts`：`ball()` 删掉两层白色椭圆「塑料珠」高光改宽柔径向渐变；`disc()` 去硬描边与白色高光弧；
+> 新增 `softDisc()` 供大面积地面用；`slab()` 厚度边收浅并删掉白色斜光带；`roof()` 白弧 α 0.35→0.22；
+> `clayRoad()` 边缘改 blur 软阴影、删白色高光线。`island.ts`：`meadow()` 删掉 90 颗 ball 撒点，
+> 改 26 块 α 0.16 柔和明暗补丁。`isles.ts` 整文件重写：统一比例尺 `SCENE_R=128`（修掉识字岛房子顶出岛外）、
+> `shoreOf()` 按沙椭圆真实边界求交算码头位（修掉码头飘海里/缩在沙滩中间）、四岛船尺寸统一，
+> 并加广场小路、木牌、矮栅栏、花丛、遮阳伞、小沙堡等地标。**`world.ts`、`ISLES`、`HOTSPOTS`、
+> `terrain.ts`、角色组件全部未动**，行走碰撞与热点坐标分毫未改。
+> Edge 无头截图迭代 5 轮核验主岛视口 + 四岛特写 + 世界全景通过，23 文件 / 137 测试全绿，build 通过，
+> `sw.js` 升至 `v17`。落地细则见 `docs/kids-learning-art-spec-v1.md` §1.1.1。
 
 如果要把主岛 Canvas 2D 画布的质感也往新横幅靠（目前主岛是 `src/art/` 程序化绘制）：
 
@@ -428,7 +439,7 @@ kept completely clear and empty
    npm test
    npm run build
    ```
-   如果改了可见页面、图标或语音文件，**同步把 `public/sw.js` 第 1 行 `CACHE = 'doudou-island-v16'` 的数字加 1**，再重新 `npm run build`。
+   如果改了可见页面、图标或语音文件，**同步把 `public/sw.js` 第 1 行 `CACHE = 'doudou-island-v17'` 的数字加 1**，再重新 `npm run build`。
 
 ---
 
