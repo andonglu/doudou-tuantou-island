@@ -21,3 +21,6 @@ Thumbs.db
 
 # 等距资产的 AI 原图（81MB，代码未引用；成品 WebP 在 src/assets/iso/）
 design/iso/raw/
+
+# V2.0 食物图标的 AI 原图（119MB，代码未引用；成品 WebP 在 src/assets/food/）
+design/food-v2/raw/
