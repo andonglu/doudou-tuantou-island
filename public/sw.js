@@ -1,4 +1,4 @@
-const CACHE = 'doudou-island-v17'
+const CACHE = 'doudou-island-v18'
 
 async function warm(cache) {
   const indexRes = await fetch('./index.html', { cache: 'no-store' })

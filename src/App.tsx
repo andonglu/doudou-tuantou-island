@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import Hud from './components/Hud'
-import Scene from './components/Scene'
+import TownScene from './components/TownScene'
 import CoinChestModal from './components/CoinChestModal'
 import PetHomeModal from './components/PetHomeModal'
 import ShopModal from './components/ShopModal'
@@ -173,7 +173,7 @@ export default function App() {
   return (
     <div className="app">
       <Hud />
-      {realm === 'island' ? <Scene /> : realm === 'elf' ? <ElfRealm /> : <OuterRealm />}
+      {realm === 'island' ? <TownScene /> : realm === 'elf' ? <ElfRealm /> : <OuterRealm />}
       <div className="hint-bar">
         <span className="hint-desktop">方向键 / WASD 或点击地面移动 · 点击场景里的招牌互动 · 靠近后按 E</span>
         <span className="hint-touch">点地面让豆豆走过去 · 点招牌互动</span>

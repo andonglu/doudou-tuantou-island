@@ -7945,3 +7945,61 @@ button {
   .sc-l-girl { left: 43cqw; }
   .sc-l-dog  { left: 53.5cqw; }
 }
+
+/* ---------------- 等距小镇（V2.0） ---------------- */
+
+.town-stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #cfeeff 0%, #e8f6ff 55%, #fdf6e3 100%);
+  overflow: hidden;
+}
+
+.town-canvas {
+  display: block;
+  image-rendering: auto;
+  filter: drop-shadow(0 18px 30px rgba(30, 60, 90, 0.18));
+}
+
+.town-name {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 18px;
+  border-radius: 999px;
+  background: rgba(255, 250, 238, 0.92);
+  border: 2px solid rgba(89, 70, 56, 0.18);
+  font-weight: 800;
+  font-size: 15px;
+  color: #594638;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+}
+
+.town-prompt {
+  position: absolute;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 8px 20px;
+  border-radius: 999px;
+  background: rgba(89, 70, 56, 0.88);
+  color: #fff8ea;
+  font-weight: 700;
+  font-size: 14px;
+  pointer-events: none;
+  animation: town-prompt-in 0.18s ease-out;
+}
+
+.town-prompt[hidden] {
+  display: none;
+}
+
+@keyframes town-prompt-in {
+  from { opacity: 0; transform: translate(-50%, 6px); }
+  to   { opacity: 1; transform: translate(-50%, 0); }
+}

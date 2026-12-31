@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>等距资产总览 · 目检</title>
+<style>
+  body { margin: 0; padding: 24px; background: #E9F1DC; font: 13px/1.5 system-ui, "Microsoft YaHei", sans-serif; color: #3B2F2A; }
+  h1 { font-size: 18px; margin: 0 0 4px; }
+  .sub { color: #7A6A5E; margin-bottom: 18px; }
+  h2 { font-size: 14px; margin: 22px 0 8px; padding-bottom: 4px; border-bottom: 2px solid #C9B99A; }
+  .row { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; }
+  .cell { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 8px 8px 6px; background: repeating-conic-gradient(#F4EEDD 0 25%, #FBF7EC 0 50%) 0 0/16px 16px; border: 1px solid #D8CCAE; border-radius: 6px; }
+  .cell img { display: block; }
+  .cell.ground img { width: 128px; height: 128px; }
+  .cap { font-size: 11px; color: #7A6A5E; text-align: center; }
+  .cap b { display: block; color: #3B2F2A; font-weight: 600; }
+</style>
+</head>
+<body>
+<h1>等距手绘资产总览</h1>
+<div class="sub">V2.0 规范 · 2:1 投影 · 左上光源 · 暖棕描边 · 透明底 —— 目检用，非交付物</div>
+
+<h2>建筑（4）— 按 footprint 反算尺寸，底座与碰撞框重合</h2>
+<div class="row" id="buildings"></div>
+
+<h2>角色（2）— §8.1 高 96~128px</h2>
+<div class="row" id="chars"></div>
+
+<h2>环境道具（20）— L3 层级</h2>
+<div class="row" id="props"></div>
+
+<h2>学习物品（7）— L1 层级，饱和度高于环境</h2>
+<div class="row" id="items"></div>
+
+<h2>地面纹理（6）— 256² 俯视无缝，程序裁菱形</h2>
+<div class="row" id="grounds"></div>
+
+<script>
+const B = [
+  ['b-home', 'home 4×4', 306, 347],
+  ['b-school', 'school 5×4', 342, 364],
+  ['b-bakery', 'bakery 4×3', 288, 335],
+  ['b-market', 'market 4×4', 283, 309]
+]
+const C = [
+  ['c-doudou', 'doudou', 54, 96],
+  ['c-tuantuan', 'tuantuan', 52, 62]
+]
+const P = [
+  ['p-tree', 'tree', 96, 128],
+  ['p-appletree', 'appletree', 105, 132],
+  ['p-palm', 'palm', 91, 118],
+  ['p-bush', 'bush', 68, 56],
+  ['p-fence', 'fence (ty轴)', 44, 52],
+  ['p-fence-x', 'fence-x (tx轴镜像)', 44, 52],
+  ['p-bench', 'bench', 43, 48],
+  ['p-parasol', 'parasol', 80, 96],
+  ['p-pier', 'pier', 61, 46],
+  ['p-pebble', 'pebble', 43, 30],
+  ['p-lamp', 'lamp', 24, 92],
+  ['p-mailbox', 'mailbox', 36, 62],
+  ['p-crate', 'crate', 42, 44],
+  ['p-sign', 'sign', 41, 60],
+  ['p-starfish', 'starfish', 28, 26],
+  ['p-shell', 'shell', 29, 28],
+  ['p-flowers', 'flowers', 49, 40],
+  ['p-grass', 'grass', 28, 30],
+  ['p-rock', 'rock', 41, 34],
+  ['p-sandcastle', 'sandcastle', 42, 46]
+]
+const I = [
+  ['i-apple', 'apple', 37, 44],
+  ['i-milk', 'milk', 35, 52],
+  ['i-bread', 'bread', 45, 38],
+  ['i-book', 'book', 49, 46],
+  ['i-chair', 'chair', 38, 60],
+  ['i-cup', 'cup', 41, 40],
+  ['i-pencil', 'pencil', 29, 30]
+]
+const G = [
+  ['ground-grass', 'grass'],
+  ['ground-sand', 'sand'],
+  ['ground-water', 'water'],
+  ['ground-dirt', 'dirt'],
+  ['ground-road', 'road'],
+  ['ground-stone', 'stone']
+]
+const base = '../../src/assets/iso/'
+function fill(id, list, cls) {
+  const el = document.getElementById(id)
+  for (const [name, cap, w, h] of list) {
+    const d = document.createElement('div')
+    d.className = 'cell' + (cls ? ' ' + cls : '')
+    d.innerHTML = `<img src="${base}${name}.webp" width="${w}" height="${h}" alt="${cap}">` +
+      `<div class="cap"><b>${cap}</b>${w}×${h}</div>`
+    el.appendChild(d)
+  }
+}
+fill('buildings', B, '')
+fill('chars', C, '')
+fill('props', P, '')
+fill('items', I, '')
+fill('grounds', G.map(([n, c]) => [n, c, 128, 128]), 'ground')
+</script>
+</body>
+</html>
