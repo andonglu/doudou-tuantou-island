@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import FoodIcon from '../food/FoodIcon'
+import Girl from '../Girl'
 import { FOOD_CATEGORIES, FOODS, FOOD_MAP } from '../../game/nutrition/foods'
 import { MEAL_TASKS, MEAL_TASK_MAP } from '../../game/nutrition/recipes'
 import { SLOT_META, foodFitsSlot } from '../../game/nutrition/nutrition'
@@ -83,7 +84,10 @@ export default function HealthyMeal() {
 
       <div className="meal-prompt-bar nut-card">
         <div className="meal-prompt-head">
-          <div className="meal-prompt-avatar">👩‍🍳 豆豆的小厨房</div>
+          <div className="meal-prompt-avatar">
+            <span className="meal-girl-avatar"><Girl /></span>
+            <span>豆豆的小厨房</span>
+          </div>
           <button className="btn btn-mini btn-blue" onClick={() => void speakText(task.prompt, 'zh-CN')}>
             🔊 听任务
           </button>

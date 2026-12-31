@@ -51,6 +51,11 @@ export const sfx = {
     tone(1319, 0.14, 'square', 0.03, 0.07)
   },
   hit: () => tone(420, 0.05, 'square', 0.04),
+  pop: (combo = 0) => {
+    const base = 520 + Math.min(combo, 6) * 80
+    tone(base, 0.09, 'sine', 0.09)
+    tone(base * 1.5, 0.12, 'triangle', 0.055, 0.045)
+  },
   win: () => {
     tone(523, 0.12, 'triangle', 0.07)
     tone(659, 0.12, 'triangle', 0.07, 0.1)
