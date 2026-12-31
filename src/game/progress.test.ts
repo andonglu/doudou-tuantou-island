@@ -154,7 +154,7 @@ describe('存档备份与迁移', () => {
     expect(s.settings.difficulty).toBe('100')
     expect(s.stats).toEqual({ days: {} })
     expect(s.clearedStages).toEqual(['coral'])
-    expect(s.version).toBe(5)
+    expect(s.version).toBe(6)
     expect(s.petMeals['clam-corn-soup']).toBe(1)
     expect(s.pet.foodReady).toBe(1)
   })

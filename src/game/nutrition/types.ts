@@ -108,6 +108,8 @@ export interface NutritionLearnState {
   learnedNutrients: NutrientId[]
   completedBodyParts: BodyPartId[]
   mealTasksCompleted: string[]
+  /** 已通关的剧情小课堂 id 列表 */
+  completedLessons: string[]
   quizAnswered: number
   quizCorrect: number
   wrongNutrients: NutrientId[]

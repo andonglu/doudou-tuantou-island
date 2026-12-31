@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef } from 'react'
 import type { Ctx } from '../art/clay'
+import { computeCanvasPixelScale } from '../art/canvasScale'
 
 interface Props {
   paint: (ctx: Ctx, w: number, h: number) => void
@@ -23,16 +24,17 @@ export default function ClayCanvas({ paint, className }: Props) {
         requestAnimationFrame(draw)
         return
       }
-      const dpr = Math.min(2, window.devicePixelRatio || 1)
-      const bw = Math.max(1, Math.round(w * dpr))
-      const bh = Math.max(1, Math.round(h * dpr))
+      const rawDpr = Math.min(2, window.devicePixelRatio || 1)
+      const scale = computeCanvasPixelScale(w, h, rawDpr)
+      const bw = Math.max(1, Math.round(w * scale))
+      const bh = Math.max(1, Math.round(h * scale))
       if (canvas.width !== bw || canvas.height !== bh) {
         canvas.width = bw
         canvas.height = bh
       }
       const ctx = canvas.getContext('2d')
       if (!ctx) return
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+      ctx.setTransform(bw / w, 0, 0, bh / h, 0, 0)
       ctx.clearRect(0, 0, w, h)
       ctx.lineCap = 'round'
       ctx.lineJoin = 'round'

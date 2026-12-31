@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react'
 import FoodIcon from '../food/FoodIcon'
 import NutrientSprite from '../food/NutrientSprite'
+import NutrientCompareArt from '../food/NutrientCompareArt'
+import NutrientFlowDiagram from '../food/NutrientFlowDiagram'
+import Girl from '../Girl'
 import { FOOD_CATEGORIES, FOODS, FOOD_MAP, categoryName } from '../../game/nutrition/foods'
 import { NUTRIENT_MAP, levelLabel } from '../../game/nutrition/nutrients'
 import { foodLevel } from '../../game/nutrition/nutrition'
@@ -57,11 +60,13 @@ export default function FoodExplorer({ selectedFoodId, onSelectFood, onOpenNutri
   const [cat, setCat] = useState<FoodCategoryId | 'all'>('all')
   const [mode, setMode] = useState<'museum' | 'sort'>('museum')
   const [sort, setSort] = useState<SortRound>(makeSortRound)
+  const [animNutId, setAnimNutId] = useState<NutrientId | null>(null)
   const discoveredFoods = useSave((s) => s.nutrition.discoveredFoods)
   const showToast = useUi((s) => s.showToast)
   const speakNameOnly = (name: string) => void speakText(name, 'zh-CN')
 
   useEffect(() => {
+    setAnimNutId(null)
     if (!selectedFoodId) return
     const r = useSave.getState().discoverFood(selectedFoodId)
     if (r.first) {
@@ -113,6 +118,11 @@ export default function FoodExplorer({ selectedFoodId, onSelectFood, onOpenNutri
   if (selectedFoodId && FOOD_MAP[selectedFoodId]) {
     const food = FOOD_MAP[selectedFoodId]
     const catDef = FOOD_CATEGORIES.find((c) => c.id === food.category)!
+    const activeAnimNut: NutrientId =
+      animNutId && food.nutrients.some((n) => n.nutrientId === animNutId)
+        ? animNutId
+        : food.nutrients[0].nutrientId
+    const activeNutrient = NUTRIENT_MAP[activeAnimNut]
     return (
       <div className="food-detail-view">
         <div className="nut-toolbar">
@@ -183,16 +193,41 @@ export default function FoodExplorer({ selectedFoodId, onSelectFood, onOpenNutri
               )
             })}
           </div>
-          <ul className="food-benefit-list">
-            {food.nutrients.slice(0, 3).map((item) => {
+          <div className="food-anim-label">📺 看小动画：它进到身体里做了什么？</div>
+          <div className="food-anim-tabs">
+            {food.nutrients.map((item) => {
               const n = NUTRIENT_MAP[item.nutrientId]
+              const active = item.nutrientId === activeAnimNut
               return (
-                <li key={item.nutrientId}>
-                  <b style={{ color: n.color }}>{n.name}</b>：{n.role}
-                </li>
+                <button
+                  key={item.nutrientId}
+                  className={`food-anim-tab ${active ? 'active' : ''}`}
+                  style={active ? { borderColor: n.color, background: n.softColor } : undefined}
+                  onClick={() => {
+                    sfx.click()
+                    setAnimNutId(item.nutrientId)
+                  }}
+                >
+                  <NutrientSprite nutrientId={item.nutrientId} size={26} />
+                  <span>{n.name}</span>
+                </button>
               )
             })}
-          </ul>
+          </div>
+          <NutrientCompareArt nutrientId={activeAnimNut} />
+          <div className="doudou-say-box">
+            <div className="doudou-say-avatar"><Girl /></div>
+            <div className="doudou-say-content">
+              <b style={{ color: activeNutrient.color }}>豆豆讲{activeNutrient.name}</b>
+              <p>{activeNutrient.role}</p>
+              <p className="doudou-lack-line">长期吃得不够可能：{activeNutrient.deficiency}</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="nut-card">
+          <h4 className="nut-section-title">🗺️ 一张图看懂：{food.name}里的营养去了身体哪里？</h4>
+          <NutrientFlowDiagram food={food} onOpenNutrient={onOpenNutrient} />
         </div>
 
         <div className="nut-grid-two">

@@ -6,6 +6,7 @@ import { isFoodId } from './nutrition/foods'
 import { isNutrientId } from './nutrition/nutrients'
 import { isBodyPartId } from './nutrition/bodySystems'
 import { MEAL_TASK_MAP } from './nutrition/recipes'
+import { LESSON_IDS } from './nutrition/lessons/lessons'
 import { initialNutritionState } from './nutrition/nutrition'
 import { normalizePantry, readPetMeals, starterPantry, totalPetMeals } from './petFood'
 
@@ -114,6 +115,7 @@ function readNutrition(value: unknown): NutritionLearnState {
     learnedNutrients: strList(value.learnedNutrients, isNutrientId) as NutrientId[],
     completedBodyParts: strList(value.completedBodyParts, isBodyPartId) as BodyPartId[],
     mealTasksCompleted: strList(value.mealTasksCompleted, (id) => id in MEAL_TASK_MAP),
+    completedLessons: strList(value.completedLessons, (id) => LESSON_IDS.includes(id)),
     quizAnswered,
     quizCorrect: Math.min(quizAnswered, quizCorrect),
     wrongNutrients: strList(value.wrongNutrients, isNutrientId).slice(0, 12) as NutrientId[]

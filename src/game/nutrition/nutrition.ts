@@ -87,6 +87,7 @@ export function initialNutritionState(): NutritionLearnState {
     learnedNutrients: [],
     completedBodyParts: [],
     mealTasksCompleted: [],
+    completedLessons: [],
     quizAnswered: 0,
     quizCorrect: 0,
     wrongNutrients: []

@@ -1,7 +1,10 @@
 import { useState } from 'react'
 import BodyModel from '../food/BodyModel'
+import BodyPartIcon from '../food/BodyPartIcon'
+import NutrientCompareArt from '../food/NutrientCompareArt'
 import FoodIcon from '../food/FoodIcon'
 import NutrientSprite from '../food/NutrientSprite'
+import Girl from '../Girl'
 import { BODY_PARTS, BODY_PART_MAP } from '../../game/nutrition/bodySystems'
 import { FOODS, FOOD_MAP } from '../../game/nutrition/foods'
 import { NUTRIENT_MAP } from '../../game/nutrition/nutrients'
@@ -56,14 +59,18 @@ export default function BodyHealth({ onOpenNutrient }: Props) {
   const [picked, setPicked] = useState<string[]>([])
   const [feedback, setFeedback] = useState('')
   const [success, setSuccess] = useState(false)
+  const [animNutId, setAnimNutId] = useState<NutrientId | null>(null)
   const completedBodyParts = useSave((s) => s.nutrition.completedBodyParts)
   const showToast = useUi((s) => s.showToast)
 
   const part = BODY_PART_MAP[partId]
+  const currentAnimNut: NutrientId =
+    animNutId && part.nutrientIds.includes(animNutId) ? animNutId : part.nutrientIds[0]
 
   const selectPart = (next: BodyPartId) => {
     sfx.click()
     setPartId(next)
+    setAnimNutId(null)
     setRound(0)
     setCandidates(candidatesFor(next, 0))
     setPicked([])
@@ -118,8 +125,8 @@ export default function BodyHealth({ onOpenNutrient }: Props) {
               className={`body-part-chip ${p.id === partId ? 'active' : ''} ${done ? 'done' : ''}`}
               onClick={() => selectPart(p.id)}
             >
-              {p.emoji} {p.name}
-              {done ? ' ✓' : ''}
+              <BodyPartIcon id={p.id} size={24} />
+              <span>{p.name}{done ? ' ✓' : ''}</span>
             </button>
           )
         })}
@@ -132,8 +139,9 @@ export default function BodyHealth({ onOpenNutrient }: Props) {
 
         <div className="nut-card body-task-card">
           <div className="body-task-head">
-            <h3>
-              {part.emoji} {part.name}小剧场
+            <h3 className="body-task-title">
+              <BodyPartIcon id={part.id} size={30} />
+              <span>{part.name}小剧场</span>
             </h3>
             <button
               className="btn btn-small btn-yellow"
@@ -145,7 +153,38 @@ export default function BodyHealth({ onOpenNutrient }: Props) {
               🔊 听讲解
             </button>
           </div>
-          <p className="body-explain">{part.explanation}</p>
+          <div className="doudou-say-box">
+            <div className="doudou-say-avatar"><Girl /></div>
+            <div className="doudou-say-content">
+              <b>豆豆讲【{part.name}】</b>
+              <p>{part.explanation}</p>
+            </div>
+          </div>
+
+          <div className="body-part-anim-box">
+            <div className="food-anim-label">📺 部位营养小动画（点营养切换演示）</div>
+            <div className="food-anim-tabs compact">
+              {part.nutrientIds.map((nid) => {
+                const n = NUTRIENT_MAP[nid]
+                const active = nid === currentAnimNut
+                return (
+                  <button
+                    key={nid}
+                    className={`food-anim-tab ${active ? 'active' : ''}`}
+                    style={active ? { borderColor: n.color, background: n.softColor } : undefined}
+                    onClick={() => {
+                      sfx.click()
+                      setAnimNutId(nid)
+                    }}
+                  >
+                    <NutrientSprite nutrientId={nid} size={22} />
+                    <span>{n.name}</span>
+                  </button>
+                )
+              })}
+            </div>
+            <NutrientCompareArt nutrientId={currentAnimNut} />
+          </div>
 
           <div className="body-nut-links">
             <span>和这些营养有关：</span>

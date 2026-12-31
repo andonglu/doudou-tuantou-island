@@ -156,6 +156,12 @@
     "file": "5a-en-US.mp3"
   },
   {
+    "text": "啊呜啊呜，这个味道真不错！",
+    "lang": "zh-CN",
+    "say": "啊呜啊呜，这个味道真不错！",
+    "file": "e5958ae5919ce5958ae5919cefbc8ce8bf99e4b8aae591b3e98193e79c9fe4b88de99499efbc81-zh-CN.mp3"
+  },
+  {
     "text": "爱",
     "lang": "zh-CN",
     "say": "爱",
@@ -166,6 +172,18 @@
     "lang": "zh-CN",
     "say": "八",
     "file": "e585ab-zh-CN.mp3"
+  },
+  {
+    "text": "把主食放进锅炉，看金色能量把电池充到一百！",
+    "lang": "zh-CN",
+    "say": "把主食放进锅炉，看金色能量把电池充到一百！",
+    "file": "e68a8ae4b8bbe9a39fe694bee8bf9be99485e78289efbc8ce79c8be98791e889b2e883bde9878fe68a8ae794b5e6b1a0e58585e588b0e4b880e799beefbc81-zh-CN.mp3"
+  },
+  {
+    "text": "把主食燃料放进锅炉，把电池充到满格",
+    "lang": "zh-CN",
+    "say": "把主食燃料放进锅炉，把电池充到满格",
+    "file": "e68a8ae4b8bbe9a39fe78783e69699e694bee8bf9be99485e78289efbc8ce68a8ae794b5e6b1a0e58585e588b0e6bba1e6a0bc-zh-CN.mp3"
   },
   {
     "text": "爸",
@@ -222,6 +240,18 @@
     "file": "e4b88d-zh-CN.mp3"
   },
   {
+    "text": "彩虹餐盘完成啦！点点小星星，一起开派对吧！",
+    "lang": "zh-CN",
+    "say": "彩虹餐盘完成啦！点点小星星，一起开派对吧！",
+    "file": "e5bda9e899b9e9a490e79b98e5ae8ce68890e595a6efbc81e782b9e782b9e5b08fe6989fe6989fefbc8ce4b880e8b5b7e5bc80e6b4bee5afb9e590a7efbc81-zh-CN.mp3"
+  },
+  {
+    "text": "彩虹小厨师餐厅",
+    "lang": "zh-CN",
+    "say": "彩虹小厨师餐厅",
+    "file": "e5bda9e899b9e5b08fe58ea8e5b888e9a490e58e85-zh-CN.mp3"
+  },
+  {
     "text": "草",
     "lang": "zh-CN",
     "say": "草",
@@ -250,6 +280,12 @@
     "lang": "zh-CN",
     "say": "肠道精灵",
     "file": "e882a0e98193e7b2bee781b5-zh-CN.mp3"
+  },
+  {
+    "text": "尝一尝新食物，好开心！",
+    "lang": "zh-CN",
+    "say": "尝一尝新食物，好开心！",
+    "file": "e5b09de4b880e5b09de696b0e9a39fe789a9efbc8ce5a5bde5bc80e5bf83efbc81-zh-CN.mp3"
   },
   {
     "text": "车",
@@ -282,6 +318,12 @@
     "file": "e59083-zh-CN.mp3"
   },
   {
+    "text": "吃饭不挑食，五种颜色搭一搭，像吃一道彩虹！",
+    "lang": "zh-CN",
+    "say": "吃饭不挑食，五种颜色搭一搭，像吃一道彩虹！",
+    "file": "e59083e9a5ade4b88de68c91e9a39fefbc8ce4ba94e7a78de9a29ce889b2e690ade4b880e690adefbc8ce5838fe59083e4b880e98193e5bda9e899b9efbc81-zh-CN.mp3"
+  },
+  {
     "text": "虫",
     "lang": "zh-CN",
     "say": "虫",
@@ -300,6 +342,12 @@
     "file": "e698a5-zh-CN.mp3"
   },
   {
+    "text": "从下面挑出三份含铁多的食物，装进小工厂！",
+    "lang": "zh-CN",
+    "say": "从下面挑出三份含铁多的食物，装进小工厂！",
+    "file": "e4bb8ee4b88be99da2e68c91e587bae4b889e4bbbde590abe99381e5a49ae79a84e9a39fe789a9efbc8ce8a385e8bf9be5b08fe5b7a5e58e82efbc81-zh-CN.mp3"
+  },
+  {
     "text": "大",
     "lang": "zh-CN",
     "say": "大",
@@ -312,10 +360,106 @@
     "file": "e89b8be799bde8b4a8-zh-CN.mp3"
   },
   {
+    "text": "当它尝过四类不同的美食，身体就会发光啦！",
+    "lang": "zh-CN",
+    "say": "当它尝过四类不同的美食，身体就会发光啦！",
+    "file": "e5bd93e5ae83e5b09de8bf87e59b9be7b1bbe4b88de5908ce79a84e7be8ee9a39fefbc8ce8baabe4bd93e5b0b1e4bc9ae58f91e58589e595a6efbc81-zh-CN.mp3"
+  },
+  {
     "text": "当一次全家小管家：1 份主食、1 份蛋白质食物、1 份蔬菜、1 份奶，安排得妥妥当当！",
     "lang": "zh-CN",
     "say": "当一次全家小管家：1 份主食、1 份蛋白质食物、1 份蔬菜、1 份奶，安排得妥妥当当！",
     "file": "nee70dedf17-zh-CN.mp3"
+  },
+  {
+    "text": "滴滴！小火车饿得冒白烟啦",
+    "lang": "zh-CN",
+    "say": "滴滴！小火车饿得冒白烟啦",
+    "file": "e6bbb4e6bbb4efbc81e5b08fe781abe8bda6e9a5bfe5be97e58692e799bde7839fe595a6-zh-CN.mp3"
+  },
+  {
+    "text": "点 8 个空中的氧气泡泡，送给累坏的小人",
+    "lang": "zh-CN",
+    "say": "点 8 个空中的氧气泡泡，送给累坏的小人",
+    "file": "e782b9203820e4b8aae7a9bae4b8ade79a84e6b0a7e6b094e6b3a1e6b3a1efbc8ce98081e7bb99e7b4afe59d8fe79a84e5b08fe4baba-zh-CN.mp3"
+  },
+  {
+    "text": "点 8 颗彩虹能量星，和小客人一起庆祝",
+    "lang": "zh-CN",
+    "say": "点 8 颗彩虹能量星，和小客人一起庆祝",
+    "file": "e782b9203820e9a297e5bda9e899b9e883bde9878fe6989fefbc8ce5928ce5b08fe5aea2e4babae4b880e8b5b7e5ba86e7a59d-zh-CN.mp3"
+  },
+  {
+    "text": "点 8 颗空中的金色能量星，帮豆豆冲线",
+    "lang": "zh-CN",
+    "say": "点 8 颗空中的金色能量星，帮豆豆冲线",
+    "file": "e782b9203820e9a297e7a9bae4b8ade79a84e98791e889b2e883bde9878fe6989fefbc8ce5b8aee8b186e8b186e586b2e7babf-zh-CN.mp3"
+  },
+  {
+    "text": "点 8 颗空中金色钙粒子，送进骨头里",
+    "lang": "zh-CN",
+    "say": "点 8 颗空中金色钙粒子，送进骨头里",
+    "file": "e782b9203820e9a297e7a9bae4b8ade98791e889b2e99299e7b292e5ad90efbc8ce98081e8bf9be9aaa8e5a4b4e9878c-zh-CN.mp3"
+  },
+  {
+    "text": "点到八颗能量星就赢啦，不用着急慢慢点！",
+    "lang": "zh-CN",
+    "say": "点到八颗能量星就赢啦，不用着急慢慢点！",
+    "file": "e782b9e588b0e585abe9a297e883bde9878fe6989fe5b0b1e8b5a2e595a6efbc8ce4b88de794a8e79d80e680a5e685a2e685a2e782b9efbc81-zh-CN.mp3"
+  },
+  {
+    "text": "点点加糖块或添炭柴，比比哪把火烧的时间长！",
+    "lang": "zh-CN",
+    "say": "点点加糖块或添炭柴，比比哪把火烧的时间长！",
+    "file": "e782b9e782b9e58aa0e7b396e59d97e68896e6b7bbe782ade69fb4efbc8ce6af94e6af94e593aae68a8ae781abe783a7e79a84e697b6e997b4e995bfefbc81-zh-CN.mp3"
+  },
+  {
+    "text": "点点小房子摇一摇，看看它缺了哪样好材料。",
+    "lang": "zh-CN",
+    "say": "点点小房子摇一摇，看看它缺了哪样好材料。",
+    "file": "e782b9e782b9e5b08fe688bfe5ad90e69187e4b880e69187efbc8ce79c8be79c8be5ae83e7bcbae4ba86e593aae6a0b7e5a5bde69d90e69699e38082-zh-CN.mp3"
+  },
+  {
+    "text": "点下面的白米饭喂它一口，看看它怎么说？",
+    "lang": "zh-CN",
+    "say": "点下面的白米饭喂它一口，看看它怎么说？",
+    "file": "e782b9e4b88be99da2e79a84e799bde7b1b3e9a5ade59682e5ae83e4b880e58fa3efbc8ce79c8be79c8be5ae83e6808ee4b988e8afb4efbc9f-zh-CN.mp3"
+  },
+  {
+    "text": "点下面的铁原料加进锅炉，看看造出多少红细胞。",
+    "lang": "zh-CN",
+    "say": "点下面的铁原料加进锅炉，看看造出多少红细胞。",
+    "file": "e782b9e4b88be99da2e79a84e99381e58e9fe69699e58aa0e8bf9be99485e78289efbc8ce79c8be79c8be980a0e587bae5a49ae5b091e7baa2e7bb86e8839ee38082-zh-CN.mp3"
+  },
+  {
+    "text": "点一点小火车头，看看哪里出了问题",
+    "lang": "zh-CN",
+    "say": "点一点小火车头，看看哪里出了问题",
+    "file": "e782b9e4b880e782b9e5b08fe781abe8bda6e5a4b4efbc8ce79c8be79c8be593aae9878ce587bae4ba86e997aee9a298-zh-CN.mp3"
+  },
+  {
+    "text": "点一下输氧小火车，看看空车厢",
+    "lang": "zh-CN",
+    "say": "点一下输氧小火车，看看空车厢",
+    "file": "e782b9e4b880e4b88be8be93e6b0a7e5b08fe781abe8bda6efbc8ce79c8be79c8be7a9bae8bda6e58ea2-zh-CN.mp3"
+  },
+  {
+    "text": "点一下小骨头房子，看看它晃不晃",
+    "lang": "zh-CN",
+    "say": "点一下小骨头房子，看看它晃不晃",
+    "file": "e782b9e4b880e4b88be5b08fe9aaa8e5a4b4e688bfe5ad90efbc8ce79c8be79c8be5ae83e69983e4b88de69983-zh-CN.mp3"
+  },
+  {
+    "text": "点一下小火车，看看它的车厢里缺了什么零件。",
+    "lang": "zh-CN",
+    "say": "点一下小火车，看看它的车厢里缺了什么零件。",
+    "file": "e782b9e4b880e4b88be5b08fe781abe8bda6efbc8ce79c8be79c8be5ae83e79a84e8bda6e58ea2e9878ce7bcbae4ba86e4bb80e4b988e99bb6e4bbb6e38082-zh-CN.mp3"
+  },
+  {
+    "text": "点一下小火车头，看看它肚子里缺什么燃料。",
+    "lang": "zh-CN",
+    "say": "点一下小火车头，看看它肚子里缺什么燃料。",
+    "file": "e782b9e4b880e4b88be5b08fe781abe8bda6e5a4b4efbc8ce79c8be79c8be5ae83e8829ae5ad90e9878ce7bcbae4bb80e4b988e78783e69699e38082-zh-CN.mp3"
   },
   {
     "text": "电",
@@ -334,6 +478,12 @@
     "lang": "zh-CN",
     "say": "冬",
     "file": "e586ac-zh-CN.mp3"
+  },
+  {
+    "text": "豆豆要去跑小马拉松，可身体小火车没油啦！",
+    "lang": "zh-CN",
+    "say": "豆豆要去跑小马拉松，可身体小火车没油啦！",
+    "file": "e8b186e8b186e8a681e58ebbe8b791e5b08fe9a9ace68b89e69dbeefbc8ce58fafe8baabe4bd93e5b08fe781abe8bda6e6b2a1e6b2b9e595a6efbc81-zh-CN.mp3"
   },
   {
     "text": "豆腐",
@@ -402,6 +552,18 @@
     "file": "e99299-zh-CN.mp3"
   },
   {
+    "text": "钙就像盖骨房子的砖块，牛奶和豆腐里都有它。",
+    "lang": "zh-CN",
+    "say": "钙就像盖骨房子的砖块，牛奶和豆腐里都有它。",
+    "file": "e99299e5b0b1e5838fe79b96e9aaa8e688bfe5ad90e79a84e7a096e59d97efbc8ce7899be5a5b6e5928ce8b186e88590e9878ce983bde69c89e5ae83e38082-zh-CN.mp3"
+  },
+  {
+    "text": "钙是骨骼的小砖块，维 D 和阳光帮它送进骨头里！",
+    "lang": "zh-CN",
+    "say": "钙是骨骼的小砖块，维 D 和阳光帮它送进骨头里！",
+    "file": "e99299e698afe9aaa8e9aabce79a84e5b08fe7a096e59d97efbc8ce7bbb4204420e5928ce998b3e58589e5b8aee5ae83e98081e8bf9be9aaa8e5a4b4e9878cefbc81-zh-CN.mp3"
+  },
+  {
     "text": "橄榄油",
     "lang": "zh-CN",
     "say": "橄榄油",
@@ -420,6 +582,12 @@
     "file": "e4b8aa-zh-CN.mp3"
   },
   {
+    "text": "工地要进新砖啦！把含钙多多的食物装上小货车。",
+    "lang": "zh-CN",
+    "say": "工地要进新砖啦！把含钙多多的食物装上小货车。",
+    "file": "e5b7a5e59cb0e8a681e8bf9be696b0e7a096e595a6efbc81e68a8ae590abe99299e5a49ae5a49ae79a84e9a39fe789a9e8a385e4b88ae5b08fe8b4a7e8bda6e38082-zh-CN.mp3"
+  },
+  {
     "text": "狗",
     "lang": "zh-CN",
     "say": "狗",
@@ -432,10 +600,22 @@
     "file": "e9aaa8e9aabce7b2bee781b5-zh-CN.mp3"
   },
   {
+    "text": "骨骼精灵想盖一座结实的骨头房子，可它总是晃！",
+    "lang": "zh-CN",
+    "say": "骨骼精灵想盖一座结实的骨头房子，可它总是晃！",
+    "file": "e9aaa8e9aabce7b2bee781b5e683b3e79b96e4b880e5baa7e7bb93e5ae9ee79a84e9aaa8e5a4b4e688bfe5ad90efbc8ce58fafe5ae83e680bbe698afe69983efbc81-zh-CN.mp3"
+  },
+  {
     "text": "骨骼就像身体的小房子，需要钙这块“砖块”把它搭结实；维生素 D 则是小搬运工，帮身体把钙吸收进骨头里。",
     "lang": "zh-CN",
     "say": "骨骼就像身体的小房子，需要钙这块“砖块”把它搭结实；维生素 D 则是小搬运工，帮身体把钙吸收进骨头里。",
     "file": "n31c51a5e1f-zh-CN.mp3"
+  },
+  {
+    "text": "骨头盖房记",
+    "lang": "zh-CN",
+    "say": "骨头盖房记",
+    "file": "e9aaa8e5a4b4e79b96e688bfe8aeb0-zh-CN.mp3"
   },
   {
     "text": "海",
@@ -502,6 +682,12 @@
     "lang": "zh-CN",
     "say": "红薯烤熟以后金黄金黄、甜甜的。它含有碳水化合物，是可以当主食的薯类；而且红薯富含β-胡萝卜素，进到身体里能变成维生素 A，保护我们的眼睛。红薯还有膳食纤维。把它蒸熟当主食，比只吃白米饭多了一种营养哦。",
     "file": "n688f305f2s-zh-CN.mp3"
+  },
+  {
+    "text": "红血球快递站",
+    "lang": "zh-CN",
+    "say": "红血球快递站",
+    "file": "e7baa2e8a180e79083e5bfabe98092e7ab99-zh-CN.mp3"
   },
   {
     "text": "胡萝卜",
@@ -618,6 +804,18 @@
     "file": "n041118be2h-zh-CN.mp3"
   },
   {
+    "text": "加钙砖块，再试试打开阳光维 D 小推车",
+    "lang": "zh-CN",
+    "say": "加钙砖块，再试试打开阳光维 D 小推车",
+    "file": "e58aa0e99299e7a096e59d97efbc8ce5868de8af95e8af95e68993e5bc80e998b3e58589e7bbb4204420e5b08fe68ea8e8bda6-zh-CN.mp3"
+  },
+  {
+    "text": "加糖块或添炭柴，看哪把火烧得久",
+    "lang": "zh-CN",
+    "say": "加糖块或添炭柴，看哪把火烧得久",
+    "file": "e58aa0e7b396e59d97e68896e6b7bbe782ade69fb4efbc8ce79c8be593aae68a8ae781abe783a7e5be97e4b985-zh-CN.mp3"
+  },
+  {
     "text": "家",
     "lang": "zh-CN",
     "say": "家",
@@ -636,6 +834,12 @@
     "file": "e4b99d-zh-CN.mp3"
   },
   {
+    "text": "嚼一嚼，身体里暖暖的！",
+    "lang": "zh-CN",
+    "say": "嚼一嚼，身体里暖暖的！",
+    "file": "e59abce4b880e59abcefbc8ce8baabe4bd93e9878ce69a96e69a96e79a84efbc81-zh-CN.mp3"
+  },
+  {
     "text": "开",
     "lang": "zh-CN",
     "say": "开",
@@ -646,6 +850,18 @@
     "lang": "zh-CN",
     "say": "看",
     "file": "e79c8b-zh-CN.mp3"
+  },
+  {
+    "text": "看，吸饱钙的小骨头变得越来越结实闪亮！",
+    "lang": "zh-CN",
+    "say": "看，吸饱钙的小骨头变得越来越结实闪亮！",
+    "file": "e79c8befbc8ce590b8e9a5b1e99299e79a84e5b08fe9aaa8e5a4b4e58f98e5be97e8b68ae69da5e8b68ae7bb93e5ae9ee997aae4baaeefbc81-zh-CN.mp3"
+  },
+  {
+    "text": "看小人从灰扑扑变得红扑扑，站起来蹦跳啦！",
+    "lang": "zh-CN",
+    "say": "看小人从灰扑扑变得红扑扑，站起来蹦跳啦！",
+    "file": "e79c8be5b08fe4babae4bb8ee781b0e68991e68991e58f98e5be97e7baa2e68991e68991efbc8ce7ab99e8b5b7e69da5e8b9a6e8b7b3e595a6efbc81-zh-CN.mp3"
   },
   {
     "text": "口",
@@ -864,10 +1080,34 @@
     "file": "e883bde9878fe7b2bee781b5-zh-CN.mp3"
   },
   {
+    "text": "能量满啦！点天上的金色小星星，帮豆豆冲过终点！",
+    "lang": "zh-CN",
+    "say": "能量满啦！点天上的金色小星星，帮豆豆冲过终点！",
+    "file": "e883bde9878fe6bba1e595a6efbc81e782b9e5a4a9e4b88ae79a84e98791e889b2e5b08fe6989fe6989fefbc8ce5b8aee8b186e8b186e586b2e8bf87e7bb88e782b9efbc81-zh-CN.mp3"
+  },
+  {
+    "text": "能量小火车出发啦",
+    "lang": "zh-CN",
+    "say": "能量小火车出发啦",
+    "file": "e883bde9878fe5b08fe781abe8bda6e587bae58f91e595a6-zh-CN.mp3"
+  },
+  {
+    "text": "嗯～这一口好香呀！",
+    "lang": "zh-CN",
+    "say": "嗯～这一口好香呀！",
+    "file": "e597afefbd9ee8bf99e4b880e58fa3e5a5bde9a699e59180efbc81-zh-CN.mp3"
+  },
+  {
     "text": "你",
     "lang": "zh-CN",
     "say": "你",
     "file": "e4bda0-zh-CN.mp3"
+  },
+  {
+    "text": "你也记住彩虹口诀了吗？不挑食才能长大个！",
+    "lang": "zh-CN",
+    "say": "你也记住彩虹口诀了吗？不挑食才能长大个！",
+    "file": "e4bda0e4b99fe8aeb0e4bd8fe5bda9e899b9e58fa3e8af80e4ba86e59097efbc9fe4b88de68c91e9a39fe6898de883bde995bfe5a4a7e4b8aaefbc81-zh-CN.mp3"
   },
   {
     "text": "鸟",
@@ -886,6 +1126,12 @@
     "lang": "zh-CN",
     "say": "牛奶",
     "file": "e7899be5a5b6-zh-CN.mp3"
+  },
+  {
+    "text": "牛奶、酸奶和豆腐含钙多，香蕉苹果今天不装车。",
+    "lang": "zh-CN",
+    "say": "牛奶、酸奶和豆腐含钙多，香蕉苹果今天不装车。",
+    "file": "e7899be5a5b6e38081e985b8e5a5b6e5928ce8b186e88590e590abe99299e5a49aefbc8ce9a699e89589e88bb9e69e9ce4bb8ae5a4a9e4b88de8a385e8bda6e38082-zh-CN.mp3"
   },
   {
     "text": "牛奶是乳白色的饮品，含有丰富的钙和优质蛋白质。钙能帮助我们的骨头和牙齿长得结结实实，蛋白质帮助身体生长。不过牛奶再好也不能当水喝，每天适量喝一点，再搭配其他食物才健康。",
@@ -1086,10 +1332,22 @@
     "file": "e4bb96-zh-CN.mp3"
   },
   {
+    "text": "太棒啦，这枚小勋章送给你！记住我们的口诀，接着去探索下一课吧！",
+    "lang": "zh-CN",
+    "say": "太棒啦，这枚小勋章送给你！记住我们的口诀，接着去探索下一课吧！",
+    "file": "n1884f61fv-zh-CN.mp3"
+  },
+  {
     "text": "碳水化合物",
     "lang": "zh-CN",
     "say": "碳水化合物",
     "file": "e7a2b3e6b0b4e58c96e59088e789a9-zh-CN.mp3"
+  },
+  {
+    "text": "糖果火苗窜得快灭得也快，主食像慢慢烧的小炭火。",
+    "lang": "zh-CN",
+    "say": "糖果火苗窜得快灭得也快，主食像慢慢烧的小炭火。",
+    "file": "e7b396e69e9ce781abe88b97e7aa9ce5be97e5bfabe781ade5be97e4b99fe5bfabefbc8ce4b8bbe9a39fe5838fe685a2e685a2e783a7e79a84e5b08fe782ade781abe38082-zh-CN.mp3"
   },
   {
     "text": "天",
@@ -1128,10 +1386,28 @@
     "file": "e99381-zh-CN.mp3"
   },
   {
+    "text": "铁帮血液运送氧气，配点维生素 C 吸收更给力！",
+    "lang": "zh-CN",
+    "say": "铁帮血液运送氧气，配点维生素 C 吸收更给力！",
+    "file": "e99381e5b8aee8a180e6b6b2e8bf90e98081e6b0a7e6b094efbc8ce9858de782b9e7bbb4e7949fe7b4a0204320e590b8e694b6e69bb4e7bb99e58a9befbc81-zh-CN.mp3"
+  },
+  {
+    "text": "铁是造血红蛋白的原料，像造火车需要的钢铁。",
+    "lang": "zh-CN",
+    "say": "铁是造血红蛋白的原料，像造火车需要的钢铁。",
+    "file": "e99381e698afe980a0e8a180e7baa2e89b8be799bde79a84e58e9fe69699efbc8ce5838fe980a0e781abe8bda6e99c80e8a681e79a84e992a2e99381e38082-zh-CN.mp3"
+  },
+  {
     "text": "听",
     "lang": "zh-CN",
     "say": "听",
     "file": "e590ac-zh-CN.mp3"
+  },
+  {
+    "text": "投铁原料并打开维 C 帮手，把氧气充满",
+    "lang": "zh-CN",
+    "say": "投铁原料并打开维 C 帮手，把氧气充满",
+    "file": "e68a95e99381e58e9fe69699e5b9b6e68993e5bc80e7bbb4204320e5b8aee6898befbc8ce68a8ae6b0a7e6b094e58585e6bba1-zh-CN.mp3"
   },
   {
     "text": "土",
@@ -1242,10 +1518,28 @@
     "file": "n240564a82m-zh-CN.mp3"
   },
   {
+    "text": "呜呜……车厢空空的，氧气泡泡不够装！",
+    "lang": "zh-CN",
+    "say": "呜呜……车厢空空的，氧气泡泡不够装！",
+    "file": "e5919ce5919ce280a6e280a6e8bda6e58ea2e7a9bae7a9bae79a84efbc8ce6b0a7e6b094e6b3a1e6b3a1e4b88de5a49fe8a385efbc81-zh-CN.mp3"
+  },
+  {
+    "text": "唔……只有白米饭，肚子还是咕噜咕噜叫！",
+    "lang": "zh-CN",
+    "say": "唔……只有白米饭，肚子还是咕噜咕噜叫！",
+    "file": "e59494e280a6e280a6e58faae69c89e799bde7b1b3e9a5adefbc8ce8829ae5ad90e8bf98e698afe59295e5999ce59295e5999ce58fabefbc81-zh-CN.mp3"
+  },
+  {
     "text": "五",
     "lang": "zh-CN",
     "say": "五",
     "file": "e4ba94-zh-CN.mp3"
+  },
+  {
+    "text": "五个颜色小队各选一样放进来，看彩虹亮起来！",
+    "lang": "zh-CN",
+    "say": "五个颜色小队各选一样放进来，看彩虹亮起来！",
+    "file": "e4ba94e4b8aae9a29ce889b2e5b08fe9989fe59084e98089e4b880e6a0b7e694bee8bf9be69da5efbc8ce79c8be5bda9e899b9e4baaee8b5b7e69da5efbc81-zh-CN.mp3"
   },
   {
     "text": "午饭要吃饱吃好：请搭 1 份主食、1 份蛋白质食物、1 份蔬菜、1 份水果。",
@@ -1314,6 +1608,24 @@
     "file": "e5a48f-zh-CN.mp3"
   },
   {
+    "text": "先搬几块钙砖，看看不开小推车能收到多少？",
+    "lang": "zh-CN",
+    "say": "先搬几块钙砖，看看不开小推车能收到多少？",
+    "file": "e58588e690ace587a0e59d97e99299e7a096efbc8ce79c8be79c8be4b88de5bc80e5b08fe68ea8e8bda6e883bde694b6e588b0e5a49ae5b091efbc9f-zh-CN.mp3"
+  },
+  {
+    "text": "先喂小饭团一口白米饭，看看它说什么",
+    "lang": "zh-CN",
+    "say": "先喂小饭团一口白米饭，看看它说什么",
+    "file": "e58588e59682e5b08fe9a5ade59ba2e4b880e58fa3e799bde7b1b3e9a5adefbc8ce79c8be79c8be5ae83e8afb4e4bb80e4b988-zh-CN.mp3"
+  },
+  {
+    "text": "现在你可以随便喂它尝吃的！看看它的小表情。",
+    "lang": "zh-CN",
+    "say": "现在你可以随便喂它尝吃的！看看它的小表情。",
+    "file": "e78eb0e59ca8e4bda0e58fafe4bba5e99a8fe4bebfe59682e5ae83e5b09de59083e79a84efbc81e79c8be79c8be5ae83e79a84e5b08fe8a1a8e68385e38082-zh-CN.mp3"
+  },
+  {
     "text": "香菇",
     "lang": "zh-CN",
     "say": "香菇",
@@ -1342,6 +1654,30 @@
     "lang": "zh-CN",
     "say": "小",
     "file": "e5b08f-zh-CN.mp3"
+  },
+  {
+    "text": "小饭团客人只肯吃白米饭，脸色灰灰的没精神。",
+    "lang": "zh-CN",
+    "say": "小饭团客人只肯吃白米饭，脸色灰灰的没精神。",
+    "file": "e5b08fe9a5ade59ba2e5aea2e4babae58faae882afe59083e799bde7b1b3e9a5adefbc8ce884b8e889b2e781b0e781b0e79a84e6b2a1e7b2bee7a59ee38082-zh-CN.mp3"
+  },
+  {
+    "text": "小骨头喊饿啦！点点空中的金色钙粒子送进房子。",
+    "lang": "zh-CN",
+    "say": "小骨头喊饿啦！点点空中的金色钙粒子送进房子。",
+    "file": "e5b08fe9aaa8e5a4b4e5968ae9a5bfe595a6efbc81e782b9e782b9e7a9bae4b8ade79a84e98791e889b2e99299e7b292e5ad90e98081e8bf9be688bfe5ad90e38082-zh-CN.mp3"
+  },
+  {
+    "text": "小火车吃饱了，豆豆出门的粮食口袋也得装满！",
+    "lang": "zh-CN",
+    "say": "小火车吃饱了，豆豆出门的粮食口袋也得装满！",
+    "file": "e5b08fe781abe8bda6e59083e9a5b1e4ba86efbc8ce8b186e8b186e587bae997a8e79a84e7b2aee9a39fe58fa3e8a28be4b99fe5be97e8a385e6bba1efbc81-zh-CN.mp3"
+  },
+  {
+    "text": "小客人想吃得更棒，我们来搭一盘大彩虹吧！",
+    "lang": "zh-CN",
+    "say": "小客人想吃得更棒，我们来搭一盘大彩虹吧！",
+    "file": "e5b08fe5aea2e4babae683b3e59083e5be97e69bb4e6a392efbc8ce68891e4bbace69da5e690ade4b880e79b98e5a4a7e5bda9e899b9e590a7efbc81-zh-CN.mp3"
   },
   {
     "text": "校",
@@ -1380,6 +1716,12 @@
     "file": "n9f8557bc2m-zh-CN.mp3"
   },
   {
+    "text": "选齐 5 种颜色小队，点亮大彩虹盘",
+    "lang": "zh-CN",
+    "say": "选齐 5 种颜色小队，点亮大彩虹盘",
+    "file": "e98089e9bd90203520e7a78de9a29ce889b2e5b08fe9989fefbc8ce782b9e4baaee5a4a7e5bda9e899b9e79b98-zh-CN.mp3"
+  },
+  {
     "text": "学",
     "lang": "zh-CN",
     "say": "学",
@@ -1396,6 +1738,12 @@
     "lang": "zh-CN",
     "say": "血液里的血红蛋白负责把氧气运到全身，制造它需要铁和蛋白质；维生素 C 能帮助植物性食物里的铁更好地吸收。",
     "file": "nca15720e1g-zh-CN.mp3"
+  },
+  {
+    "text": "血液里有列运氧气的小火车，最近它跑得慢吞吞。",
+    "lang": "zh-CN",
+    "say": "血液里有列运氧气的小火车，最近它跑得慢吞吞。",
+    "file": "e8a180e6b6b2e9878ce69c89e58897e8bf90e6b0a7e6b094e79a84e5b08fe781abe8bda6efbc8ce69c80e8bf91e5ae83e8b791e5be97e685a2e5909ee5909ee38082-zh-CN.mp3"
   },
   {
     "text": "牙",
@@ -1444,6 +1792,12 @@
     "lang": "zh-CN",
     "say": "阳光精灵",
     "file": "e998b3e58589e7b2bee781b5-zh-CN.mp3"
+  },
+  {
+    "text": "氧气泡泡装满啦！快点点泡泡把它们送给小人。",
+    "lang": "zh-CN",
+    "say": "氧气泡泡装满啦！快点点泡泡把它们送给小人。",
+    "file": "e6b0a7e6b094e6b3a1e6b3a1e8a385e6bba1e595a6efbc81e5bfabe782b9e782b9e6b3a1e6b3a1e68a8ae5ae83e4bbace98081e7bb99e5b08fe4babae38082-zh-CN.mp3"
   },
   {
     "text": "一",
@@ -1512,6 +1866,18 @@
     "file": "e4ba91-zh-CN.mp3"
   },
   {
+    "text": "再打开橙子维 C 小帮手，铁的吸收一下就更快啦！",
+    "lang": "zh-CN",
+    "say": "再打开橙子维 C 小帮手，铁的吸收一下就更快啦！",
+    "file": "e5868de68993e5bc80e6a999e5ad90e7bbb4204320e5b08fe5b8aee6898befbc8ce99381e79a84e590b8e694b6e4b880e4b88be5b0b1e69bb4e5bfabe595a6efbc81-zh-CN.mp3"
+  },
+  {
+    "text": "再打开维 D 阳光小推车，看钙砖跑得多快！",
+    "lang": "zh-CN",
+    "say": "再打开维 D 阳光小推车，看钙砖跑得多快！",
+    "file": "e5868de68993e5bc80e7bbb4204420e998b3e58589e5b08fe68ea8e8bda6efbc8ce79c8be99299e7a096e8b791e5be97e5a49ae5bfabefbc81-zh-CN.mp3"
+  },
+  {
     "text": "早",
     "lang": "zh-CN",
     "say": "早",
@@ -1528,6 +1894,36 @@
     "lang": "zh-CN",
     "say": "早晨要有力气上幼儿园：请搭 1 份主食、1 份蛋白质食物、1 杯奶。",
     "file": "n405779dfy-zh-CN.mp3"
+  },
+  {
+    "text": "找出 3 份含铁的食物送进原料箱",
+    "lang": "zh-CN",
+    "say": "找出 3 份含铁的食物送进原料箱",
+    "file": "e689bee587ba203320e4bbbde590abe99381e79a84e9a39fe789a9e98081e8bf9be58e9fe69699e7aeb1-zh-CN.mp3"
+  },
+  {
+    "text": "找出 3 样含钙丰富的食物装上货车",
+    "lang": "zh-CN",
+    "say": "找出 3 样含钙丰富的食物装上货车",
+    "file": "e689bee587ba203320e6a0b7e590abe99299e4b8b0e5af8ce79a84e9a39fe789a9e8a385e4b88ae8b4a7e8bda6-zh-CN.mp3"
+  },
+  {
+    "text": "找出 3 样主食装进粮仓，水果牛奶先放旁边",
+    "lang": "zh-CN",
+    "say": "找出 3 样主食装进粮仓，水果牛奶先放旁边",
+    "file": "e689bee587ba203320e6a0b7e4b8bbe9a39fe8a385e8bf9be7b2aee4bb93efbc8ce6b0b4e69e9ce7899be5a5b6e58588e694bee69781e8beb9-zh-CN.mp3"
+  },
+  {
+    "text": "找出三样主食放进粮仓，看看哪些不属于主食？",
+    "lang": "zh-CN",
+    "say": "找出三样主食放进粮仓，看看哪些不属于主食？",
+    "file": "e689bee587bae4b889e6a0b7e4b8bbe9a39fe694bee8bf9be7b2aee4bb93efbc8ce79c8be79c8be593aae4ba9be4b88de5b19ee4ba8ee4b8bbe9a39fefbc9f-zh-CN.mp3"
+  },
+  {
+    "text": "这里的锅炉最喜欢主食燃料，点米饭试一下吧！",
+    "lang": "zh-CN",
+    "say": "这里的锅炉最喜欢主食燃料，点米饭试一下吧！",
+    "file": "e8bf99e9878ce79a84e99485e78289e69c80e5969ce6aca2e4b8bbe9a39fe78783e69699efbc8ce782b9e7b1b3e9a5ade8af95e4b880e4b88be590a7efbc81-zh-CN.mp3"
   },
   {
     "text": "这是肠道。肠道把食物里的营养一点点吸收进来，再把没用的残渣排出去。膳食纤维就像肠道的小扫帚，帮助肠道动起来、每天按时排便。多吃蔬菜、水果、豆类，还要记得喝够白开水哦。",
@@ -1590,6 +1986,12 @@
     "file": "n22dc0a7d2k-zh-CN.mp3"
   },
   {
+    "text": "吱呀吱呀——墙砖不够，地基晃悠悠！",
+    "lang": "zh-CN",
+    "say": "吱呀吱呀——墙砖不够，地基晃悠悠！",
+    "file": "e590b1e59180e590b1e59180e28094e28094e5a299e7a096e4b88de5a49fefbc8ce59cb0e59fbae69983e682a0e682a0efbc81-zh-CN.mp3"
+  },
+  {
     "text": "脂肪",
     "lang": "zh-CN",
     "say": "脂肪",
@@ -1614,6 +2016,12 @@
     "file": "ne4b22f522o-zh-CN.mp3"
   },
   {
+    "text": "主食薯类像小炭火，稳稳地给身体提供能量！",
+    "lang": "zh-CN",
+    "say": "主食薯类像小炭火，稳稳地给身体提供能量！",
+    "file": "e4b8bbe9a39fe896afe7b1bbe5838fe5b08fe782ade781abefbc8ce7a8b3e7a8b3e59cb0e7bb99e8baabe4bd93e68f90e4be9be883bde9878fefbc81-zh-CN.mp3"
+  },
+  {
     "text": "子",
     "lang": "zh-CN",
     "say": "子",
@@ -1624,6 +2032,12 @@
     "lang": "zh-CN",
     "say": "字",
     "file": "e5ad97-zh-CN.mp3"
+  },
+  {
+    "text": "自由喂它尝一尝，尝遍 4 类食物让它发光",
+    "lang": "zh-CN",
+    "say": "自由喂它尝一尝，尝遍 4 类食物让它发光",
+    "file": "e887aae794b1e59682e5ae83e5b09de4b880e5b09defbc8ce5b09de9818d203420e7b1bbe9a39fe789a9e8aea9e5ae83e58f91e58589-zh-CN.mp3"
   },
   {
     "text": "走",

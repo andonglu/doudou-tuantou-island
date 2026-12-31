@@ -99,7 +99,11 @@ export default function Scene() {
     const calc = () => {
       const w = el.clientWidth
       const h = el.clientHeight
-      if (w > 0 && h > 0) setScale(Math.min(w / VIEW_W, h / VIEW_H) * 0.985)
+      if (w > 0 && h > 0) {
+        const base = Math.min(w / VIEW_W, h / VIEW_H) * 0.985
+        // 手机竖屏等窄视口下，16:9 舞台按宽度缩放会太小人看不见；按屏幕高度适度放大镜头（仍等比，不变形）。
+        setScale(w < 760 ? Math.max(base, Math.min(0.68, (h / VIEW_H) * 0.6)) : base)
+      }
     }
     calc()
     return observeResize(el, calc)
@@ -108,9 +112,9 @@ export default function Scene() {
   const place = useSave((s) => s.place ?? 'main')
   const start = place === 'main' ? islandToWorld(640, 478) : landingPoint(place)
   const [pos, setPos] = useState({ x: start.x, y: start.y })
-  const [dogPos, setDogPos] = useState({ x: start.x + 84, y: start.y + 14 })
+  const [dogPos, setDogPos] = useState({ x: start.x - 124, y: start.y + 20 })
   const [facing, setFacing] = useState<1 | -1>(1)
-  const [dogFacing, setDogFacing] = useState<1 | -1>(-1)
+  const [dogFacing, setDogFacing] = useState<1 | -1>(1)
   const [walking, setWalking] = useState(false)
   const [dogWalking, setDogWalking] = useState(false)
   const [sailing, setSailing] = useState(false)
@@ -313,14 +317,14 @@ export default function Scene() {
           facingRef.current = next.x >= p.x ? 1 : -1
           dogFacingRef.current = facingRef.current
           posRef.current = next
-          dogPosRef.current = { x: next.x + 54, y: next.y + 2 }
+          dogPosRef.current = { x: next.x + 78, y: next.y + 14 }
           moved = true
           if (t >= 1) {
             const dest = sailingNow.dest
             sailRef.current = null
             const land = landingPoint(dest)
             posRef.current = land
-            dogPosRef.current = { x: land.x + 64, y: land.y + 12 }
+            dogPosRef.current = { x: land.x + 124, y: land.y + 24 }
             setSailing(false)
             useSave.getState().setPlace(dest)
             const arrived = dest === 'main' ? '主岛' : ISLES.find((isle) => isle.id === dest)?.name ?? '小岛'
@@ -356,8 +360,8 @@ export default function Scene() {
         // 团团跟随。坐船时它待在船舱里，不拉回岸上。
         let dogMoving = !!sailRef.current
         if (!sailRef.current) {
-          const desiredX = clamp(cur.x - facingRef.current * 68, bounds.minX, bounds.maxX)
-          const desiredY = clamp(cur.y + 14, bounds.minY, bounds.maxY)
+          const desiredX = clamp(cur.x - facingRef.current * 124, bounds.minX, bounds.maxX)
+          const desiredY = clamp(cur.y + 22, bounds.minY, bounds.maxY)
           const ddx = desiredX - dogPosRef.current.x
           const ddy = desiredY - dogPosRef.current.y
           const ddist = Math.hypot(ddx, ddy)
@@ -528,7 +532,7 @@ export default function Scene() {
         <button
           type="button"
           className={`char dog-char ${sailing ? 'aboard' : ''} is-tappable`}
-          style={{ left: dogPos.x, top: dogPos.y, zIndex: sailing ? 8 : 6 + Math.round(dogPos.y / 100) }}
+          style={{ left: dogPos.x, top: dogPos.y, zIndex: sailing ? 8 : 7 + Math.round(dogPos.y / 100) }}
           onPointerDown={(e) => e.stopPropagation()}
           onClick={(e) => {
             e.stopPropagation()
@@ -543,7 +547,7 @@ export default function Scene() {
         <button
           type="button"
           className={`char girl-char ${sailing ? 'aboard' : ''} is-tappable`}
-          style={{ left: pos.x, top: pos.y, zIndex: sailing ? 9 : 8 + Math.round(pos.y / 100) }}
+          style={{ left: pos.x, top: pos.y, zIndex: sailing ? 9 : 9 + Math.round(pos.y / 100) }}
           onPointerDown={(e) => e.stopPropagation()}
           onClick={(e) => {
             e.stopPropagation()

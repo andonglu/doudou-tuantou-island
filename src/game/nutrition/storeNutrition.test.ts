@@ -43,7 +43,7 @@ describe('存档 v5 迁移与数据清洗', () => {
       learn: base.learn
     }
     const s = normalizeSave(legacy, base, NOW)
-    expect(s.version).toBe(5)
+    expect(s.version).toBe(6)
     expect(s.coins).toBe(66)
     expect(s.xp).toBe(123)
     expect(s.petMeals['clam-corn-soup']).toBe(2)

@@ -47,6 +47,7 @@ import { FOOD_MAP } from './nutrition/foods'
 import { isNutrientId } from './nutrition/nutrients'
 import { isBodyPartId } from './nutrition/bodySystems'
 import { MEAL_TASK_MAP } from './nutrition/recipes'
+import { LESSON_IDS } from './nutrition/lessons/lessons'
 import { recordAnswerInStats, recordPlayInStats } from './stats'
 import {
   ELF_MEMORY_COINS,
@@ -71,7 +72,7 @@ import {
   getOutfit
 } from './content'
 
-const SAVE_VERSION = 5
+const SAVE_VERSION = 6
 
 function initialPet(now: number): PetState {
   return {
@@ -240,6 +241,7 @@ interface Store extends SaveState {
   learnNutrient: (nutrientId: string, now?: number) => { first: boolean; xp: number }
   completeBodyPartTask: (partId: string, now?: number) => { first: boolean; coins: number; xp: number }
   completeMealTask: (taskId: string, now?: number) => { first: boolean; coins: number; xp: number }
+  completeNutritionLesson: (lessonId: string, now?: number) => { first: boolean; coins: number; xp: number }
   completeFoodSort: (now?: number) => { coins: number; xp: number }
   recordNutritionQuiz: (nutrientId: string, correct: boolean, now?: number) => { coins: number; xp: number }
   finishMatch: (score: number, now?: number) => { cleared: boolean; coins: number; xp: number }
@@ -804,6 +806,25 @@ export const useSave = create<Store>()(
         })
         return { first, coins: reward.coins, xp: reward.xp }
       },
+      completeNutritionLesson: (lessonId, now = Date.now()) => {
+        if (!LESSON_IDS.includes(lessonId)) return { first: false, coins: 0, xp: 0 }
+        const s = settled(get, now)
+        const nutrition = s.nutrition ?? initialNutritionState()
+        const doneLessons = nutrition.completedLessons ?? []
+        const first = !doneLessons.includes(lessonId)
+        const reward = nutritionGameReward(s.daily, 10, 10)
+        const bonusCoins = first ? 5 : 0
+        set({
+          coins: s.coins + reward.coins + bonusCoins,
+          xp: s.xp + reward.xp,
+          daily: reward.daily,
+          nutrition: {
+            ...nutrition,
+            completedLessons: first ? [...doneLessons, lessonId] : doneLessons
+          }
+        })
+        return { first, coins: reward.coins + bonusCoins, xp: reward.xp }
+      },
       completeFoodSort: (now = Date.now()) => {
         const s = settled(get, now)
         const reward = nutritionGameReward(s.daily, 8, 8)
@@ -869,6 +890,8 @@ export const useSave = create<Store>()(
         const now = Date.now()
         return normalizeSave(persisted, createInitialSave(now), now) as Store
       },
+      // 同版本号的旧存档也做字段补全合并，避免后加的嵌套字段（如 nutrition.completedLessons）为 undefined 导致崩溃。
+      merge: (persisted, current) => normalizeSave(persisted, current as Store, Date.now()) as Store,
       // 每个孩子一份存档。浏览器里旧的单人存档会收进第一个档案。
       storage: createJSONStorage(() => profileStorage)
     }
