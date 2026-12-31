@@ -8003,3 +8003,18 @@ button {
   from { opacity: 0; transform: translate(-50%, 6px); }
   to   { opacity: 1; transform: translate(-50%, 0); }
 }
+
+/* V2.1 航行过渡：前半段淡出到海蓝，后半段淡回（时长与 TownScene 的 VOYAGE_SECONDS 同步） */
+.town-sail-fade {
+  position: absolute;
+  inset: 0;
+  background: #1d6fa5;
+  pointer-events: none;
+  animation: town-sail 1.6s ease-in-out both;
+}
+
+@keyframes town-sail {
+  0%   { opacity: 0; }
+  50%  { opacity: 1; }
+  100% { opacity: 0; }
+}

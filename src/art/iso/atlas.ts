@@ -16,6 +16,32 @@ import bMarket from '../../assets/iso/b-market.webp'
 import cDoudou from '../../assets/iso/c-doudou.webp'
 import cTuantuan from '../../assets/iso/c-tuantuan.webp'
 import pAppletree from '../../assets/iso/p-appletree.webp'
+import pBridge from '../../assets/iso/p-bridge.webp'
+import pBoatDock from '../../assets/iso/p-boat-dock.webp'
+import pCampfire from '../../assets/iso/p-campfire.webp'
+import pCat from '../../assets/iso/p-cat.webp'
+import pChest from '../../assets/iso/p-chest.webp'
+import pClamClosed from '../../assets/iso/p-clam-closed.webp'
+import pClamOpen from '../../assets/iso/p-clam-open.webp'
+import pFishing from '../../assets/iso/p-fishing.webp'
+import pFlightchess from '../../assets/iso/p-flightchess.webp'
+import pFlipmatch from '../../assets/iso/p-flipmatch.webp'
+import pFrisbee from '../../assets/iso/p-frisbee.webp'
+import pGarden from '../../assets/iso/p-garden.webp'
+import pLetterblocks from '../../assets/iso/p-letterblocks.webp'
+import pMatch3 from '../../assets/iso/p-match3.webp'
+import pMushroom from '../../assets/iso/p-mushroom.webp'
+import pNutrition from '../../assets/iso/p-nutrition.webp'
+import pOrchard from '../../assets/iso/p-orchard.webp'
+import pToneplate from '../../assets/iso/p-toneplate.webp'
+import pTonewheel from '../../assets/iso/p-tonewheel.webp'
+import pUndersea from '../../assets/iso/p-undersea.webp'
+import bFountain from '../../assets/iso/b-fountain.webp'
+import bClassroom from '../../assets/iso/b-classroom.webp'
+import bSandcastleBig from '../../assets/iso/b-sandcastle-big.webp'
+import bShop from '../../assets/iso/b-shop.webp'
+import bTent from '../../assets/iso/b-tent.webp'
+import bTreehouse from '../../assets/iso/b-treehouse.webp'
 import pTree from '../../assets/iso/p-tree.webp'
 import pBush from '../../assets/iso/p-bush.webp'
 import pFence from '../../assets/iso/p-fence.webp'
@@ -50,7 +76,18 @@ import groundRoad from '../../assets/iso/ground-road.webp'
 import groundStone from '../../assets/iso/ground-stone.webp'
 
 /** 建筑贴图 id（与 BuildingDef.assetId 对应）。 */
-export type BuildingAssetId = 'home' | 'school' | 'bakery' | 'market'
+export type BuildingAssetId =
+  | 'home'
+  | 'school'
+  | 'bakery'
+  | 'market'
+  // V2.1 主岛地标
+  | 'shop'
+  | 'fountain'
+  | 'treehouse'
+  | 'classroom'
+  | 'sandcastle-big'
+  | 'tent'
 
 /** 环境道具贴图 id（与 PropDef.assetId 对应）。 */
 export type PropAssetId =
@@ -73,6 +110,28 @@ export type PropAssetId =
   | 'grass'
   | 'rock'
   | 'sandcastle'
+  // ---- V2.1 主岛地标 ----
+  | 'chest'
+  | 'mushroom'
+  | 'cat'
+  | 'bridge'
+  | 'fishing'
+  | 'frisbee'
+  | 'boat-dock'
+  | 'undersea'
+  | 'garden'
+  | 'nutrition'
+  | 'orchard'
+  | 'flightchess'
+  | 'match3'
+  | 'flipmatch'
+  | 'campfire'
+  // ---- V2.1 小岛地标 ----
+  | 'tonewheel'
+  | 'toneplate'
+  | 'letterblocks'
+  | 'clam-open'
+  | 'clam-closed'
 
 /** 学习物品贴图 id。 */
 export type ItemAssetId = 'apple' | 'milk' | 'bread' | 'book' | 'chair' | 'cup' | 'pencil'
@@ -112,9 +171,16 @@ export const BUILDINGS: Record<BuildingAssetId, Sprite> = {
   home: { src: bHome, w: 306, h: 347, ax: 0.48, ay: 0.96 },
   school: { src: bSchool, w: 342, h: 364, ax: 0.488, ay: 0.948 },
   bakery: { src: bBakery, w: 288, h: 335, ax: 0.472, ay: 0.937 },
-  market: { src: bMarket, w: 283, h: 309, ax: 0.445, ay: 0.935 }
+  market: { src: bMarket, w: 283, h: 309, ax: 0.445, ay: 0.935 },
+  // ---- V2.1 主岛地标建筑 ----
+  // 帐篷篝火是复合图：只按帐篷主体量底座，右侧篝火由独立贴图 p-campfire 在相邻格接管交互。
+  shop: { src: bShop, w: 298, h: 306, ax: 0.47, ay: 0.93 },
+  fountain: { src: bFountain, w: 261, h: 208, ax: 0.5, ay: 0.97 },
+  treehouse: { src: bTreehouse, w: 351, h: 427, ax: 0.48, ay: 0.9 },
+  classroom: { src: bClassroom, w: 313, h: 370, ax: 0.5, ay: 0.96 },
+  'sandcastle-big': { src: bSandcastleBig, w: 275, h: 307, ax: 0.5, ay: 0.97 },
+  tent: { src: bTent, w: 413, h: 360, ax: 0.38, ay: 0.93 }
 }
-
 /**
  * 角色贴图（§8.1 角色高 96~128px、头占 25%~32%）。
  * 团团是狗，四足站姿天然比豆豆矮，62px 是对 §8.1 的**有意偏离**，已在落地说明中记录。
@@ -200,9 +266,31 @@ export const PROPS: Record<PropAssetId, Sprite> = {
   flowers: { src: pFlowers, w: 49, h: 40, ax: 0.49, ay: 0.975 },
   grass: { src: pGrass, w: 28, h: 30, ax: 0.518, ay: 1 },
   rock: { src: pRock, w: 41, h: 34, ax: 0.439, ay: 0.971 },
-  sandcastle: { src: pSandcastle, w: 42, h: 46, ax: 0.512, ay: 1 }
+  sandcastle: { src: pSandcastle, w: 42, h: 46, ax: 0.512, ay: 1 },
+  // ---- V2.1 主岛地标 ----
+  chest: { src: pChest, w: 65, h: 72, ax: 0.485, ay: 1 },
+  mushroom: { src: pMushroom, w: 86, h: 88, ax: 0.535, ay: 1 },
+  cat: { src: pCat, w: 50, h: 64, ax: 0.54, ay: 1 },
+  bridge: { src: pBridge, w: 206, h: 150, ax: 0.383, ay: 0.993 },
+  fishing: { src: pFishing, w: 160, h: 130, ax: 0.512, ay: 0.992 },
+  frisbee: { src: pFrisbee, w: 199, h: 140, ax: 0.533, ay: 0.986 },
+  'boat-dock': { src: pBoatDock, w: 169, h: 120, ax: 0.251, ay: 1 },
+  undersea: { src: pUndersea, w: 82, h: 110, ax: 0.402, ay: 1 },
+  garden: { src: pGarden, w: 208, h: 150, ax: 0.5, ay: 0.5 },
+  nutrition: { src: pNutrition, w: 222, h: 130, ax: 0.486, ay: 1 },
+  orchard: { src: pOrchard, w: 176, h: 150, ax: 0.5, ay: 0.5 },
+  flightchess: { src: pFlightchess, w: 208, h: 150, ax: 0.5, ay: 0.5 },
+  match3: { src: pMatch3, w: 186, h: 150, ax: 0.5, ay: 0.5 },
+  flipmatch: { src: pFlipmatch, w: 195, h: 150, ax: 0.5, ay: 0.5 },
+  campfire: { src: pCampfire, w: 54, h: 60, ax: 0.481, ay: 1 },
+  // ---- V2.1 小岛地标 ----
+  tonewheel: { src: pTonewheel, w: 60, h: 110, ax: 0.475, ay: 1 },
+  toneplate: { src: pToneplate, w: 122, h: 100, ax: 0.475, ay: 0.93 },
+  letterblocks: { src: pLetterblocks, w: 116, h: 90, ax: 0.5, ay: 1 },
+  // 扇贝开合两张图必须共用同一锚点，否则切换时会跳位（视觉主体居中，脚底 ay 对齐）
+  'clam-open': { src: pClamOpen, w: 115, h: 120, ax: 0.5, ay: 1 },
+  'clam-closed': { src: pClamClosed, w: 133, h: 120, ax: 0.5, ay: 1 }
 }
-
 /** 学习物品贴图（L1 层级，饱和度与对比高于环境，§1.4 / §2.3）。 */
 export const ITEMS: Record<ItemAssetId, Sprite> = {
   apple: { src: iApple, w: 37, h: 44, ax: 0.5, ay: 0.932 },
@@ -276,7 +364,14 @@ export const BUILDING_BASE_RATIO: Record<BuildingAssetId, number> = {
   home: 0.856,
   school: 0.848,
   bakery: 0.84,
-  market: 0.883
+  market: 0.883,
+  // V2.1 地标（10% 网格叠图目检，帐篷只量主体）
+  shop: 0.86,
+  fountain: 0.98,
+  treehouse: 0.73,
+  classroom: 0.92,
+  'sandcastle-big': 0.93,
+  tent: 0.62
 }
 
 /**

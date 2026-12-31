@@ -8,6 +8,8 @@
  */
 import type { BuildingAssetId, CharacterAssetId, ItemAssetId, PropAssetId } from '../../art/iso/atlas'
 import type { Terrain } from '../../art/iso/terrain'
+import type { ModalKind, RealmKind, StoryId } from '../types'
+import type { PlaceId } from '../world'
 
 export interface BuildingDef {
   id: string
@@ -21,6 +23,8 @@ export interface BuildingDef {
   h: number
   /** 门口交互半径（world units） */
   entryRadius: number
+  /** 门口热点：靠近后按 E 触发原版玩法，语义与 PropDef.hotspot 一致（§13.4）。 */
+  hotspot?: PropDef['hotspot']
 }
 
 export interface PropDef {
@@ -36,6 +40,20 @@ export interface PropDef {
   to?: { tx: number; ty: number }
   /** 是否阻挡行走 */
   solid?: boolean
+  /**
+   * 热点：让这件道具可交互，靠近后按 E 触发对应原版玩法（§13.4 数据决定「点什么」）。
+   * `modal` 直接打开弹窗；`story` 打开故事；`realm` 切换到精灵王国/城外；
+   * `needLevel` 为解锁等级，未达标只弹提示；`voyage` 为坐船目的地。
+   */
+  hotspot?: {
+    label: string
+    modal?: Exclude<ModalKind, null>
+    story?: StoryId
+    realm?: Exclude<RealmKind, 'island'>
+    needLevel?: number
+    /** 点了直接开船去这座岛，跳过选岛弹窗 */
+    voyage?: PlaceId
+  }
 }
 
 export interface InteractiveDef {

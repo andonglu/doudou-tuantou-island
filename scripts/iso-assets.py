@@ -274,17 +274,54 @@ GROUND_JOBS = [
 #   b-market 189x206  W(  4,162) S( 79,198) E(175,155)  底座 171x86  ratio 1.97
 # 不用算法自动测：屋檐、雨棚、门前台阶、花箱都比底座更宽或更低，
 # 「最宽行」「轮廓斜率转折」「2:1 模板匹配」三种自动法在原图分辨率下均被污染。
+# ---- V2.1 主岛 + 四座小岛地标（概念图 → 逐个独立资产） ----
+# base 三元组同样是目检实测：把 10% 网格叠在放大图上读墙脚 / 地基交点。
+# 复合地标（帐篷+篝火）按**主体结构的落地菱形**量，附属篝火由独立贴图接管。
+#   b-shop      西(0.04,0.80) 南(0.47,0.93) 东(0.90,0.80)
+#   b-fountain  圆形池壁，椭圆落地，底 0.97
+#   b-treehouse 树根+草地椭圆，底 0.90，宽 0.73
+#   b-classroom 石板地基标准菱形，四角清晰
+#   b-sandcastle-big 沙地基菱形
+#   b-tent      仅帐篷主体（右侧篝火不算）
 BUILDING_JOBS = [
     ("小屋v2.png", "b-home.webp", 4, 4, (0.836, 0.480, 0.960)),
     ("学校v2.png", "b-school.webp", 5, 4, (0.842, 0.489, 0.945)),
     ("面包店修正.png", "b-bakery.webp", 4, 3, (0.779, 0.465, 0.915)),
     ("超市v2.png", "b-market.webp", 4, 4, (0.905, 0.418, 0.961)),
+    ("商店.png", "b-shop.webp", 4, 4, (0.86, 0.47, 0.93)),
+    ("喷泉.png", "b-fountain.webp", 4, 4, (0.98, 0.5, 0.97)),
+    ("树屋.png", "b-treehouse.webp", 4, 4, (0.73, 0.48, 0.9)),
+    ("教室棚.png", "b-classroom.webp", 5, 4, (0.92, 0.5, 0.96)),
+    ("沙滩城堡.png", "b-sandcastle-big.webp", 4, 4, (0.93, 0.5, 0.97)),
+    ("帐篷篝火.png", "b-tent.webp", 4, 4, (0.62, 0.38, 0.93)),
 ]
 
 PROP_JOBS = [
     ("果树.png", "p-appletree.webp", 132),
     ("豆豆等距.png", "c-doudou.webp", 96),
     ("团团等距.png", "c-tuantuan.webp", 62),
+    # ---- V2.1 主岛地标 ----
+    ("宝箱.png", "p-chest.webp", 72),
+    ("蘑菇.png", "p-mushroom.webp", 88),
+    ("小猫.png", "p-cat.webp", 64),
+    ("木桥v2.png", "p-bridge.webp", 150),
+    ("钓鱼台v2.png", "p-fishing.webp", 130),
+    ("野餐飞盘.png", "p-frisbee.webp", 140),
+    ("码头小船.png", "p-boat-dock.webp", 120),
+    ("海底入口.png", "p-undersea.webp", 110),
+    ("菜园.png", "p-garden.webp", 150),
+    ("营养王国入口.png", "p-nutrition.webp", 130),
+    ("果园.png", "p-orchard.webp", 150),
+    ("飞行棋盘.png", "p-flightchess.webp", 150),
+    ("消消乐棋盘.png", "p-match3.webp", 150),
+    ("翻牌配对桌.png", "p-flipmatch.webp", 150),
+    ("独立篝火.png", "p-campfire.webp", 60),
+    # ---- V2.1 小岛地标 ----
+    ("声调转盘.png", "p-tonewheel.webp", 110),
+    ("声调圆牌.png", "p-toneplate.webp", 100),
+    ("字母积木.png", "p-letterblocks.webp", 90),
+    ("大扇贝.png", "p-clam-open.webp", 120),
+    ("闭合扇贝.png", "p-clam-closed.webp", 120),
 ]
 
 # 图集切分：(原图, [(输出名, 目标高), ...], order)
