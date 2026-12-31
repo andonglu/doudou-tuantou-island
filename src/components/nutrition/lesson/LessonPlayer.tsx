@@ -149,7 +149,7 @@ export default function LessonPlayer({ lesson, onExit, onNextLesson }: Props) {
               className="lp-confetti"
               style={{
                 left: `${(i * 37) % 100}%`,
-                background: ['#F5B93B', '#F2554D', '#68B84C', '#5AA9E6', '#B388EB'][i % 5],
+                background: ['#FFD76B', '#F49AA5', '#77C99A', '#63B9E8', '#A99AE8'][i % 5],
                 animationDelay: `${-(i * 0.23)}s`
               }}
             />

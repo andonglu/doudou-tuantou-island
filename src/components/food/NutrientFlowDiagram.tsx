@@ -1,6 +1,7 @@
 import FoodIcon from './FoodIcon'
 import NutrientSprite from './NutrientSprite'
 import BodyPartIcon from './BodyPartIcon'
+import { INK_60, INK_SOFT_W, V2, inkStroke } from './paintV2'
 import { NUTRIENT_MAP } from '../../game/nutrition/nutrients'
 import { BODY_PART_MAP } from '../../game/nutrition/bodySystems'
 import type { BodyPartId, Food, NutrientId } from '../../game/nutrition/types'
@@ -20,9 +21,11 @@ const PART_SHORT: Record<BodyPartId, string> = {
   skin: '皮肤好'
 }
 
-function spreadCenters(n: number, top = 52, bottom = 236): number[] {
-  if (n <= 1) return [140]
-  if (n === 2) return [90, 190]
+// 营养卡与部位卡的垂直分布区间。列标题胶囊占 y 8~38，卡片顶边 = cy - 34~36，
+// top 取 80 保证第一张卡与标题之间留出 4px 以上间隙，不再压住「③ 去到身体帮忙」。
+function spreadCenters(n: number, top = 80, bottom = 236): number[] {
+  if (n <= 1) return [150]
+  if (n === 2) return [104, 196]
   const step = (bottom - top) / (n - 1)
   return Array.from({ length: n }, (_, i) => top + i * step)
 }
@@ -44,22 +47,22 @@ export default function NutrientFlowDiagram({ food, onOpenNutrient }: Props) {
   return (
     <div className="nut-flow-wrap">
       <svg className="nut-flow-svg" viewBox="0 0 860 290" role="img" aria-label={`${food.name}的营养成分作用流向图`}>
-        {/* 列标题 */}
-        <rect x="24" y="8" width="152" height="30" rx="15" fill="#FFEBD2" />
-        <text x="100" y="29" textAnchor="middle" fontSize="15" fontWeight="800" fill="#8C5620">① 我们吃的食物</text>
-        <rect x="328" y="8" width="176" height="30" rx="15" fill="#E5F4FF" />
-        <text x="416" y="29" textAnchor="middle" fontSize="15" fontWeight="800" fill="#2B6F9E">② 里面的小营养</text>
-        <rect x="638" y="8" width="190" height="30" rx="15" fill="#E9F8E0" />
-        <text x="733" y="29" textAnchor="middle" fontSize="15" fontWeight="800" fill="#3A7A2C">③ 去到身体帮忙</text>
+        {/* 列标题：奶油底 + 暖棕细描边，文字统一暖棕 */}
+        <rect x="24" y="8" width="152" height="30" rx="15" fill={V2.cream} {...inkStroke(INK_SOFT_W, 'rgba(89, 70, 56, 0.28)')} />
+        <text x="100" y="29" textAnchor="middle" fontSize="15" fontWeight="800" fill={V2.text}>① 我们吃的食物</text>
+        <rect x="328" y="8" width="176" height="30" rx="15" fill={V2.cream} {...inkStroke(INK_SOFT_W, 'rgba(89, 70, 56, 0.28)')} />
+        <text x="416" y="29" textAnchor="middle" fontSize="15" fontWeight="800" fill={V2.text}>② 里面的小营养</text>
+        <rect x="638" y="8" width="190" height="30" rx="15" fill={V2.cream} {...inkStroke(INK_SOFT_W, 'rgba(89, 70, 56, 0.28)')} />
+        <text x="733" y="29" textAnchor="middle" fontSize="15" fontWeight="800" fill={V2.text}>③ 去到身体帮忙</text>
 
         {/* 左侧：食物卡片 */}
-        <rect x="12" y="62" width="176" height="156" rx="24" fill="#FFFDF7" stroke="#EED4A8" strokeWidth="3" />
+        <rect x="12" y="62" width="176" height="156" rx="24" fill={V2.cream} {...inkStroke(INK_SOFT_W, 'rgba(89, 70, 56, 0.28)')} />
         <foreignObject x="44" y="64" width="112" height="112">
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '112px', height: '112px' }}>
             <FoodIcon id={food.id} size={98} />
           </div>
         </foreignObject>
-        <text x="100" y="194" textAnchor="middle" fontSize="20" fontWeight="800" fill="#3E2C1E">{food.name}</text>
+        <text x="100" y="194" textAnchor="middle" fontSize="20" fontWeight="800" fill={V2.text}>{food.name}</text>
 
         {/* 中间：营养精灵卡片 */}
         {topNutrients.map((item, i) => {
@@ -71,13 +74,13 @@ export default function NutrientFlowDiagram({ food, onOpenNutrient }: Props) {
               style={{ cursor: onOpenNutrient ? 'pointer' : 'default' }}
               onClick={() => onOpenNutrient?.(item.nutrientId)}
             >
-              <rect x="316" y={cy - 36} width="200" height="72" rx="22" fill={n.softColor} stroke={n.color} strokeWidth="2.5" />
+              <rect x="316" y={cy - 36} width="200" height="72" rx="22" fill={n.softColor} {...inkStroke(INK_SOFT_W, 'rgba(89, 70, 56, 0.28)')} />
               <foreignObject x="322" y={cy - 27} width="56" height="56">
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '56px', height: '56px' }}>
                   <NutrientSprite nutrientId={item.nutrientId} size={52} />
                 </div>
               </foreignObject>
-              <text x="388" y={cy + 6} fontSize="16" fontWeight="800" fill="#3E2C1E">{n.name}</text>
+              <text x="388" y={cy + 6} fontSize="16" fontWeight="800" fill={V2.text}>{n.name}</text>
             </g>
           )
         })}
@@ -88,12 +91,12 @@ export default function NutrientFlowDiagram({ food, onOpenNutrient }: Props) {
           const cy = partCenters[i]
           return (
             <g key={pid}>
-              <rect x="628" y={cy - 34} width="216" height="68" rx="22" fill="#F5FBEF" stroke="#A9DC8F" strokeWidth="2.5" />
+              <rect x="628" y={cy - 34} width="216" height="68" rx="22" fill="#F5FBEF" {...inkStroke(INK_SOFT_W, 'rgba(89, 70, 56, 0.28)')} />
               <g transform={`translate(636 ${cy - 20})`}>
                 <BodyPartIcon id={pid} size={40} />
               </g>
-              <text x="686" y={cy - 1} fontSize="16" fontWeight="800" fill="#2F5E24">{part.name}</text>
-              <text x="686" y={cy + 19} fontSize="12" fontWeight="700" fill="#6B9360">{PART_SHORT[pid]}</text>
+              <text x="686" y={cy - 1} fontSize="16" fontWeight="800" fill={V2.text}>{part.name}</text>
+              <text x="686" y={cy + 19} fontSize="12" fontWeight="700" fill={INK_60}>{PART_SHORT[pid]}</text>
             </g>
           )
         })}
@@ -137,7 +140,7 @@ export default function NutrientFlowDiagram({ food, onOpenNutrient }: Props) {
           })
         })}
 
-        <text x="430" y="282" textAnchor="middle" fontSize="12" fontWeight="700" fill="#9A8267">
+        <text x="430" y="282" textAnchor="middle" fontSize="12" fontWeight="700" fill={INK_60}>
           流动的小圆点表示营养被身体吸收后，去各个部位帮忙（示意图）
         </text>
       </svg>

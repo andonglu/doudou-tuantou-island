@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import FoodIcon from '../../food/FoodIcon'
 import NutrientSprite from '../../food/NutrientSprite'
 import BodyPartIcon from '../../food/BodyPartIcon'
+import { INK_60, INK_SOFT_W, inkStroke } from '../../food/paintV2'
 import {
   TASTE_GROUP_META,
   TASTE_REACTIONS,
@@ -43,8 +44,8 @@ function ClayTrain({ power, effectClass, onClick }: { power: number; effectClass
   return (
     <div className={`lp-train-wrap ${effectClass ?? ''}`} onClick={onClick} style={{ cursor: onClick ? 'pointer' : 'default' }}>
       <svg width="210" height="126" viewBox="0 0 210 126" aria-hidden="true">
-        <ellipse cx="105" cy="116" rx="86" ry="9" fill="rgba(100,70,30,0.2)" />
-        <rect x="10" y="109" width="190" height="6" rx="3" fill="#B98B56" />
+        <ellipse cx="105" cy="116" rx="86" ry="9" fill="rgba(89, 70, 56, 0.16)" />
+        <rect x="10" y="109" width="190" height="6" rx="3" fill="#B98B56" {...inkStroke(1.4, INK_60)} />
         {[0, 1, 2].map((i) => (
           <circle key={i} cx={48 - i * 8} cy={34} r={7 + i * 2} fill="#FFFFFF" opacity="0.85">
             {power > 0 && (
@@ -56,13 +57,21 @@ function ClayTrain({ power, effectClass, onClick }: { power: number; effectClass
             )}
           </circle>
         ))}
-        <rect x="30" y="56" width="110" height="44" rx="14" fill="#6FC2E8" />
-        <rect x="95" y="26" width="58" height="44" rx="12" fill="#F9C568" />
-        <rect x="104" y="34" width="40" height="24" rx="7" fill="#DDF4FF" />
-        <rect x="40" y="40" width="18" height="22" rx="5" fill="#5A9EC4" />
-        <circle cx="86" cy="78" r="9" fill="#FFF4D6" />
-        <path d="M86 73 L83 80 H88 L85 86" stroke="#F5B93B" strokeWidth="3" fill="none" strokeLinecap="round" />
-        <rect x="148" y="70" width="34" height="30" rx="12" fill="#F57D64" />
+        {/* 车身：底色 + 左上亮部 + 右下暗部，暖棕描边 */}
+        <rect x="30" y="56" width="110" height="44" rx="14" fill="#6FC2E8" {...inkStroke()} />
+        <path d="M44 58 H108 C102 58 96 64 94 70 H36 C38 62 40 58 44 58 Z" fill="#A8DDF3" opacity="0.9" />
+        <path d="M126 72 H140 V88 C140 96 134 100 126 100 H112 C120 96 124 88 126 72 Z" fill="#5594BC" opacity="0.85" />
+        <rect x="95" y="26" width="58" height="44" rx="12" fill="#F9C568" {...inkStroke()} />
+        <path d="M106 28 H142 C136 28 130 32 128 36 H100 C101 31 103 28 106 28 Z" fill="#FFDFA0" opacity="0.9" />
+        <path d="M140 46 H152 V60 C152 66 148 69 142 69 H130 C136 64 138 56 140 46 Z" fill="#D99A3A" opacity="0.85" />
+        <rect x="104" y="34" width="40" height="24" rx="7" fill="#DDF4FF" {...inkStroke(1.3, INK_60)} />
+        <path d="M108 37 H140 C136 37 134 40 134 42 H108 Z" fill="#FFFFFF" opacity="0.7" />
+        <rect x="40" y="40" width="18" height="22" rx="5" fill="#5A9EC4" {...inkStroke(1.3, INK_60)} />
+        <circle cx="86" cy="78" r="9" fill="#FFF4D6" {...inkStroke(1.3, INK_60)} />
+        <path d="M86 73 L83 80 H88 L85 86" stroke="#D99A22" strokeWidth="3" fill="none" strokeLinecap="round" />
+        <rect x="148" y="70" width="34" height="30" rx="12" fill="#F57D64" {...inkStroke()} />
+        <path d="M158 72 H174 C170 72 166 76 165 80 H150 C152 75 154 72 158 72 Z" fill="#F8A894" opacity="0.9" />
+        <path d="M178 86 H181 V90 C181 96 177 99 172 99 H160 C168 95 174 90 178 86 Z" fill="#D9604A" opacity="0.8" />
         {[
           [62, 98],
           [112, 98],
@@ -71,7 +80,8 @@ function ClayTrain({ power, effectClass, onClick }: { power: number; effectClass
           <g key={i} transform={`translate(${cx} ${cy})`}>
             <g>
               {power > 0 && <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur={`${speed}s`} repeatCount="indefinite" />}
-              <circle cx="0" cy="0" r="13" fill="#5B6270" />
+              <circle cx="0" cy="0" r="13" fill="#5B6270" {...inkStroke(1.3, INK_60)} />
+              <path d="M-9 -6 A11 11 0 0 1 6 -10" fill="none" stroke="#8A909C" strokeWidth="3" strokeLinecap="round" />
               <circle cx="0" cy="0" r="5" fill="#CFD6DE" />
               <line x1="-10" y1="0" x2="10" y2="0" stroke="#CFD6DE" strokeWidth="2.5" />
               <line x1="0" y1="-10" x2="0" y2="10" stroke="#CFD6DE" strokeWidth="2.5" />
@@ -88,14 +98,18 @@ function MochiTaster({ chewing, variety }: { chewing: boolean; variety: number }
   return (
     <svg width="150" height="142" viewBox="0 0 160 150" aria-hidden="true">
       {variety >= 4 && (
-        <ellipse cx="80" cy="84" rx="70" ry="58" fill="none" stroke="#FFD45C" strokeWidth="6" opacity="0.55">
+        <ellipse cx="80" cy="84" rx="70" ry="58" fill="none" stroke="#FFD76B" strokeWidth="6" opacity="0.55">
           <animate attributeName="rx" values="66;76;66" dur="1.8s" repeatCount="indefinite" />
           <animate attributeName="opacity" values="0.7;0.2;0.7" dur="1.8s" repeatCount="indefinite" />
         </ellipse>
       )}
-      <ellipse cx="80" cy="134" rx="50" ry="10" fill="rgba(120,80,40,0.2)" />
-      <path d="M80 22 C106 22 134 66 132 98 C130 124 104 132 80 132 C56 132 30 124 28 98 C26 66 54 22 80 22 Z" fill={variety === 0 ? '#F1EFE9' : '#FFFDF7'} stroke="#E8DFCE" strokeWidth="2" />
-      <path d="M42 96 Q80 84 118 96 L114 126 Q80 136 46 126 Z" fill="#5B8C51" />
+      <ellipse cx="80" cy="134" rx="50" ry="10" fill="rgba(89, 70, 56, 0.16)" />
+      {/* 麻团身体：底色 + 左上亮部 + 右下暗部，暖棕描边 */}
+      <path d="M80 22 C106 22 134 66 132 98 C130 124 104 132 80 132 C56 132 30 124 28 98 C26 66 54 22 80 22 Z" fill={variety === 0 ? '#F1EFE9' : '#FFFDF7'} {...inkStroke(1.7, 'rgba(89, 70, 56, 0.5)')} />
+      <path d="M62 30 C52 40 44 56 42 72 C48 60 56 48 66 40 C70 36 68 30 62 30 Z" fill="#FFFFFF" opacity="0.85" />
+      <path d="M112 46 C120 58 126 76 126 90 C124 100 118 108 110 114 C118 104 122 92 122 82 C122 68 118 56 112 46 Z" fill="#E8DFCE" opacity="0.9" />
+      <path d="M42 96 Q80 84 118 96 L114 126 Q80 136 46 126 Z" fill="#5B8C51" {...inkStroke(1.5, INK_60)} />
+      <path d="M46 98 Q80 88 114 98 L114 104 Q80 94 46 104 Z" fill="#7DB06A" opacity="0.9" />
       {chewing || variety >= 4 ? (
         <>
           <path d="M56 66 Q63 58 70 66" fill="none" stroke="#3B2E28" strokeWidth="4" strokeLinecap="round" />
@@ -107,14 +121,14 @@ function MochiTaster({ chewing, variety }: { chewing: boolean; variety: number }
           <circle cx="97" cy="66" r="5.5" fill="#3B2E28" />
         </>
       )}
-      <ellipse cx="50" cy="79" rx="8" ry="4.5" fill="#FF8B8B" opacity={0.2 + glow * 0.5} />
-      <ellipse cx="110" cy="79" rx="8" ry="4.5" fill="#FF8B8B" opacity={0.2 + glow * 0.5} />
+      <ellipse cx="50" cy="79" rx="8" ry="4.5" fill="#F49AA5" opacity={0.25 + glow * 0.5} />
+      <ellipse cx="110" cy="79" rx="8" ry="4.5" fill="#F49AA5" opacity={0.25 + glow * 0.5} />
       {chewing ? (
         <ellipse cx="80" cy="83" rx="10" ry="7" fill="#E86A73">
           <animate attributeName="ry" values="4;9;4" dur="0.22s" repeatCount="indefinite" />
         </ellipse>
       ) : variety >= 4 ? (
-        <path d="M70 80 Q80 92 90 80 Z" fill="#E85D68" stroke="#A64040" strokeWidth="2" />
+        <path d="M70 80 Q80 92 90 80 Z" fill="#E8666F" {...inkStroke(1.4, INK_60)} />
       ) : variety === 0 ? (
         <path d="M73 85 Q80 80 87 85" fill="none" stroke="#8B7B72" strokeWidth="3" strokeLinecap="round" />
       ) : (
@@ -374,11 +388,19 @@ export default function LessonStage({ task, focusId, activeEffect, tip, narratio
           ) : task.objectName.includes('房子') ? (
             <div className={`lp-bone-house-art ${tapPlayed || effectName === 'house-wobble' ? 'wobble' : ''}`} onClick={onTapTrigger} style={{ cursor: 'pointer' }}>
               <svg width="170" height="140" viewBox="0 0 180 150">
-                <ellipse cx="90" cy="138" rx="65" ry="9" fill="rgba(90,60,30,0.2)" />
-                <path d="M35 70 L90 22 L145 70 Z" fill="#7FB2EC" />
+                <ellipse cx="90" cy="138" rx="65" ry="9" fill="rgba(89, 70, 56, 0.16)" />
+                {/* 屋顶：底色 + 左上亮部，暖棕描边 */}
+                <path d="M35 70 L90 22 L145 70 Z" fill="#7FB2EC" {...inkStroke()} />
+                <path d="M44 66 L90 26 L96 31 L58 66 Z" fill="#A8DDF3" opacity="0.85" />
                 {[0, 1, 2].map((r) =>
                   [0, 1, 2].map((c) => (
-                    <rect key={`${r}-${c}`} x={40 + c * 34} y={72 + r * 20} width="30" height="17" rx="4" fill={r === 1 && c === 1 ? '#D9E6F5' : '#F6F1E4'} stroke="#C9D8EC" strokeWidth="2" />
+                    <rect key={`${r}-${c}`} x={40 + c * 34} y={72 + r * 20} width="30" height="17" rx="4" fill={r === 1 && c === 1 ? '#D9E6F5' : '#FFF5DF'} {...inkStroke(1.3, INK_60)} />
+                  ))
+                )}
+                {/* 每块砖左上细亮线 */}
+                {[0, 1, 2].map((r) =>
+                  [0, 1, 2].map((c) => (
+                    <rect key={`hl-${r}-${c}`} x={43 + c * 34} y={74 + r * 20} width="24" height="3" rx="1.5" fill="#FFFFFF" opacity="0.6" />
                   ))
                 )}
               </svg>
@@ -505,10 +527,11 @@ export default function LessonStage({ task, focusId, activeEffect, tip, narratio
               <svg width="30" height="30" viewBox="0 0 36 36">
                 <g className={vitDOn ? 'lp-sun-spin' : ''} style={{ transformOrigin: '18px 18px' }}>
                   {Array.from({ length: 8 }).map((_, i) => (
-                    <line key={i} x1="18" y1="1" x2="18" y2="7" stroke="#F5B91F" strokeWidth="3" strokeLinecap="round" transform={`rotate(${i * 45} 18 18)`} />
+                    <line key={i} x1="18" y1="1" x2="18" y2="7" stroke="#E9B92E" strokeWidth="3" strokeLinecap="round" transform={`rotate(${i * 45} 18 18)`} />
                   ))}
                 </g>
-                <circle cx="18" cy="18" r="9" fill={vitDOn ? '#FFD13B' : '#E5D7B8'} />
+                <circle cx="18" cy="18" r="9" fill={vitDOn ? '#FFD76B' : '#E9E2D2'} {...inkStroke(1.3, INK_60)} />
+                {vitDOn && <path d="M12 15 A7 7 0 0 1 18 11" fill="none" stroke="#FFE9A0" strokeWidth="2" strokeLinecap="round" />}
               </svg>
               <span>维 D 阳光小推车：{vitDOn ? '开（吸收 85%）' : '关（吸收仅 30%）'}</span>
             </button>
@@ -568,10 +591,10 @@ export default function LessonStage({ task, focusId, activeEffect, tip, narratio
             <div className="lp-vessel-label">血管里的小火车（{vcOn ? '维 C 加速吸收中' : '普通吸收中'}）</div>
             <svg viewBox="0 0 320 120" className="lp-vessel-svg" aria-hidden="true">
               <rect x="10" y="34" width="300" height="52" rx="26" fill={ironRes.oxygenPct >= 60 ? '#F6A79C' : '#E4C8C3'} opacity="0.55" />
-              <rect x="10" y="34" width="300" height="52" rx="26" fill="none" stroke="#D98980" strokeWidth="3" />
+              <rect x="10" y="34" width="300" height="52" rx="26" fill="none" {...inkStroke(INK_SOFT_W, INK_60)} />
               {Array.from({ length: 6 }).map((_, i) => (
                 <g key={i} opacity={i * 17 < ironU * 12 ? 1 : 0.18}>
-                  <circle r="9" fill="#E04B45">
+                  <circle r="9" fill="#E04B45" {...inkStroke(1.2, INK_60)}>
                     <animateMotion dur={`${ironRes.oxygenPct >= 60 ? 2.2 : 4.2}s`} begin={`-${i * 0.7}s`} repeatCount="indefinite" path="M24 60 H296" />
                   </circle>
                   {ironRes.oxygenPct >= 40 && (
@@ -610,14 +633,17 @@ export default function LessonStage({ task, focusId, activeEffect, tip, narratio
             {task.flavor === 'oxygen' ? (
               <div className="lp-buddy-status">
                 <svg width="90" height="104" viewBox="0 0 90 104">
-                  <circle cx="45" cy="38" r="25" fill={hits >= task.targetHits ? '#FAD2B4' : '#E2DDD5'} />
+                  <circle cx="45" cy="38" r="25" fill={hits >= task.targetHits ? '#FAD2B4' : '#E2DDD5'} {...inkStroke(INK_SOFT_W, INK_60)} />
                   <circle cx="36" cy="35" r="3.5" fill="#3E332C" /><circle cx="54" cy="35" r="3.5" fill="#3E332C" />
                   {hits >= task.targetHits ? (
                     <path d="M36 46 Q45 55 54 46" fill="none" stroke="#9C4A3C" strokeWidth="3" strokeLinecap="round" />
                   ) : (
                     <path d="M38 50 Q45 45 52 50" fill="none" stroke="#8B7A70" strokeWidth="3" strokeLinecap="round" />
                   )}
-                  <rect x="26" y="62" width="38" height="34" rx="14" fill={hits >= task.targetHits ? '#6BC5EA' : '#C8C6C2'} />
+                  <rect x="26" y="62" width="38" height="34" rx="14" fill={hits >= task.targetHits ? '#6BC5EA' : '#C8C6C2'} {...inkStroke(INK_SOFT_W, INK_60)} />
+                  {hits >= task.targetHits && (
+                    <path d="M32 66 H58 C54 66 50 68 48 71 H30 C30 68 31 66 32 66 Z" fill="#A8DDF3" opacity="0.9" />
+                  )}
                 </svg>
                 <span>{hits >= task.targetHits ? '小人充满氧气，站起来了！' : '小人在等氧气泡泡～'}</span>
               </div>

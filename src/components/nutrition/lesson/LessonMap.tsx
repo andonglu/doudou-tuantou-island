@@ -49,7 +49,7 @@ export default function LessonMap({ onStart }: Props) {
             <div
               key={lesson.id}
               className={`lesson-station ${done ? 'done' : ''}`}
-              style={{ background: `linear-gradient(160deg, ${lesson.softColor}, #fffdf7 78%)`, borderColor: lesson.accentColor }}
+              style={{ background: `linear-gradient(160deg, ${lesson.softColor}, #FFF5DF 78%)`, borderColor: lesson.accentColor }}
             >
               <div className="station-num" style={{ background: lesson.accentColor }}>
                 第 {idx + 1} 站
