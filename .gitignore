@@ -15,3 +15,9 @@ Thumbs.db
 .DS_Store
 .vscode/
 .idea/
+
+# 验收截图等临时产物
+.tmp-review/
+
+# 等距资产的 AI 原图（81MB，代码未引用；成品 WebP 在 src/assets/iso/）
+design/iso/raw/
