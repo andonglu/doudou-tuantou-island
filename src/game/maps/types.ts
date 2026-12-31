@@ -96,6 +96,11 @@ export interface MapDef {
   interactive: InteractiveDef[]
   npcs: NpcDef[]
   spawn: { tx: number; ty: number }
+  /**
+   * 下船点（坐船抵达后的落点），必须可走。与 spawn（首次进入的出生点）区分：
+   * spawn 是「家」，landing 是「码头」。未设置时退化为 spawn。
+   */
+  landing?: { tx: number; ty: number }
   /** 玩家角色贴图 */
   playerAssetId: CharacterAssetId
   /** 地标说明，供任务引导 */

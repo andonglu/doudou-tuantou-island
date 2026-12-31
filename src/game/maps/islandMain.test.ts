@@ -71,6 +71,19 @@ describe('island_main 地图数据自洽（V2.1 §13）', () => {
     expect(m.npcs).toHaveLength(2)
   })
 
+  it('下船点在码头旁的可走格上，且不是出生点', () => {
+    const land = m.landing!
+    expect(land).toBeTruthy()
+    // 可走，且不在水里 / 建筑里
+    expect(m.walkable[islandTile(land.tx, land.ty)]).toBe(true)
+    expect(m.ground[islandTile(land.tx, land.ty)]).toBe('sand')
+    // 紧挨码头 h_boat（曼哈顿距离 ≤ 1）：下船即站在船边
+    const boat = m.props.find((p) => p.id === 'h_boat')!
+    expect(Math.abs(boat.tx - land.tx) + Math.abs(boat.ty - land.ty)).toBeLessThanOrEqual(1)
+    // 下船点 ≠ 出生点：坐船回来是「在码头上岸」，不是「回家」
+    expect(land).not.toEqual(m.spawn)
+  })
+
   it('全部道具 / 建筑的 assetId 都在贴图表里登记过', () => {
     for (const p of m.props) expect(PROPS[p.assetId]).toBeTruthy()
     for (const b of m.buildings) expect(BUILDINGS[b.assetId]).toBeTruthy()

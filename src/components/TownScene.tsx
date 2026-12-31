@@ -101,6 +101,14 @@ export default function TownScene() {
   const THINGS = useMemo(() => buildThings(MAP), [MAP])
   /** 航行过渡：开船 → 淡出 → 切图 → 淡入（等距版没有海上航线，用过渡动画代替原版 Scene 的航线飞行）。 */
   const [sailing, setSailing] = useState(false)
+  /**
+   * 最近一次坐船抵达的目的地。主循环重建时若 landedRef.current === place，就从 landing（码头）起步，
+   * 否则从 spawn（家）起步。对应原版 Scene.tsx 的 landingPoint 语义。
+   *
+   * 不「读后即清」：切图后 scale 会再变一次、主循环会重建第二次，清空会让第二次退回 spawn。
+   * 保持幂等——只要还在这张图里，重建多少次都落在码头。刷新页面后 ref 归零，自然回出生点。
+   */
+  const landedRef = useRef<PlaceId | null>(null)
 
   useEffect(() => {
     let alive = true
@@ -127,7 +135,7 @@ export default function TownScene() {
     }
     calc()
     return observeResize(el, calc)
-  }, [])
+  }, [SIZE])
 
   // 主循环：移动 + 交互 + 每帧渲染
   useEffect(() => {
@@ -139,7 +147,9 @@ export default function TownScene() {
     canvas.width = SIZE.width
     canvas.height = SIZE.height
 
-    const start = tileToWorld(MAP.spawn.tx, MAP.spawn.ty)
+    // 坐船抵达：从下船点（码头）起步；否则从出生点（家）起步（幂等，见 landedRef 注释）
+    const startTile = landedRef.current === place ? (MAP.landing ?? MAP.spawn) : MAP.spawn
+    const start = tileToWorld(startTile.tx, startTile.ty)
     const pos = { x: start.x, y: start.y }
     let path: GridPos[] = []
     let near: NearThing | null = null
@@ -252,6 +262,8 @@ export default function TownScene() {
         if (s.t >= 1) {
           const dest = s.dest
           sail.current = null
+          // 先记「坐船抵达」再切图：主循环重建时会读到它，从码头起步
+          landedRef.current = dest
           useSave.getState().setPlace(dest)
           setSailing(false)
           const arrived = dest === 'main' ? '主岛' : ISLES.find((isle) => isle.id === dest)?.name ?? '小岛'
@@ -312,7 +324,7 @@ export default function TownScene() {
       window.removeEventListener('keyup', onKeyUp)
       window.removeEventListener('blur', onBlur)
     }
-  }, [ready, scale])
+  }, [ready, scale, MAP, SIZE])
 
   return (
     <div className="stage-wrap" ref={wrapRef}>

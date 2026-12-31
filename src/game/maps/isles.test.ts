@@ -72,4 +72,19 @@ describe('四座小岛地图（V2.1）', () => {
       expect(dx + dy).toBeLessThanOrEqual(3)
     }
   })
+
+  it('每座小岛的下船点在船旁的可走格上，且不与船热点重合', () => {
+    for (const key of ISLES) {
+      const m = MAP_BY_PLACE[key]
+      const land = m.landing!
+      expect(land).toBeTruthy()
+      expect(m.walkable[land.ty * m.cols + land.tx]).toBe(true)
+      const boat = m.props.find((p) => p.id === 'h_boat')!
+      const dist = Math.abs(boat.tx - land.tx) + Math.abs(boat.ty - land.ty)
+      // 紧挨船但不在船上：站在船上会立刻弹出「坐船出海」提示
+      expect(dist).toBe(1)
+      // 与出生点不同：坐船到岛是「从码头走进来」
+      expect(land).not.toEqual(m.spawn)
+    }
+  })
 })

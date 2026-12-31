@@ -59,6 +59,7 @@ export const ISLE_ENGLISH: MapDef = {
   interactive,
   npcs,
   spawn: { tx: 7, ty: 8 },
+  landing: { tx: 6, ty: 10 },
   playerAssetId: 'doudou',
   landmarks: []
 }
