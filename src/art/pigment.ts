@@ -26,7 +26,7 @@ export function tint(hex: string, t: number): string {
   return mixHex(hex, '#fffaf4', t)
 }
 
-/** 往暖深色混，用来做黏土暗部。 */
+/** 往暖深色混，用来做暗部。V1.0：深棕 #594638，比旧 #3a2a22 浅、不再发黑。 */
 export function shade(hex: string, t: number): string {
-  return mixHex(hex, '#3a2a22', t)
+  return mixHex(hex, '#594638', t)
 }
