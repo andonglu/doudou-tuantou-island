@@ -19,31 +19,40 @@ interface CalloutSpec {
 }
 
 /*
- * 画布 360×720。人物位图 body-kid.webp（270×640）按原比例居中，
- * 占 x 45~315 / y 40~680，两侧各留约 100px 给胶囊标签。
- * 人物由 V2.0 手绘位图负责；引线、胶囊、选中高亮全部程序绘制（V2.0 §12.1 原则 4）。
+ * 画布 440×720。人物是项目角色 Leo（蓝星星 T 恤 + 米色短裤，身份基准见
+ * docs/art-reference/character-boy-turnaround.jpg），V2.0 手绘位图 body-kid.webp
+ * （321×680）按原比例放入 x 95~345 / y 95~625。
+ * Leo 两手张开（左手举拇指、右手叉腰），人物几乎占满位图宽度，
+ * 故画布加宽到 440，两侧各留约 95px 放胶囊，保证引线不压手臂。
+ * 引线、胶囊、选中高亮全部程序绘制（V2.0 §12.1 原则 4）。
  */
-const KID = { x: 45, y: 40, w: 270, h: 640 }
+const KID = { x: 95, y: 95, w: 250, h: 530 }
+const CANVAS_W = 440
 
-/** 位图像素坐标 → 画布坐标。 */
-const at = (px: number, py: number): [number, number] => [KID.x + px, KID.y + py]
+/** 位图像素坐标（321×680 原图）→ 画布坐标。 */
+const at = (px: number, py: number): [number, number] => [KID.x + px * (KID.w / 321), KID.y + py * (KID.h / 680)]
 
 /** 胶囊尺寸与左右边距。 */
-const PILL = { w: 96, h: 34, gap: 4 }
+const PILL = { w: 88, h: 34, gap: 4 }
 
 /*
- * 锚点 (tx, ty) 落在对应部位上；引线从胶囊同侧出发、经一个折点走身体外侧，
- * 不横穿躯干、不遮挡五官。pillCy / side / 折点算法沿用原 CALLOUTS 避让机制，只按新人物重标锚点。
- * 胶囊与锚点放在同一侧、同一水平带，引线短直（最长约 60px）。
+ * 锚点 (tx, ty) 为 body-kid.webp（321×680）上的像素坐标，经 anchor() 换算到画布。
+ * 全部用「胶囊沿→锚点」线段的逐像素采样核对过（透明 / 肤色 / T 恤分类计数），
+ * 锚点本身再按部位像素实测定位（牙齿白色齿列带中心、T 恤下摆等），不目测。
+ * 布局原则：胶囊与锚点同侧、同一水平带，引线进入人物后尽快落到目标部位。
+ * Leo 左手竖拇指贴身、右手叉腰，两侧躯干都被手臂挡住：
+ * - 牙齿取口腔内白色齿列带中心（实测 x 162~183 / y 224~231）；左侧 y 240~300 是举起的手，故放右侧；
+ * - 血液胶囊放在 y=392（左手前臂下缘之下），线一路透明直达 T 恤，不穿手臂；
+ * - 肠道指肚子，锚点放 T 恤下摆上方的腹部（下摆实测 y=438），不落在短裤上。
  */
 const CALLOUTS: CalloutSpec[] = [
-  { id: 'eye', side: 'right', pillCy: 218, ...anchor(183, 176) },
-  { id: 'teeth', side: 'left', pillCy: 272, ...anchor(112, 234) },
-  { id: 'blood', side: 'right', pillCy: 428, ...anchor(155, 388) },
-  { id: 'muscle', side: 'left', pillCy: 445, ...anchor(40, 405) },
-  { id: 'gut', side: 'left', pillCy: 490, ...anchor(118, 448) },
-  { id: 'skin', side: 'right', pillCy: 492, ...anchor(240, 452) },
-  { id: 'bone', side: 'right', pillCy: 585, ...anchor(176, 556) }
+  { id: 'eye', side: 'right', pillCy: 222, ...anchor(228, 172) },
+  { id: 'teeth', side: 'right', pillCy: 278, ...anchor(172, 228) },
+  { id: 'skin', side: 'left', pillCy: 326, ...anchor(42, 297) },
+  { id: 'blood', side: 'left', pillCy: 392, ...anchor(130, 400) },
+  { id: 'muscle', side: 'right', pillCy: 426, ...anchor(295, 395) },
+  { id: 'gut', side: 'left', pillCy: 470, ...anchor(150, 426) },
+  { id: 'bone', side: 'right', pillCy: 538, ...anchor(236, 568) }
 ]
 
 function anchor(px: number, py: number) {
@@ -54,7 +63,7 @@ function anchor(px: number, py: number) {
 export default function BodyModel({ selectedId, completedIds, onSelect }: Props) {
   const activeSpot = CALLOUTS.find((c) => c.id === selectedId)!
   return (
-    <svg viewBox="0 0 360 720" className="body-model-svg" role="img" aria-label="小朋友身体部位示意图">
+    <svg viewBox={`0 0 ${CANVAS_W} 720`} className="body-model-svg" role="img" aria-label="小朋友身体部位示意图">
       <image href={kidArt} x={KID.x} y={KID.y} width={KID.w} height={KID.h} preserveAspectRatio="xMidYMid meet" />
 
       {/* 选中的身体部位：柔和的呼吸高亮环（不挡细节） */}
@@ -71,7 +80,7 @@ export default function BodyModel({ selectedId, completedIds, onSelect }: Props)
         const part = BODY_PART_MAP[spec.id]
         const active = selectedId === spec.id
         const done = completedIds.includes(spec.id)
-        const x = spec.side === 'left' ? PILL.gap : 360 - PILL.gap - PILL.w
+        const x = spec.side === 'left' ? PILL.gap : CANVAS_W - PILL.gap - PILL.w
         const pillCy = spec.pillCy
         const edgeX = spec.side === 'left' ? x + PILL.w : x
         const elbowX = spec.side === 'left' ? edgeX + 16 : edgeX - 16
@@ -106,16 +115,16 @@ export default function BodyModel({ selectedId, completedIds, onSelect }: Props)
               <BodyPartIcon id={spec.id} size={24} />
             </g>
             <text
-              x={x + 41}
+              x={x + 37}
               y={pillCy + 5}
-              fontSize="15"
+              fontSize="14"
               fontWeight="800"
               fill={active ? '#8A4E0E' : V2.text}
             >
               {part.name}
             </text>
             {done && (
-              <text x={x + PILL.w - 17} y={pillCy + 5} fontSize="13" fontWeight="900" fill="#4E9E3A">
+              <text x={x + PILL.w - 14} y={pillCy + 5} fontSize="12" fontWeight="900" fill="#4E9E3A">
                 ✓
               </text>
             )}
