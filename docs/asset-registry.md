@@ -69,8 +69,22 @@
 | `dish-beef-cabbage-balls` | 牛肉白菜小丸子 | 狗饭（宠物菜谱） | `src/assets/food/dish-beef-cabbage-balls.webp` | 26.8 | 88 | 99.6% | approved | 统一奶白陶瓷碗 + 薄荷蓝外条纹 |
 | `dish-egg-tofu-custard` | 鸡蛋豆腐羹 | 狗饭（宠物菜谱） | `src/assets/food/dish-egg-tofu-custard.webp` | 22.6 | 88 | 99.6% | approved | 统一奶白陶瓷碗 + 薄荷蓝外条纹 |
 
+## 身体小剧场人物（`src/assets/food/`，1 张）
+
+- **基线**：V2.0「精致手绘卡通 2D」。替换 `BodyModel.tsx` 内联 SVG 手绘男孩（扁平矢量画法，不符合 §1.3 风格边界）。
+- **生成方式**：ImageGen 参考图编辑，画风参考为 V2.0 已 `approved` 的 `apple` 与 `bench`，服装（蓝背带裤 + 浅蓝 T 恤）改为纯文字描述；要求纯洋红 `#FF00FF` 平底输出。
+- **后处理**：`.tmp-review/body-v2/cut_sample.py`（临时脚本，未入库）——按 RGB 距离键控（d<60 全透明、d>140 全保留、中间线性），并对半透明像素做洋红溢色去污（`spill = min(r,b) - g`）。
+- **公共字段**：`canvasSize` 270×640 ｜ `format` WebP（q=80, method=6）｜ `anchor` 画布中心 ｜ `projection` 无（UI 贴纸）｜ `lightDirection` 左上 ｜ `animation` 无（呼吸高亮环由程序绘制）｜ `collision` 无 ｜ `source` ImageGen + 洋红键控 ｜ `license` 项目自有 ｜ `version` v2.0。
+- **体积说明**：50.8KB 高于食物图标的 30KB 预算——人物笔触纹理无法压进 30KB，按实际显示尺寸（卡片 max-width 340px × 2 DPR → H=640）定分辨率，已属该尺寸下合理体积。
+- **程序绘制部分（不入位图，V2.0 §12.1 原则 4）**：7 条引线、胶囊标签、选中呼吸环、完成 ✓，全部在 `BodyModel.tsx` 内 SVG 绘制。
+
+| assetId | name | category | file | KB | q | 透明底占比 | status | 备注 |
+|---|---|---|---|---|---|---|---|---|
+| `body-kid` | 蓝背带裤小朋友 | 身体小剧场人物 | `src/assets/food/body-kid.webp` | 50.8 | 80 | 30.4% | approved | 自带脚下暖棕接触影；锚点标定见 `BodyModel.tsx` `CALLOUTS` |
+
 ## 状态变更记录
 
 | 日期 | 范围 | 变更 |
 |---|---|---|
+| 2026-01-01 | `body-kid` 身体小剧场人物 | 由内联 SVG 手绘改为 V2.0 手绘位图；246 测试 + 构建通过 + 桌面/手机双视口 CDP 截图验收后直接标 `approved` |
 | 2026-12-31 | 54 张食物/狗饭图标 | 由 V1 旧风格整批重做为 V2.0 手绘风，`review` → 待九项检查 + 测试构建通过后转 `approved` |
